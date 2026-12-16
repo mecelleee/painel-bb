@@ -1,0 +1,2962 @@
+[
+ {
+  "id": "MAT-001",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um banco vai gerar códigos de identificação para malotes formados por 2 letras (escolhidas entre as 26 do alfabeto) seguidas de 3 algarismos (de 0 a 9). Letras e algarismos podem se repetir. Quantos códigos diferentes podem ser gerados?",
+  "alternativas": {
+   "A": "468.000",
+   "B": "676.000",
+   "C": "650.000",
+   "D": "608.400",
+   "E": "6.760.000"
+  },
+  "gabarito": "B",
+  "comentario": "Pelo princípio fundamental da contagem, multiplicam-se as possibilidades de cada posição. Há 26 opções para cada letra e 10 para cada algarismo, com repetição permitida: 26 × 26 × 10 × 10 × 10 = 676 × 1.000 = 676.000 códigos. A) considera letras e algarismos todos distintos (26 × 25 × 10 × 9 × 8), o que o enunciado não exige. C) proíbe a repetição das letras (26 × 25 × 1.000), mas a repetição é permitida. D) exclui o zero do primeiro algarismo (26 × 26 × 900) sem motivo. E) usa quatro algarismos (10⁴) em vez de três."
+ },
+ {
+  "id": "MAT-002",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma agência tem 8 funcionários aptos a compor a comissão de prevenção de acidentes, que terá um presidente, um vice-presidente e um secretário, ocupados por pessoas diferentes. De quantas maneiras distintas essa comissão pode ser formada?",
+  "alternativas": {
+   "A": "56",
+   "B": "512",
+   "C": "24",
+   "D": "336",
+   "E": "6.720"
+  },
+  "gabarito": "D",
+  "comentario": "Como os cargos são diferentes, a ordem de escolha importa: trata-se de arranjo simples de 8 elementos tomados 3 a 3. Há 8 opções para presidente, 7 para vice e 6 para secretário: A(8,3) = 8 × 7 × 6 = 336 maneiras. A) é a combinação C(8,3), que ignora a diferença entre os cargos. B) corresponde a 8³, admitindo que a mesma pessoa ocupe mais de um cargo. C) multiplica 8 por 3 cargos, raciocínio sem fundamento na contagem. E) calcula 8!/3!, divisão incorreta para um arranjo de 3 elementos."
+ },
+ {
+  "id": "MAT-003",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Para um treinamento, uma superintendência deve escolher 4 gerentes entre 10 disponíveis. Todos os escolhidos terão a mesma função no treinamento. Quantos grupos diferentes podem ser formados?",
+  "alternativas": {
+   "A": "210",
+   "B": "5.040",
+   "C": "40",
+   "D": "120",
+   "E": "252"
+  },
+  "gabarito": "A",
+  "comentario": "Como todos terão a mesma função, a ordem não importa: é combinação simples. C(10,4) = 10!/(4! · 6!) = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 5.040/24 = 210 grupos. B) é o arranjo A(10,4), que conta a ordem de escolha, irrelevante aqui. C) multiplica 10 por 4, sem relação com a contagem de grupos. D) corresponde a C(10,3), grupos de 3 pessoas, e não de 4. E) corresponde a C(10,5), grupos de 5 pessoas."
+ },
+ {
+  "id": "MAT-004",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma comissão de 5 pessoas será formada a partir de um grupo de 6 homens e 4 mulheres. Quantas comissões diferentes podem ser formadas com exatamente 2 mulheres?",
+  "alternativas": {
+   "A": "252",
+   "B": "26",
+   "C": "120",
+   "D": "186",
+   "E": "60"
+  },
+  "gabarito": "C",
+  "comentario": "Escolhem-se 2 mulheres entre 4 e, independentemente, 3 homens entre 6 (para completar 5 pessoas). C(4,2) = 6 e C(6,3) = 20. Pelo princípio multiplicativo: 6 × 20 = 120 comissões. A) é C(10,5), total de comissões sem qualquer restrição. B) soma C(4,2) + C(6,3) em vez de multiplicar as escolhas. D) conta comissões com pelo menos 2 mulheres, não exatamente 2. E) corresponde a 1 mulher e 4 homens: C(4,1) × C(6,4)."
+ },
+ {
+  "id": "MAT-005",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Quantos anagramas distintos podem ser formados com as letras da palavra CAIXA?",
+  "alternativas": {
+   "A": "120",
+   "B": "24",
+   "C": "60",
+   "D": "30",
+   "E": "48"
+  },
+  "gabarito": "C",
+  "comentario": "CAIXA tem 5 letras, com a letra A repetida duas vezes. Trata-se de permutação com repetição: P = 5!/2! = 120/2 = 60. A divisão por 2! elimina as trocas entre os dois As, que não geram anagramas novos. A) é 5!, que ignora a repetição da letra A. B) é 4!, como se a palavra tivesse apenas 4 letras. D) divide 5! por 4, excesso de correção para uma só repetição. E) subtrai 72 de 120 sem fundamento na contagem."
+ },
+ {
+  "id": "MAT-006",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Quantos anagramas da palavra CREDITO começam por vogal?",
+  "alternativas": {
+   "A": "5.040",
+   "B": "2.160",
+   "C": "720",
+   "D": "1.440",
+   "E": "4.320"
+  },
+  "gabarito": "B",
+  "comentario": "CREDITO tem 7 letras distintas, das quais 3 são vogais (E, I, O). Há 3 opções para a primeira posição; as 6 letras restantes permutam livremente nas outras posições: 6! = 720. Total: 3 × 720 = 2.160 anagramas. A) é 7!, o total de anagramas sem a restrição. C) considera apenas uma vogal possível na primeira posição. D) considera só 2 vogais, mas a palavra tem E, I e O. E) multiplica 6! por 6, número errado de opções para a 1ª letra."
+ },
+ {
+  "id": "MAT-007",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Dois caixas eletrônicos de uma agência são abastecidos periodicamente: o primeiro a cada 12 dias e o segundo a cada 18 dias. Se ambos foram abastecidos hoje, daqui a quantos dias, no mínimo, serão abastecidos juntos novamente?",
+  "alternativas": {
+   "A": "6",
+   "B": "36",
+   "C": "30",
+   "D": "72",
+   "E": "216"
+  },
+  "gabarito": "B",
+  "comentario": "Os dias em que coincidem os abastecimentos são múltiplos comuns de 12 e 18; o primeiro deles é o MMC. Fatorando: 12 = 2² × 3 e 18 = 2 × 3². MMC = 2² × 3² = 36. Portanto, daqui a 36 dias. A) é o MDC de 12 e 18, e não o MMC. C) soma os dois intervalos, 12 + 18. D) é múltiplo comum, mas não o menor. E) é o produto 12 × 18, que não é o menor múltiplo comum."
+ },
+ {
+  "id": "MAT-008",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um tesoureiro tem 84 cédulas de R$ 50,00 e 120 cédulas de R$ 20,00 e quer separá-las em pacotes, todos com a mesma quantidade de cédulas, cada pacote contendo um único tipo de cédula e com o maior número possível de cédulas por pacote. Quantos pacotes serão formados?",
+  "alternativas": {
+   "A": "17",
+   "B": "12",
+   "C": "7",
+   "D": "10",
+   "E": "34"
+  },
+  "gabarito": "A",
+  "comentario": "A quantidade por pacote deve dividir 84 e 120 e ser a maior possível: MDC(84, 120). Como 84 = 2² × 3 × 7 e 120 = 2³ × 3 × 5, o MDC é 2² × 3 = 12. São 84/12 = 7 pacotes de R$ 50,00 e 120/12 = 10 de R$ 20,00: total de 17 pacotes. B) é o número de cédulas por pacote (o MDC), não o de pacotes. C) conta apenas os pacotes de cédulas de R$ 50,00. D) conta apenas os pacotes de cédulas de R$ 20,00. E) usa 6 cédulas por pacote, que não é o maior divisor comum."
+ },
+ {
+  "id": "MAT-009",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um cliente gastou 2/5 do saldo de sua conta e, em seguida, 1/3 do que havia restado, ficando com R$ 1.200,00. Qual era o saldo inicial?",
+  "alternativas": {
+   "A": "R$ 4.500,00",
+   "B": "R$ 2.000,00",
+   "C": "R$ 3.000,00",
+   "D": "R$ 3.600,00",
+   "E": "R$ 1.800,00"
+  },
+  "gabarito": "C",
+  "comentario": "Após gastar 2/5, restam 3/5 do saldo S. Gastando 1/3 desse restante, sobram 2/3 de 3/5, isto é, (2/3) × (3/5) = 2/5 de S. Logo, (2/5) · S = 1.200, e S = 1.200 × 5/2 = 3.000. O saldo inicial era R$ 3.000,00. A) calcula 1/3 sobre o saldo inicial, e não sobre o restante. B) considera que R$ 1.200,00 seriam 3/5 do saldo. D) multiplica R$ 1.200,00 por 3, ignorando a primeira despesa. E) aplica só o fator 2/3 do segundo gasto."
+ },
+ {
+  "id": "MAT-010",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "A fração geratriz, na forma irredutível, da dízima periódica 1,2333... é",
+  "alternativas": {
+   "A": "41/33",
+   "B": "37/33",
+   "C": "4/3",
+   "D": "1.233/1.000",
+   "E": "37/30"
+  },
+  "gabarito": "E",
+  "comentario": "Em 1,2333..., o 2 é anteperíodo e o 3 é período. Pela regra prática: numerador = 123 − 12 = 111 (número formado até o período menos a parte que não se repete) e denominador = 90 (um 9 para o algarismo do período e um 0 para o anteperíodo). 111/90 simplificado por 3 dá 37/30. Conferência: 37 ÷ 30 = 1,2333... A) corresponde a 1,2424..., em que o período seria 24. B) usa denominador 99, próprio de período com dois algarismos. C) equivale a 1,333..., dízima diferente. D) é um decimal exato, não uma dízima periódica."
+ },
+ {
+  "id": "MAT-011",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Entre os números a seguir, o único irracional é",
+  "alternativas": {
+   "A": "√0,09",
+   "B": "√12",
+   "C": "0,121212...",
+   "D": "√8 / √2",
+   "E": "∛0,008"
+  },
+  "gabarito": "B",
+  "comentario": "√12 = 2√3, e √3 não é quadrado de nenhum racional, pois 3 não é quadrado perfeito. Assim, √12 tem representação decimal infinita e não periódica: é irracional. Os demais podem ser escritos como fração de inteiros. A) vale 0,3, número racional. C) é dízima periódica, igual a 12/99, portanto racional. D) é igual a √4 = 2, racional. E) vale 0,2, pois 0,2³ = 0,008; é racional."
+ },
+ {
+  "id": "MAT-012",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O valor da expressão (−2)³ − (−3)² + 4 · (−1)⁵ é",
+  "alternativas": {
+   "A": "−21",
+   "B": "−3",
+   "C": "−5",
+   "D": "−13",
+   "E": "1"
+  },
+  "gabarito": "A",
+  "comentario": "Potência de base negativa com expoente ímpar é negativa; com expoente par, positiva. (−2)³ = −8; (−3)² = 9; (−1)⁵ = −1. Logo: −8 − 9 + 4 · (−1) = −8 − 9 − 4 = −21. B) trata (−3)² como −9, invertendo o sinal da potência par. C) trata (−2)³ como +8, mas expoente ímpar mantém o sinal negativo. D) considera (−1)⁵ = +1; expoente ímpar mantém o sinal. E) erra os sinais de mais de uma potência."
+ },
+ {
+  "id": "MAT-013",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Quantos números de três algarismos distintos podem ser formados com os algarismos 0, 1, 2, 3, 4 e 5?",
+  "alternativas": {
+   "A": "120",
+   "B": "180",
+   "C": "216",
+   "D": "60",
+   "E": "100"
+  },
+  "gabarito": "E",
+  "comentario": "O primeiro algarismo não pode ser 0: há 5 opções (1 a 5). Para o segundo, sobram 5 algarismos (o zero volta a ser possível, mas exclui-se o já usado). Para o terceiro, restam 4. Total: 5 × 5 × 4 = 100 números. A) é A(6,3), que inclui números iniciados por zero. B) permite repetir algarismos nas duas últimas posições. C) é 6³, que permite repetição e zero à esquerda. D) exclui o zero de todas as posições."
+ },
+ {
+  "id": "MAT-014",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma senha bancária é formada por 4 algarismos de 0 a 9, sendo permitido zero na primeira posição. Quantas senhas possuem pelo menos um algarismo repetido?",
+  "alternativas": {
+   "A": "5.040",
+   "B": "4.536",
+   "C": "4.960",
+   "D": "3.024",
+   "E": "10.000"
+  },
+  "gabarito": "C",
+  "comentario": "Use o complementar. Total de senhas: 10⁴ = 10.000. Senhas com algarismos todos distintos: 10 × 9 × 8 × 7 = 5.040. As que têm pelo menos uma repetição são as demais: 10.000 − 5.040 = 4.960. A) é o número de senhas com todos os algarismos distintos. B) conta números de 4 algarismos distintos sem zero inicial. D) é A(9,4), que exclui o zero e exige algarismos distintos. E) é o total de senhas, sem a condição pedida."
+ },
+ {
+  "id": "MAT-081",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um lote de 360 cartões será dividido igualmente em pacotes, sem sobras, com pelo menos 1 cartão em cada pacote. Quantas são as possíveis quantidades de cartões por pacote?",
+  "alternativas": {
+   "A": "6",
+   "B": "12",
+   "C": "18",
+   "D": "24",
+   "E": "36"
+  },
+  "gabarito": "D",
+  "comentario": "Cada quantidade possível de cartões por pacote é um divisor positivo de 360. Fatorando: 360 = 2³ · 3² · 5¹. O número de divisores positivos é o produto dos expoentes, cada um somado de 1: (3 + 1) · (2 + 1) · (1 + 1) = 4 · 3 · 2 = 24. A contagem inclui os casos extremos: 360 pacotes de 1 cartão e 1 pacote com 360 cartões. A) 6 multiplica os expoentes sem somar 1 (3 · 2 · 1). B) 12 esquece o fator primo 5 (4 · 3). C) 18 usa expoente 2 para o fator 2: (2 + 1)(2 + 1)(1 + 1). E) 36 usa expoente 2 para o fator 5: 4 · 3 · 3."
+ },
+ {
+  "id": "MAT-082",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Com os algarismos 1, 2, 3, 4, 5, 6 e 7, um sistema gera códigos numéricos de 4 algarismos distintos. Quantos desses códigos representam números pares?",
+  "alternativas": {
+   "A": "240",
+   "B": "360",
+   "C": "420",
+   "D": "480",
+   "E": "840"
+  },
+  "gabarito": "B",
+  "comentario": "Para o número ser par, o último algarismo deve ser 2, 4 ou 6: 3 possibilidades. Escolhido o último, restam 6 algarismos para as outras três posições, sem repetição: 6 · 5 · 4 = 120. Total: 3 · 120 = 360. A) 240 considera apenas 2 algarismos pares (2 · 120). C) 420 supõe que metade dos códigos é par (840 ÷ 2), mas há 3 algarismos pares e 4 ímpares disponíveis. D) 480 é a quantidade de códigos ímpares (4 · 120). E) 840 é o total de códigos, sem a condição de paridade (7 · 6 · 5 · 4)."
+ },
+ {
+  "id": "MAT-083",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma agência dispõe de 5 analistas e 4 gerentes para formar uma equipe de 4 pessoas que atuará em um mutirão de renegociação de dívidas. A equipe deve ter pelo menos 1 gerente. Quantas equipes diferentes podem ser formadas?",
+  "alternativas": {
+   "A": "40",
+   "B": "120",
+   "C": "121",
+   "D": "126",
+   "E": "224"
+  },
+  "gabarito": "C",
+  "comentario": "Use o complementar. Sem restrição: C(9, 4) = 126 equipes. Equipes sem nenhum gerente (só analistas): C(5, 4) = 5. Logo, com pelo menos 1 gerente: 126 − 5 = 121. Conferindo por casos: 1 gerente: 4 · C(5, 3) = 40; 2 gerentes: C(4, 2) · C(5, 2) = 60; 3 gerentes: C(4, 3) · 5 = 20; 4 gerentes: 1. Soma: 121. A) 40 conta só as equipes com exatamente 1 gerente. B) 120 esquece a equipe formada pelos 4 gerentes. D) 126 é o total sem a restrição. E) 224 fixa 1 gerente e escolhe 3 entre os 8 restantes (4 · 56), contando a mesma equipe várias vezes."
+ },
+ {
+  "id": "MAT-084",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em um dia de atendimento, uma agência distribuiu entre 100 e 200 senhas. Ao organizar as senhas distribuídas em blocos de 6, de 8 ou de 10, sempre sobram exatamente 3 senhas. Quantas senhas foram distribuídas nesse dia?",
+  "alternativas": {
+   "A": "117",
+   "B": "123",
+   "C": "127",
+   "D": "153",
+   "E": "183"
+  },
+  "gabarito": "B",
+  "comentario": "Se sobram 3 nas três divisões, o total menos 3 é múltiplo comum de 6, 8 e 10. Como 6 = 2 · 3, 8 = 2³ e 10 = 2 · 5, o MMC é 2³ · 3 · 5 = 120. Os múltiplos comuns são 120, 240, ...; somando 3, obtemos 123, 243, ... O único valor entre 100 e 200 é 123. A) 117 = 120 − 3: dividido por 6 deixa resto 3, mas por 8 deixa resto 5. C) 127 deixa resto 7 nas divisões por 8 e por 10. D) 153 deixa resto 1 na divisão por 8. E) 183 deixa resto 7 na divisão por 8."
+ },
+ {
+  "id": "MAT-085",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "O valor da expressão (0,4 + 2/3) ÷ (1 − 0,0666...) é",
+  "alternativas": {
+   "A": "7/8",
+   "B": "16/15",
+   "C": "8/7",
+   "D": "25/21",
+   "E": "16/5"
+  },
+  "gabarito": "C",
+  "comentario": "Converta os decimais em frações: 0,4 = 2/5 e 0,0666... = 6/90 = 1/15 (dízima composta: 06 − 0 = 6 sobre 90). Numerador: 2/5 + 2/3 = 6/15 + 10/15 = 16/15. Denominador: 1 − 1/15 = 14/15. Divisão: (16/15) · (15/14) = 16/14 = 8/7. A) 7/8 é o inverso do resultado. B) 16/15 é apenas o valor do numerador. D) 25/21 trata 0,4 como a dízima 0,444... = 4/9. E) 16/5 trata 0,0666... como 6/9, como se fosse a dízima 0,666..."
+ },
+ {
+  "id": "MAT-086",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere os anagramas da palavra AGENCIA. Em quantos deles não há duas vogais em posições consecutivas?",
+  "alternativas": {
+   "A": "36",
+   "B": "72",
+   "C": "144",
+   "D": "288",
+   "E": "2.520"
+  },
+  "gabarito": "B",
+  "comentario": "AGENCIA tem 7 letras: 4 vogais (A, E, I, A, com o A repetido) e 3 consoantes (G, N, C). Com 4 vogais e só 3 consoantes, a única forma de nenhuma vogal ficar ao lado de outra é o padrão V C V C V C V. Vogais nas posições 1, 3, 5 e 7: 4!/2! = 12 (divide-se por 2! porque o A se repete). Consoantes nas posições 2, 4 e 6: 3! = 6. Total: 12 · 6 = 72. A) 36 divide o resultado por 2 sem motivo, como se houvesse outra letra repetida. C) 144 esquece que o A aparece duas vezes (4! · 3!). D) 288 dobra a contagem, como se houvesse dois padrões de posições. E) 2.520 é o total de anagramas (7!/2!), sem a restrição."
+ },
+ {
+  "id": "MAT-087",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um gerente vai distribuir 12 vales-refeição idênticos entre 3 estagiários, de modo que cada um receba pelo menos 2 vales. De quantas maneiras diferentes essa distribuição pode ser feita?",
+  "alternativas": {
+   "A": "15",
+   "B": "21",
+   "C": "28",
+   "D": "55",
+   "E": "91"
+  },
+  "gabarito": "C",
+  "comentario": "Seja x + y + z = 12, com x, y, z ≥ 2. Entregando antes 2 vales a cada um, sobram 12 − 6 = 6 vales para distribuir livremente: a + b + c = 6, com a, b, c ≥ 0. Pelo método das bolinhas e barras (6 bolinhas e 2 barras), o número de soluções é C(6 + 2, 2) = C(8, 2) = 28. A) 15 usa C(6, 2), esquecendo de somar as 2 barras ao total de símbolos. B) 21 usa C(7, 2), erro na contagem de posições. D) 55 é C(11, 2), que exigiria apenas pelo menos 1 vale para cada um. E) 91 é C(14, 2), que permite estagiário sem nenhum vale."
+ },
+ {
+  "id": "MAT-088",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Seis gerentes, entre eles Lúcia e Marcos, vão se sentar em torno de uma mesa redonda com 6 lugares. Consideram-se iguais as disposições que diferem apenas por rotação. Em quantas disposições Lúcia e Marcos NÃO ficam lado a lado?",
+  "alternativas": {
+   "A": "48",
+   "B": "72",
+   "C": "96",
+   "D": "120",
+   "E": "480"
+  },
+  "gabarito": "B",
+  "comentario": "Permutação circular de 6 pessoas: (6 − 1)! = 120 disposições. Com Lúcia e Marcos juntos, trate o par como um bloco: ficam 5 elementos no círculo, (5 − 1)! = 24 disposições, multiplicadas por 2 pelas duas ordens dentro do bloco: 48. Separados: 120 − 48 = 72. A) 48 é o número de disposições em que os dois ficam juntos. C) 96 subtrai apenas 24, esquecendo as duas ordens internas do bloco. D) 120 é o total, sem a restrição. E) 480 trata a mesa como fila: 6! − 2 · 5! = 720 − 240."
+ },
+ {
+  "id": "MAT-089",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um sistema bancário gera tokens de autenticação com 5 algarismos, de 0 a 9, sendo permitidas repetições. Quantos desses tokens têm exatamente dois algarismos iguais a 7?",
+  "alternativas": {
+   "A": "729",
+   "B": "1.000",
+   "C": "7.290",
+   "D": "10.000",
+   "E": "14.580"
+  },
+  "gabarito": "C",
+  "comentario": "Escolha as 2 posições ocupadas pelo 7: C(5, 2) = 10. As outras 3 posições recebem qualquer algarismo diferente de 7: 9 · 9 · 9 = 729. Total: 10 · 729 = 7.290. A) 729 esquece de escolher as posições dos dois algarismos 7. B) 1.000 não escolhe as posições e ainda permite qualquer algarismo nas outras 3 (10³). D) 10.000 escolhe as posições, mas permite 7 nas demais (10 · 10³), incluindo tokens com três ou mais algarismos 7. E) 14.580 usa arranjo A(5, 2) = 20 e conta duas vezes a mesma escolha de posições, embora os dois 7 sejam iguais."
+ },
+ {
+  "id": "MAT-090",
+  "materia": "Matemática",
+  "topico": "Números inteiros, racionais e reais; problemas de contagem",
+  "topico_n": 1,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Os números de protocolo de 1 a 600 serão analisados. Serão separados os que são múltiplos de 4 ou de 6, mas não são múltiplos de 5. Quantos protocolos serão separados?",
+  "alternativas": {
+   "A": "150",
+   "B": "160",
+   "C": "170",
+   "D": "200",
+   "E": "250"
+  },
+  "gabarito": "B",
+  "comentario": "Múltiplos de 4: 600/4 = 150. Múltiplos de 6: 100. Múltiplos de 4 e de 6 (de 12): 50. Logo, múltiplos de 4 ou 6: 150 + 100 − 50 = 200. Desses, retiram-se os múltiplos de 5, que são os múltiplos de 20 ou de 30: 30 + 20 − 10 (múltiplos de 60) = 40. Resposta: 200 − 40 = 160. A) 150 retira 30 + 20 = 50, esquecendo de descontar os 10 múltiplos de 60 contados duas vezes. C) 170 retira apenas os múltiplos de 20. D) 200 ignora a condição de não ser múltiplo de 5. E) 250 soma 150 + 100 sem descontar os múltiplos de 12."
+ },
+ {
+  "id": "MAT-015",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um carro-forte percorreu 2,5 km entre a base e a primeira agência, mais 340 m até a segunda agência e, por fim, manobrou 1.600 cm no estacionamento. A distância total percorrida, em metros, foi de",
+  "alternativas": {
+   "A": "2.856 m",
+   "B": "3.000 m",
+   "C": "4.440 m",
+   "D": "28.560 m",
+   "E": "2.840 m"
+  },
+  "gabarito": "A",
+  "comentario": "É preciso converter tudo para metros antes de somar. 2,5 km = 2,5 × 1.000 = 2.500 m. 1.600 cm = 1.600 ÷ 100 = 16 m (1 m = 100 cm). Soma: 2.500 + 340 + 16 = 2.856 m. B) converte 1.600 cm em 160 m, dividindo por 10 em vez de 100. C) soma 1.600 como se já estivesse em metros. D) multiplica o resultado correto por 10. E) desconsidera a manobra de 1.600 cm."
+ },
+ {
+  "id": "MAT-016",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um banco recebeu em garantia um terreno retangular de 120 m por 75 m. A área desse terreno, em hectares, é",
+  "alternativas": {
+   "A": "0,09 ha",
+   "B": "9 ha",
+   "C": "0,9 ha",
+   "D": "90 ha",
+   "E": "900 ha"
+  },
+  "gabarito": "C",
+  "comentario": "A área do retângulo é 120 × 75 = 9.000 m². Como 1 hectare equivale a 10.000 m² (um quadrado de 100 m de lado), basta dividir: 9.000 ÷ 10.000 = 0,9 ha. A) divide a área por 100.000, mas 1 ha = 10.000 m². B) divide a área por 1.000, confundindo hectare com outra unidade. D) divide a área por 100, como se 1 ha fosse 100 m². E) divide a área por 10, sem base na definição do hectare."
+ },
+ {
+  "id": "MAT-017",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O reservatório de água de uma agência tem a forma de um paralelepípedo com 2 m de comprimento, 1,5 m de largura e 80 cm de altura. Uma bomba o enche, a partir de vazio, com vazão constante de 30 litros por minuto. O tempo necessário para enchê-lo completamente é de",
+  "alternativas": {
+   "A": "1 h 20 min",
+   "B": "8 min",
+   "C": "48 min",
+   "D": "1 h 33 min",
+   "E": "13 h 20 min"
+  },
+  "gabarito": "A",
+  "comentario": "Volume: 2 × 1,5 × 0,8 = 2,4 m³ (80 cm = 0,8 m). Como 1 m³ = 1.000 L, o reservatório comporta 2.400 L. Tempo: 2.400 ÷ 30 = 80 minutos = 1 h 20 min. B) converte 80 cm em 0,08 m e obtém apenas 240 L. C) converte 80 minutos em 0,8 hora, isto é, 48 minutos. D) lê 1,33 h como 1 h 33 min, confundindo decimal de hora com minutos. E) usa 24.000 L, como se 1 m³ valesse 10.000 L."
+ },
+ {
+  "id": "MAT-018",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um veículo de transporte de valores tem capacidade máxima de carga de 2,5 t. Ele já transporta 1.300 kg em equipamentos. Cada malote de moedas tem massa de 12,5 kg. Qual é o número máximo de malotes que ainda podem ser colocados no veículo?",
+  "alternativas": {
+   "A": "200",
+   "B": "104",
+   "C": "120",
+   "D": "960",
+   "E": "96"
+  },
+  "gabarito": "E",
+  "comentario": "Converte-se a capacidade: 2,5 t = 2.500 kg (1 t = 1.000 kg). Carga disponível: 2.500 − 1.300 = 1.200 kg. Número de malotes: 1.200 ÷ 12,5 = 96 malotes. A) divide a capacidade total pela massa do malote, sem descontar os equipamentos. B) divide a massa dos equipamentos pela massa de um malote. C) usa 1.500 kg disponíveis, errando a subtração. D) usa 1,25 kg por malote, errando a posição da vírgula."
+ },
+ {
+  "id": "MAT-019",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma torneira com defeito no banheiro de uma agência pinga 1 gota a cada 2 segundos, e cada gota tem volume de 0,05 mL. Mantido esse ritmo, o volume de água desperdiçado em 30 dias será de",
+  "alternativas": {
+   "A": "6,48 L",
+   "B": "64,8 L",
+   "C": "648 L",
+   "D": "129,6 L",
+   "E": "32,4 L"
+  },
+  "gabarito": "B",
+  "comentario": "Segundos em 30 dias: 30 × 24 × 3.600 = 2.592.000 s. Com uma gota a cada 2 s, são 1.296.000 gotas. Volume: 1.296.000 × 0,05 = 64.800 mL. Como 1 L = 1.000 mL, temos 64,8 L. A) erra a conversão de mililitros para litros por um fator 10. C) multiplica o volume correto por 10, ao converter mal as unidades. D) conta uma gota por segundo, ignorando o intervalo de 2 s. E) divide o número de gotas por 4 em vez de 2."
+ },
+ {
+  "id": "MAT-091",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma impressora de uma agência consome, em média, 750 mL de tinta por mês. Mantido esse consumo, quantos litros de tinta ela consumirá em 3 anos?",
+  "alternativas": {
+   "A": "2,7 L",
+   "B": "9 L",
+   "C": "18 L",
+   "D": "27 L",
+   "E": "270 L"
+  },
+  "gabarito": "D",
+  "comentario": "Em 3 anos há 3 · 12 = 36 meses. Consumo total: 36 · 750 mL = 27.000 mL. Como 1 L = 1.000 mL, temos 27.000 ÷ 1.000 = 27 L. A) 2,7 L divide por 10.000 em vez de 1.000. B) 9 L corresponde a apenas 1 ano (12 · 0,75 L). C) 18 L corresponde a 2 anos (24 · 0,75 L). E) 270 L divide 27.000 mL por 100, como se 1 L tivesse 100 mL."
+ },
+ {
+  "id": "MAT-092",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "O piso de uma sala retangular de 12 m por 8,5 m será revestido com placas quadradas de 40 cm de lado. Considere que as sobras das placas cortadas são aproveitadas, sem perdas, e que as placas só são vendidas inteiras. Qual é o número mínimo de placas que deve ser comprado?",
+  "alternativas": {
+   "A": "64",
+   "B": "255",
+   "C": "638",
+   "D": "6.375",
+   "E": "63.750"
+  },
+  "gabarito": "C",
+  "comentario": "Área da sala: 12 · 8,5 = 102 m². Lado da placa: 40 cm = 0,40 m; área da placa: 0,40 · 0,40 = 0,16 m². Número de placas: 102 ÷ 0,16 = 637,5. Como não se compra meia placa, são necessárias, no mínimo, 638 placas. A) 64 divide 102 por 1,6, erro de vírgula na área da placa. B) 255 divide a área pelo lado da placa (102 ÷ 0,4), misturando área com comprimento. D) 6.375 divide 102 por 0,016, outro erro de vírgula. E) 63.750 converte 40 cm em 0,04 m, obtendo placa de 0,0016 m²."
+ },
+ {
+  "id": "MAT-093",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um servidor processa 2.000 lotes de transações, um após o outro e sem interrupção, gastando 54 segundos em cada lote. Se o processamento começou às 8 h de uma segunda-feira, ele terminou às",
+  "alternativas": {
+   "A": "2 h de terça-feira.",
+   "B": "6 h de terça-feira.",
+   "C": "8 h 25 min de terça-feira.",
+   "D": "14 h de terça-feira.",
+   "E": "20 h de terça-feira."
+  },
+  "gabarito": "D",
+  "comentario": "Tempo total: 2.000 · 54 s = 108.000 s. Em minutos: 108.000 ÷ 60 = 1.800 min. Em horas: 1.800 ÷ 60 = 30 h, isto é, 1 dia (24 h) mais 6 h. Somando às 8 h de segunda: 8 h de terça + 6 h = 14 h de terça-feira. A) 2 h de terça soma apenas 18 h, como se 1 h tivesse 100 min (108.000 ÷ 6.000). B) 6 h de terça conta as 30 h a partir da 0 h de segunda, esquecendo o início às 8 h. C) 8 h 25 min de terça lê 30 h = 1,25 dia como 1 dia e 25 minutos. E) 20 h de terça soma 36 h, ou seja, 1,5 dia em vez de 1,25 dia."
+ },
+ {
+  "id": "MAT-094",
+  "materia": "Matemática",
+  "topico": "Sistema legal de medidas",
+  "topico_n": 2,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma máquina de contagem processa 1.200 cédulas por minuto. As cédulas contadas são reunidas em pacotes de 100 unidades, e cada pacote tem 1,1 cm de altura. Após 2 h 15 min de operação contínua, todos os pacotes formados são empilhados. A altura da pilha é de",
+  "alternativas": {
+   "A": "1,782 m",
+   "B": "17,82 m",
+   "C": "19,80 m",
+   "D": "178,2 m",
+   "E": "1.782 m"
+  },
+  "gabarito": "B",
+  "comentario": "Tempo: 2 h 15 min = 120 + 15 = 135 min. Cédulas contadas: 1.200 · 135 = 162.000. Pacotes de 100 cédulas: 162.000 ÷ 100 = 1.620 pacotes. Altura da pilha: 1.620 · 1,1 cm = 1.782 cm. Como 1 m = 100 cm, a altura é 1.782 ÷ 100 = 17,82 m. A) 1,782 m divide 1.782 cm por 1.000, como se 1 m tivesse 1.000 cm. C) 19,80 m usa 150 min, lendo 2 h 15 min como 2,5 h. D) 178,2 m divide os centímetros por 10 para obter metros. E) 1.782 m considera que cada cédula, e não cada pacote de 100, tem 1,1 cm de altura."
+ },
+ {
+  "id": "MAT-020",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O preço de um serviço foi aumentado em 15% e, algum tempo depois, o novo preço sofreu redução de 15%. Em relação ao preço original, o preço final",
+  "alternativas": {
+   "A": "permaneceu igual.",
+   "B": "aumentou 2,25%.",
+   "C": "diminuiu 1,5%.",
+   "D": "diminuiu 0,225%.",
+   "E": "diminuiu 2,25%."
+  },
+  "gabarito": "E",
+  "comentario": "Variações sucessivas se multiplicam. Fator final: 1,15 × 0,85 = 0,9775. Como 1 − 0,9775 = 0,0225, o preço final é 2,25% menor que o original. Exemplo: R$ 100,00 vira R$ 115,00 e depois R$ 97,75. A) trata os percentuais como se se anulassem; eles incidem sobre bases diferentes. B) acerta o valor, mas erra o sentido: o fator 0,9775 é menor que 1. C) confunde o efeito líquido com um décimo da taxa. D) erra a posição da vírgula ao converter 0,0225."
+ },
+ {
+  "id": "MAT-021",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Três sócios investiram R$ 20.000,00, R$ 30.000,00 e R$ 40.000,00 em uma empresa e combinaram dividir o lucro de R$ 36.000,00 em partes diretamente proporcionais ao capital investido. O sócio que investiu mais recebeu",
+  "alternativas": {
+   "A": "R$ 16.000,00",
+   "B": "R$ 12.000,00",
+   "C": "R$ 8.000,00",
+   "D": "R$ 14.400,00",
+   "E": "R$ 18.000,00"
+  },
+  "gabarito": "A",
+  "comentario": "Capital total: 20.000 + 30.000 + 40.000 = 90.000. A constante de proporcionalidade é 36.000/90.000 = 0,4 (R$ 0,40 de lucro por real investido). O maior sócio recebe 40.000 × 0,4 = R$ 16.000,00. Confere: 8.000 + 12.000 + 16.000 = 36.000. B) divide o lucro em partes iguais, ignorando a proporcionalidade. C) é a parte do sócio que investiu R$ 20.000,00. D) aplica 40% sobre o lucro, mas o capital maior é 4/9 do total. E) atribui metade do lucro ao maior sócio sem cálculo proporcional."
+ },
+ {
+  "id": "MAT-022",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um bônus de R$ 2.640,00 será dividido entre três estagiários em partes inversamente proporcionais ao número de faltas de cada um no semestre: 2, 3 e 6 faltas. Quanto receberá o estagiário que teve 3 faltas?",
+  "alternativas": {
+   "A": "R$ 720,00",
+   "B": "R$ 880,00",
+   "C": "R$ 1.320,00",
+   "D": "R$ 440,00",
+   "E": "R$ 1.440,00"
+  },
+  "gabarito": "B",
+  "comentario": "Inversamente proporcional a 2, 3 e 6 significa proporcional a 1/2, 1/3 e 1/6, ou, multiplicando por 6, a 3, 2 e 1. Soma: 3 + 2 + 1 = 6. Cada parte vale 2.640/6 = 440. O estagiário com 3 faltas recebe 2 × 440 = R$ 880,00. A) divide em partes diretamente proporcionais às faltas. C) é a parte do estagiário com 2 faltas. D) é a parte do estagiário com 6 faltas. E) é a parte de quem tem 6 faltas na divisão direta."
+ },
+ {
+  "id": "MAT-023",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma agência, 6 caixas, trabalhando no mesmo ritmo, atendem 360 clientes em 5 horas. Mantido o ritmo, quantos clientes 8 caixas atenderão em 3 horas?",
+  "alternativas": {
+   "A": "288",
+   "B": "360",
+   "C": "480",
+   "D": "216",
+   "E": "162"
+  },
+  "gabarito": "A",
+  "comentario": "Regra de três composta: clientes atendidos são diretamente proporcionais ao número de caixas e às horas. Cada caixa atende 360 ÷ (6 × 5) = 12 clientes por hora. Com 8 caixas por 3 horas: 8 × 3 × 12 = 288 clientes. Equivalente: 360 × (8/6) × (3/5) = 288. B) mantém o total de clientes, ignorando a mudança de caixas e horas. C) considera só o aumento de caixas, mantendo as 5 horas. D) considera só a redução de horas, mantendo 6 caixas. E) trata o número de caixas como inversamente proporcional ao atendimento."
+ },
+ {
+  "id": "MAT-024",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma equipe de 12 técnicos, de mesma produtividade, conclui a digitalização do arquivo de uma agência em 15 dias. Se a equipe tivesse 18 técnicos com a mesma produtividade, o mesmo trabalho seria concluído em",
+  "alternativas": {
+   "A": "22,5 dias.",
+   "B": "9 dias.",
+   "C": "12 dias.",
+   "D": "10 dias.",
+   "E": "20 dias."
+  },
+  "gabarito": "D",
+  "comentario": "Número de técnicos e prazo são inversamente proporcionais: o produto se mantém. 12 × 15 = 180 técnico-dias. Com 18 técnicos: 180 ÷ 18 = 10 dias. A) trata as grandezas como diretamente proporcionais. B) subtrai a diferença de técnicos (6) do prazo original. C) reduz o prazo em 20%, sem cálculo de proporção. E) aumenta o prazo, como se mais técnicos atrasassem o serviço."
+ },
+ {
+  "id": "MAT-025",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Cinco máquinas idênticas, operando 8 horas por dia durante 6 dias, produzem 12.000 cartões. Quantos dias serão necessários para que 4 dessas máquinas, operando 10 horas por dia, produzam 15.000 cartões?",
+  "alternativas": {
+   "A": "7,5",
+   "B": "4,8",
+   "C": "6",
+   "D": "8",
+   "E": "9,375"
+  },
+  "gabarito": "A",
+  "comentario": "Produção por máquina-hora: 12.000 ÷ (5 × 8 × 6) = 12.000 ÷ 240 = 50 cartões. Para 15.000 cartões são necessárias 15.000 ÷ 50 = 300 máquina-horas. Com 4 máquinas a 10 h/dia (40 máquina-horas por dia): 300 ÷ 40 = 7,5 dias. B) trata o número de máquinas e as horas como diretamente proporcionais aos dias. C) mantém o número de dias original, sem ajustar as grandezas. D) arredonda o resultado sem que o enunciado peça isso. E) ajusta máquinas e produção, mas ignora o aumento das horas diárias."
+ },
+ {
+  "id": "MAT-026",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma promoção de tarifa, um pacote de serviços passou a custar R$ 480,00 após um desconto de 20%. O preço do pacote antes do desconto era",
+  "alternativas": {
+   "A": "R$ 576,00",
+   "B": "R$ 500,00",
+   "C": "R$ 384,00",
+   "D": "R$ 600,00",
+   "E": "R$ 560,00"
+  },
+  "gabarito": "D",
+  "comentario": "Com desconto de 20%, paga-se 80% do preço original P: 0,8 · P = 480. Logo, P = 480 ÷ 0,8 = 600. Conferência: 20% de 600 = 120, e 600 − 120 = 480. A) acrescenta 20% sobre R$ 480,00, mas o desconto incidiu sobre o preço original. B) soma R$ 20,00, confundindo percentual com valor absoluto. C) aplica novo desconto de 20% sobre R$ 480,00. E) soma ao preço atual um valor sem relação com os 20%."
+ },
+ {
+  "id": "MAT-027",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma agência tem 1.200 clientes, dos quais 35% são pessoas jurídicas e os demais, pessoas físicas. Sabe-se que 60% das pessoas físicas possuem cartão de crédito da instituição. Quantos clientes pessoas físicas possuem esse cartão?",
+  "alternativas": {
+   "A": "720",
+   "B": "252",
+   "C": "468",
+   "D": "312",
+   "E": "420"
+  },
+  "gabarito": "C",
+  "comentario": "Pessoas físicas: 100% − 35% = 65% de 1.200 = 0,65 × 1.200 = 780. Com cartão: 60% de 780 = 0,6 × 780 = 468 clientes. Equivalente: 0,65 × 0,6 = 0,39, e 39% de 1.200 = 468. A) aplica 60% sobre todos os 1.200 clientes. B) aplica 60% sobre as pessoas jurídicas (420). D) calcula as pessoas físicas que não possuem cartão. E) é o número de pessoas jurídicas."
+ },
+ {
+  "id": "MAT-028",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O preço de uma ação caiu de R$ 40,00 para R$ 30,00. Para retornar ao valor inicial, a partir de R$ 30,00, o preço deve subir, aproximadamente,",
+  "alternativas": {
+   "A": "25%",
+   "B": "10%",
+   "C": "20%",
+   "D": "33,3%",
+   "E": "30%"
+  },
+  "gabarito": "D",
+  "comentario": "A alta é calculada sobre o novo preço, R$ 30,00. É preciso subir R$ 10,00: 10/30 = 1/3 ≈ 0,333, ou 33,3%. Por isso uma queda de 25% exige alta maior que 25% para recompor o valor: as bases são diferentes. A) é a queda percentual, calculada sobre a base de R$ 40,00. B) confunde a variação absoluta (R$ 10,00) com percentual. C) não corresponde a nenhuma base adequada para a variação. E) supõe que bastaria uma alta pouco maior que a queda."
+ },
+ {
+  "id": "MAT-029",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em um mapa na escala 1:50.000, a distância entre duas agências é de 6 cm. A distância real entre elas é de",
+  "alternativas": {
+   "A": "30 km",
+   "B": "300 m",
+   "C": "83 m",
+   "D": "300 km",
+   "E": "3 km"
+  },
+  "gabarito": "E",
+  "comentario": "Na escala 1:50.000, cada 1 cm do mapa corresponde a 50.000 cm reais. Assim, 6 cm equivalem a 6 × 50.000 = 300.000 cm. Como 1 m = 100 cm, são 3.000 m, isto é, 3 km. A) converte 300.000 cm em quilômetros com um fator 10 a mais. B) divide 300.000 cm por 1.000, conversão errada para metros. C) divide 50.000 por 6 em vez de multiplicar, obtendo cerca de 8.333 cm. D) trata 300.000 cm como se fossem metros."
+ },
+ {
+  "id": "MAT-030",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em um departamento com 64 funcionários, a razão entre o número de homens e o de mulheres é 3/5. O número de mulheres é",
+  "alternativas": {
+   "A": "24",
+   "B": "38",
+   "C": "32",
+   "D": "45",
+   "E": "40"
+  },
+  "gabarito": "E",
+  "comentario": "Se homens/mulheres = 3/5, o grupo se divide em 3 + 5 = 8 partes iguais. Cada parte: 64 ÷ 8 = 8 pessoas. Mulheres: 5 × 8 = 40; homens: 3 × 8 = 24. Confere: 24/40 = 3/5. A) é o número de homens. B) não respeita a razão 3/5, pois 26/38 ≠ 3/5. C) divide igualmente, como se a razão fosse 1. D) não é compatível com o total de 64."
+ },
+ {
+  "id": "MAT-031",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "A tarifa de um serviço foi reajustada três vezes seguidas, cada vez em 10% sobre o valor vigente. O aumento acumulado foi de",
+  "alternativas": {
+   "A": "33,1%",
+   "B": "30%",
+   "C": "31%",
+   "D": "33%",
+   "E": "21%"
+  },
+  "gabarito": "A",
+  "comentario": "Reajustes sucessivos se multiplicam: fator 1,1 × 1,1 × 1,1 = 1,331. Logo, o aumento acumulado é 1,331 − 1 = 0,331 = 33,1%. Exemplo: R$ 100,00 → 110,00 → 121,00 → 133,10. B) soma os três percentuais, ignorando a capitalização. C) considera a composição só em parte. D) arredonda o resultado sem que o enunciado peça. E) corresponde a apenas dois reajustes de 10%."
+ },
+ {
+  "id": "MAT-032",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um produto é vendido por R$ 150,00, com lucro equivalente a 25% do preço de venda. O lucro, em relação ao preço de custo, corresponde a, aproximadamente,",
+  "alternativas": {
+   "A": "25%",
+   "B": "20%",
+   "C": "33,3%",
+   "D": "37,5%",
+   "E": "30%"
+  },
+  "gabarito": "C",
+  "comentario": "Lucro: 25% de 150 = R$ 37,50. Custo: 150 − 37,50 = R$ 112,50. Lucro sobre o custo: 37,50 ÷ 112,50 = 1/3 ≈ 33,3%. A mesma quantia representa percentuais diferentes conforme a base usada. A) repete o percentual calculado sobre o preço de venda. B) inverte a relação, dividindo o lucro pela soma de venda e lucro. D) confunde o valor do lucro (R$ 37,50) com percentual. E) aplica um ajuste arbitrário aos 25%."
+ },
+ {
+  "id": "MAT-033",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um prêmio de R$ 9.000,00 será repartido entre três funcionários em partes diretamente proporcionais aos anos de serviço (2, 3 e 5 anos) e inversamente proporcionais ao número de faltas (1, 2 e 5 faltas, respectivamente). Quanto receberá o funcionário com 3 anos de serviço?",
+  "alternativas": {
+   "A": "R$ 2.700,00",
+   "B": "R$ 3.000,00",
+   "C": "R$ 4.000,00",
+   "D": "R$ 2.000,00",
+   "E": "R$ 4.500,00"
+  },
+  "gabarito": "B",
+  "comentario": "Na divisão composta, cada parte é proporcional a (anos)/(faltas): 2/1 = 2; 3/2 = 1,5; 5/5 = 1. Soma dos pesos: 4,5. Constante: 9.000 ÷ 4,5 = 2.000. O funcionário com 3 anos recebe 1,5 × 2.000 = R$ 3.000,00 (os outros recebem 4.000 e 2.000). A) considera apenas os anos de serviço, ignorando as faltas. C) é a parte do funcionário com 2 anos e 1 falta. D) é a parte do funcionário com 5 anos e 5 faltas. E) atribui metade do prêmio sem cálculo proporcional."
+ },
+ {
+  "id": "MAT-034",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Ana aplicou R$ 10.000,00 em um negócio durante 12 meses, e Bruno aplicou R$ 15.000,00 no mesmo negócio durante 8 meses. O lucro de R$ 6.000,00 será dividido em partes proporcionais ao produto capital × tempo. Bruno receberá",
+  "alternativas": {
+   "A": "R$ 3.600,00",
+   "B": "R$ 2.400,00",
+   "C": "R$ 4.000,00",
+   "D": "R$ 3.000,00",
+   "E": "R$ 2.000,00"
+  },
+  "gabarito": "D",
+  "comentario": "Os pesos são capital × tempo. Ana: 10.000 × 12 = 120.000. Bruno: 15.000 × 8 = 120.000. Como os pesos são iguais, o lucro é dividido igualmente: cada um recebe 6.000 ÷ 2 = R$ 3.000,00. A) considera apenas o capital aplicado (15/25 do lucro). B) considera apenas o tempo de aplicação (8/20 do lucro). C) atribui a Bruno 2/3 do lucro, sem base no cálculo. E) atribui a Bruno 1/3 do lucro, sem base no cálculo."
+ },
+ {
+  "id": "MAT-095",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "A meta de abertura de contas digitais de uma agência em um semestre era de 2.350 contas. Ao final do semestre, a agência atingiu 118% da meta. Quantas contas foram abertas?",
+  "alternativas": {
+   "A": "423",
+   "B": "2.368",
+   "C": "2.538",
+   "D": "2.585",
+   "E": "2.773"
+  },
+  "gabarito": "E",
+  "comentario": "Atingir 118% da meta significa abrir 1,18 vez a meta: 1,18 · 2.350 = 2.773 contas. Outra forma: 18% de 2.350 = 0,18 · 2.350 = 423, e 2.350 + 423 = 2.773. A) 423 é apenas o excedente sobre a meta, não o total de contas abertas. B) 2.368 soma 18 unidades à meta, em vez de 18%. C) 2.538 usa 108% em vez de 118% (1,08 · 2.350). D) 2.585 usa 110% em vez de 118% (1,10 · 2.350)."
+ },
+ {
+  "id": "MAT-096",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "O número de clientes que usavam talão de cheques em uma agência caiu de 3.120 para 2.400 em um ano. A redução percentual nesse período foi de, aproximadamente,",
+  "alternativas": {
+   "A": "23,1%",
+   "B": "30%",
+   "C": "72%",
+   "D": "76,9%",
+   "E": "130%"
+  },
+  "gabarito": "A",
+  "comentario": "Redução absoluta: 3.120 − 2.400 = 720. A variação percentual é calculada sobre o valor inicial: 720 ÷ 3.120 ≈ 0,2308, ou seja, aproximadamente 23,1%. B) 30% divide a redução pelo valor final (720 ÷ 2.400), erro clássico de base. C) 72% lê a diferença 720 como se fosse um percentual. D) 76,9% é a razão 2.400 ÷ 3.120, que indica quanto restou, e não quanto caiu. E) 130% é a razão 3.120 ÷ 2.400, que compara o valor inicial com o final."
+ },
+ {
+  "id": "MAT-097",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um pacote de serviços recebeu um desconto de 10% e, sobre o novo valor, um segundo desconto de 20%. O valor final pago corresponde a que percentual do valor original?",
+  "alternativas": {
+   "A": "28%",
+   "B": "30%",
+   "C": "68%",
+   "D": "70%",
+   "E": "72%"
+  },
+  "gabarito": "E",
+  "comentario": "Descontos sucessivos se aplicam multiplicando os fatores: (1 − 0,10) · (1 − 0,20) = 0,90 · 0,80 = 0,72. O valor final é 72% do original, o que equivale a um desconto único de 28%. Exemplo: R$ 100,00 → R$ 90,00 → R$ 72,00. A) 28% é o desconto total, e não o percentual pago. B) 30% soma os descontos, que não podem ser somados. C) 68% subtrai também o produto 0,10 · 0,20 = 0,02, quando o correto seria somá-lo: 1 − 0,10 − 0,20 + 0,02 = 0,72. D) 70% é 100% − 30%, resultado de somar os descontos."
+ },
+ {
+  "id": "MAT-098",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma gratificação será dividida entre três funcionários em partes diretamente proporcionais a 4, 5 e 9. Sabe-se que a maior parte supera a menor em R$ 2.000,00. O valor total da gratificação é",
+  "alternativas": {
+   "A": "R$ 7.200,00",
+   "B": "R$ 9.000,00",
+   "C": "R$ 10.000,00",
+   "D": "R$ 18.000,00",
+   "E": "R$ 36.000,00"
+  },
+  "gabarito": "A",
+  "comentario": "As partes são 4k, 5k e 9k. A diferença entre a maior e a menor é 9k − 4k = 5k = 2.000, logo k = 400. Total: (4 + 5 + 9) · k = 18 · 400 = R$ 7.200,00 (partes: R$ 1.600,00, R$ 2.000,00 e R$ 3.600,00; de fato, 3.600 − 1.600 = 2.000). B) R$ 9.000,00 usa a diferença entre a maior e a do meio (9k − 5k = 4k), obtendo k = 500. C) R$ 10.000,00 multiplica 2.000 por 5 em vez de dividir. D) R$ 18.000,00 multiplica a diferença pelo coeficiente da maior parte (2.000 · 9). E) R$ 36.000,00 toma k = 2.000 (2.000 · 18)."
+ },
+ {
+  "id": "MAT-099",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um carro-forte percorre o trajeto entre a base e uma agência em 1 h 20 min, com velocidade média de 60 km/h. Se a velocidade média fosse 25% maior, o mesmo trajeto seria percorrido em",
+  "alternativas": {
+   "A": "1 h",
+   "B": "1 h 4 min",
+   "C": "1 h 15 min",
+   "D": "1 h 36 min",
+   "E": "1 h 40 min"
+  },
+  "gabarito": "B",
+  "comentario": "Com a distância fixa, velocidade e tempo são inversamente proporcionais. Nova velocidade: 60 · 1,25 = 75 km/h. Regra de três inversa: 80 min · 60/75 = 64 min = 1 h 4 min. Conferência: distância = 60 km/h · (4/3) h = 80 km, e 80 ÷ 75 = 16/15 h = 64 min. A) 1 h reduz o tempo em 25%, mas aumentar a velocidade em 25% reduz o tempo em 20% (1/1,25 = 0,8). C) 1 h 15 min confunde a nova velocidade, 75 km/h, com 75 minutos. D) 1 h 36 min aumenta o tempo em 20%, invertendo o sentido da variação. E) 1 h 40 min trata a relação como diretamente proporcional (80 · 75/60 = 100 min)."
+ },
+ {
+  "id": "MAT-100",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Na carteira de crédito de uma agência, 40% dos clientes têm conta digital e os demais têm conta tradicional. Estão inadimplentes 25% dos clientes com conta digital e 10% dos clientes com conta tradicional. O percentual de clientes inadimplentes na carteira é",
+  "alternativas": {
+   "A": "10%",
+   "B": "16%",
+   "C": "17,5%",
+   "D": "19%",
+   "E": "35%"
+  },
+  "gabarito": "B",
+  "comentario": "Use a média ponderada pelo peso de cada grupo. Conta digital: 0,40 · 0,25 = 0,10 (10% da carteira). Conta tradicional: 0,60 · 0,10 = 0,06 (6% da carteira). Total: 0,10 + 0,06 = 0,16, ou seja, 16%. Exemplo com 1.000 clientes: 400 com conta digital (100 inadimplentes) e 600 com conta tradicional (60 inadimplentes), total de 160. A) 10% considera só os inadimplentes com conta digital. C) 17,5% é a média simples de 25% e 10%, sem ponderar pelo tamanho dos grupos. D) 19% troca os pesos (0,40 · 0,10 + 0,60 · 0,25). E) 35% soma os dois percentuais."
+ },
+ {
+  "id": "MAT-101",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em uma central de atendimento, 8 atendentes, trabalhando 6 horas por dia durante 5 dias, resolvem 1.200 chamados. Após mudanças, a equipe passou a ter 6 atendentes, que trabalham 8 horas por dia e, graças a um novo sistema, são 25% mais produtivos que antes. Nessas condições, em quantos dias a nova equipe resolverá 1.800 chamados?",
+  "alternativas": {
+   "A": "6",
+   "B": "7,5",
+   "C": "8",
+   "D": "9,375",
+   "E": "10"
+  },
+  "gabarito": "A",
+  "comentario": "Produtividade antiga: 1.200 ÷ (8 · 6 · 5) = 1.200 ÷ 240 = 5 chamados por atendente-hora. Nova produtividade: 5 · 1,25 = 6,25. Por dia, a nova equipe resolve 6 · 8 · 6,25 = 300 chamados. Dias necessários: 1.800 ÷ 300 = 6. B) 7,5 ignora o ganho de 25% de produtividade (1.800 ÷ 240). C) 8 ignora a mudança para 8 horas diárias (1.800 ÷ (6 · 6 · 6,25)). D) 9,375 multiplica 7,5 por 1,25, como se mais produtividade aumentasse o prazo. E) 10 ignora tanto o ganho de produtividade quanto a nova jornada (1.800 ÷ 180)."
+ },
+ {
+  "id": "MAT-102",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um comerciante quer obter lucro de 26% sobre o preço de custo de um produto, mesmo concedendo um desconto de 10% sobre o preço de tabela. Para isso, o preço de tabela deve ser superior ao preço de custo em",
+  "alternativas": {
+   "A": "16%",
+   "B": "26%",
+   "C": "36%",
+   "D": "38,6%",
+   "E": "40%"
+  },
+  "gabarito": "E",
+  "comentario": "Seja C o custo e T o preço de tabela. Após o desconto, o preço de venda é 0,9T, que deve valer 1,26C: 0,9T = 1,26C ⇒ T = 1,26C ÷ 0,9 = 1,4C. Logo, o preço de tabela deve ser 40% maior que o custo. Conferência: C = 100, T = 140, venda = 0,9 · 140 = 126, lucro de 26%. A) 16% subtrai os percentuais (26 − 10). B) 26% ignora o desconto. C) 36% soma os percentuais, mas o desconto incide sobre a tabela, e não sobre o custo. D) 38,6% multiplica 1,26 por 1,1, como se um acréscimo de 10% anulasse um desconto de 10%."
+ },
+ {
+  "id": "MAT-103",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em janeiro, uma agência tinha 2.000 clientes, dos quais 40% usavam o aplicativo do banco. Em fevereiro, o número de clientes aumentou 20%, e o percentual de clientes que usavam o aplicativo passou a ser de 45%. De janeiro para fevereiro, o número de clientes que usavam o aplicativo aumentou",
+  "alternativas": {
+   "A": "5%",
+   "B": "12,5%",
+   "C": "25%",
+   "D": "35%",
+   "E": "45%"
+  },
+  "gabarito": "D",
+  "comentario": "Janeiro: 0,40 · 2.000 = 800 usuários. Fevereiro: 2.000 · 1,20 = 2.400 clientes, dos quais 0,45 · 2.400 = 1.080 usam o aplicativo. Aumento: 1.080 − 800 = 280, e 280 ÷ 800 = 0,35, ou seja, 35%. Pelos fatores: 1,20 · (45/40) = 1,20 · 1,125 = 1,35. A) 5% é a variação em pontos percentuais (45 − 40), não o aumento do número de usuários. B) 12,5% considera só a mudança do percentual (45/40), esquecendo o aumento de clientes. C) 25% soma 20% com os 5 pontos percentuais. E) 45% confunde o novo percentual de usuários com o aumento."
+ },
+ {
+  "id": "MAT-104",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Ana e Bruno abriram uma empresa: Ana investiu R$ 30.000,00 e Bruno, R$ 20.000,00. Após 4 meses, Ana retirou R$ 10.000,00 do seu capital e, no mesmo momento, Carla entrou na sociedade com R$ 25.000,00. Ao final de 12 meses de funcionamento, o lucro de R$ 36.000,00 foi dividido em partes proporcionais ao produto capital × tempo de cada sócio. Ana recebeu",
+  "alternativas": {
+   "A": "R$ 10.000,00",
+   "B": "R$ 12.000,00",
+   "C": "R$ 14.000,00",
+   "D": "R$ 14.400,00",
+   "E": "R$ 16.200,00"
+  },
+  "gabarito": "C",
+  "comentario": "Produtos capital × tempo (em milhares de reais × meses): Ana: 30 · 4 + 20 · 8 = 120 + 160 = 280. Bruno: 20 · 12 = 240. Carla: 25 · 8 = 200. Soma: 720. Ana recebe 36.000 · 280/720 = R$ 14.000,00 (Bruno, R$ 12.000,00; Carla, R$ 10.000,00). A) R$ 10.000,00 é a parte de Carla. B) R$ 12.000,00 é a parte de Bruno, que também seria a de cada um numa divisão em partes iguais. D) R$ 14.400,00 divide o lucro pelos capitais 30, 20 e 25, sem considerar o tempo nem a retirada. E) R$ 16.200,00 ignora a retirada de Ana (30 · 12 = 360, com total 800)."
+ },
+ {
+  "id": "MAT-105",
+  "materia": "Matemática",
+  "topico": "Razões e proporções; divisão proporcional; regras de três; porcentagens",
+  "topico_n": 3,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em uma pesquisa de tarifas, constatou-se que a tarifa do banco A é 20% maior que a do banco B, e a tarifa do banco B é 25% menor que a do banco C. Em relação à tarifa do banco C, a tarifa do banco A é",
+  "alternativas": {
+   "A": "10% menor.",
+   "B": "5% menor.",
+   "C": "5% maior.",
+   "D": "igual.",
+   "E": "10% maior."
+  },
+  "gabarito": "A",
+  "comentario": "Tome a tarifa de C igual a 100. B é 25% menor: B = 0,75 · 100 = 75. A é 20% maior que B: A = 1,20 · 75 = 90. Logo, A = 0,9 · C, isto é, a tarifa de A é 10% menor que a de C. Em fatores: 1,20 · 0,75 = 0,90. B) 5% menor soma +20% com −25%, mas os percentuais incidem sobre bases diferentes. C) 5% maior inverte o sinal dessa soma indevida. D) Igual supõe que os percentuais se compensam. E) 10% maior chega ao fator 0,9, mas o interpreta como aumento."
+ },
+ {
+  "id": "MAT-035",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considere a proposição: “O cliente tem conta corrente e usa o aplicativo do banco”. A negação lógica dessa proposição é:",
+  "alternativas": {
+   "A": "O cliente não tem conta corrente e não usa o aplicativo do banco.",
+   "B": "O cliente não tem conta corrente ou não usa o aplicativo do banco.",
+   "C": "O cliente tem conta corrente e não usa o aplicativo do banco.",
+   "D": "O cliente não tem conta corrente ou usa o aplicativo do banco.",
+   "E": "O cliente tem conta corrente ou usa o aplicativo do banco."
+  },
+  "gabarito": "B",
+  "comentario": "Pela lei de De Morgan, ~(p ∧ q) ≡ ~p ∨ ~q: nega-se cada parte e troca-se “e” por “ou”. Com p: “o cliente tem conta corrente” e q: “usa o aplicativo”, a negação é “O cliente não tem conta corrente ou não usa o aplicativo do banco”. A) nega as duas partes, mas mantém o “e”; não é a negação de uma conjunção. C) nega apenas a segunda parte. D) nega apenas a primeira parte e troca o conectivo. E) troca o conectivo sem negar as partes."
+ },
+ {
+  "id": "MAT-036",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "A negação da proposição “Se a taxa de juros sobe, então a procura por crédito cai” é:",
+  "alternativas": {
+   "A": "A taxa de juros sobe e a procura por crédito não cai.",
+   "B": "Se a taxa de juros não sobe, então a procura por crédito não cai.",
+   "C": "A taxa de juros não sobe e a procura por crédito cai.",
+   "D": "Se a taxa de juros sobe, então a procura por crédito não cai.",
+   "E": "A taxa de juros não sobe ou a procura por crédito cai."
+  },
+  "gabarito": "A",
+  "comentario": "A condicional p → q só é falsa quando p é verdadeira e q é falsa. Por isso, ~(p → q) ≡ p ∧ ~q: mantém-se o antecedente e nega-se o consequente, ligando-os com “e”. Resultado: “A taxa de juros sobe e a procura por crédito não cai”. B) é a inversa da condicional, que não a nega. C) nega o antecedente e mantém o consequente, ao contrário da regra. D) mantém a forma condicional; a negação de p → q não é condicional. E) é equivalente à própria proposição original, e não à sua negação."
+ },
+ {
+  "id": "MAT-037",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma proposição logicamente equivalente a “Se chove, então a agência abre mais tarde” é:",
+  "alternativas": {
+   "A": "Se a agência abre mais tarde, então chove.",
+   "B": "Se não chove, então a agência não abre mais tarde.",
+   "C": "Chove e a agência não abre mais tarde.",
+   "D": "Se a agência não abre mais tarde, então não chove.",
+   "E": "Não chove ou a agência não abre mais tarde."
+  },
+  "gabarito": "D",
+  "comentario": "A condicional p → q é equivalente à sua contrapositiva ~q → ~p: invertem-se as posições e negam-se as duas partes. Com p: “chove” e q: “a agência abre mais tarde”, temos “Se a agência não abre mais tarde, então não chove”. As tabelas-verdade das duas são idênticas. A) é a recíproca, que não é equivalente à condicional. B) é a inversa (nega sem inverter), que também não é equivalente. C) é a negação da proposição original. E) nega também o consequente; o correto seria “não chove ou abre mais tarde”."
+ },
+ {
+  "id": "MAT-038",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma proposição composta é formada por 4 proposições simples distintas, p, q, r e s. O número de linhas da tabela-verdade dessa proposição composta é",
+  "alternativas": {
+   "A": "4",
+   "B": "8",
+   "C": "12",
+   "D": "16",
+   "E": "32"
+  },
+  "gabarito": "D",
+  "comentario": "Cada proposição simples pode assumir dois valores lógicos (V ou F). Pelo princípio multiplicativo, o número de combinações de valores, isto é, de linhas da tabela-verdade, é 2ⁿ, em que n é o número de proposições simples. Com n = 4: 2⁴ = 16 linhas. A) usa uma linha por proposição, e não uma por combinação de valores. B) corresponde a 2³, que seria o caso de 3 proposições. C) multiplica 4 proposições por 3, sem fundamento. E) corresponde a 2⁵, caso de 5 proposições."
+ },
+ {
+  "id": "MAT-039",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Entre as proposições compostas a seguir, a única que é uma tautologia é",
+  "alternativas": {
+   "A": "p → (p ∧ q)",
+   "B": "(p ∨ q) → p",
+   "C": "(p ∧ q) → p",
+   "D": "p ∧ ~p",
+   "E": "(p → q) → (q → p)"
+  },
+  "gabarito": "C",
+  "comentario": "Tautologia é a proposição sempre verdadeira. Em (p ∧ q) → p, a condicional só seria falsa com antecedente V e consequente F. Mas, se p ∧ q é V, então p é V; logo esse caso nunca ocorre e a proposição é verdadeira em todas as linhas. A) é falsa quando p é V e q é F. B) é falsa quando p é F e q é V. D) é uma contradição: sempre falsa. E) é falsa quando p é F e q é V."
+ },
+ {
+  "id": "MAT-040",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sabe-se que as proposições p, q e r têm valores lógicos, respectivamente, verdadeiro, falso e verdadeiro. Nessas condições, é verdadeira a proposição",
+  "alternativas": {
+   "A": "p ∧ q",
+   "B": "q ∨ ~r",
+   "C": "~q ↔ r",
+   "D": "(p ∧ ~q) → ~r",
+   "E": "(p ∨ q) → (q ∧ r)"
+  },
+  "gabarito": "C",
+  "comentario": "Como q é F, ~q é V; r é V. A bicondicional ~q ↔ r é verdadeira quando as duas partes têm o mesmo valor: V ↔ V = V. Nas demais alternativas, a substituição dos valores leva a F. A) é falsa, pois q é F e a conjunção exige as duas partes verdadeiras. B) é falsa, pois q é F e ~r é F. D) tem antecedente V e consequente F; é falsa. E) tem antecedente V e consequente F; é falsa."
+ },
+ {
+  "id": "MAT-041",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "A negação da proposição “Paulo é gerente se, e somente se, trabalha no sábado” é logicamente equivalente a:",
+  "alternativas": {
+   "A": "Paulo não é gerente se, e somente se, não trabalha no sábado.",
+   "B": "Paulo é gerente e não trabalha no sábado.",
+   "C": "Se Paulo é gerente, então não trabalha no sábado.",
+   "D": "Paulo não é gerente e não trabalha no sábado.",
+   "E": "Paulo é gerente se, e somente se, não trabalha no sábado."
+  },
+  "gabarito": "E",
+  "comentario": "A bicondicional p ↔ q é verdadeira quando p e q têm o mesmo valor. Sua negação é verdadeira quando têm valores diferentes, o que equivale a p ↔ ~q (ou à disjunção exclusiva). Assim: “Paulo é gerente se, e somente se, não trabalha no sábado”. A) equivale à própria proposição original (~p ↔ ~q ≡ p ↔ q). B) cobre só um dos casos em que a bicondicional é falsa. C) é verdadeira também quando Paulo não é gerente e não trabalha, caso em que a original é verdadeira. D) descreve um caso em que a original é verdadeira."
+ },
+ {
+  "id": "MAT-042",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considere verdadeiras as seguintes premissas:\nI. Se Ana é aprovada, então Bruno viaja.\nII. Se Bruno viaja, então Carla fica na agência.\nIII. Carla não fica na agência.\nA partir dessas premissas, conclui-se que",
+  "alternativas": {
+   "A": "Ana não é aprovada e Bruno não viaja.",
+   "B": "Ana é aprovada.",
+   "C": "Bruno viaja e Carla não fica na agência.",
+   "D": "Ana não é aprovada e Bruno viaja.",
+   "E": "Bruno viaja ou Ana é aprovada."
+  },
+  "gabarito": "A",
+  "comentario": "Parte-se da premissa simples: Carla não fica (III). Em II, como o consequente é falso, o antecedente também deve ser falso para a condicional ser verdadeira: Bruno não viaja. Em I, pelo mesmo raciocínio (modus tollens), Ana não é aprovada. Logo, “Ana não é aprovada e Bruno não viaja”. B) contradiz as premissas: levaria Bruno a viajar e Carla a ficar. C) Bruno viajar obrigaria Carla a ficar (premissa II). D) Bruno não pode viajar, pela premissa II combinada com a III. E) ambas as partes são falsas, então a disjunção é falsa."
+ },
+ {
+  "id": "MAT-043",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considere verdadeira a proposição: “Se o cliente é correntista, então ele tem cartão de débito”. Com base nela, é correto afirmar que",
+  "alternativas": {
+   "A": "ser correntista é condição necessária para ter cartão de débito.",
+   "B": "ter cartão de débito é condição necessária para ser correntista.",
+   "C": "ser correntista é condição necessária e suficiente para ter cartão de débito.",
+   "D": "não ter cartão de débito é condição suficiente para ser correntista.",
+   "E": "ser correntista é condição suficiente para não ter cartão de débito."
+  },
+  "gabarito": "B",
+  "comentario": "Em p → q, p é condição suficiente para q, e q é condição necessária para p. Com p: “é correntista” e q: “tem cartão de débito”, ter cartão é necessário para ser correntista: não há correntista sem cartão. Isso não garante que todo portador de cartão seja correntista. A) inverte os papéis; isso equivaleria à recíproca. C) afirma uma bicondicional que o enunciado não garante. D) contraria a proposição: sem cartão, o cliente não é correntista. E) contraria diretamente a proposição dada."
+ },
+ {
+  "id": "MAT-044",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sabe-se que é falsa a proposição “Se João é caixa, então Maria é gerente ou Pedro é escriturário”. Assim, é necessariamente verdadeira a proposição",
+  "alternativas": {
+   "A": "Maria é gerente ou Pedro é escriturário.",
+   "B": "João não é caixa.",
+   "C": "João é caixa e Maria não é gerente.",
+   "D": "Se Maria não é gerente, então Pedro é escriturário.",
+   "E": "João é caixa e Pedro é escriturário."
+  },
+  "gabarito": "C",
+  "comentario": "Uma condicional só é falsa quando o antecedente é V e o consequente é F. Então João é caixa (V) e “Maria é gerente ou Pedro é escriturário” é F; uma disjunção só é falsa com as duas partes falsas: Maria não é gerente e Pedro não é escriturário. Logo, “João é caixa e Maria não é gerente” é V ∧ V = V. A) é o consequente, que precisa ser falso. B) o antecedente precisa ser verdadeiro. D) tem antecedente V e consequente F; é falsa. E) Pedro não é escriturário, logo a conjunção é falsa."
+ },
+ {
+  "id": "MAT-106",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "A negação da proposição “O cliente pagou o boleto ou agendou o pagamento” é:",
+  "alternativas": {
+   "A": "O cliente não pagou o boleto ou não agendou o pagamento.",
+   "B": "O cliente pagou o boleto e não agendou o pagamento.",
+   "C": "Se o cliente não pagou o boleto, então agendou o pagamento.",
+   "D": "O cliente não pagou o boleto ou agendou o pagamento.",
+   "E": "O cliente não pagou o boleto e não agendou o pagamento."
+  },
+  "gabarito": "E",
+  "comentario": "Pela lei de De Morgan, ~(p ∨ q) ≡ ~p ∧ ~q: nega-se cada parte e troca-se “ou” por “e”. Com p: “o cliente pagou o boleto” e q: “o cliente agendou o pagamento”, a negação é “O cliente não pagou o boleto e não agendou o pagamento”. A) troca o conectivo por “ou”, o que corresponde à negação de uma conjunção, e não de uma disjunção. B) nega só a segunda parte e mantém a primeira afirmada. C) ~p → q é equivalente à própria proposição original (p ∨ q), e não à sua negação. D) nega apenas a primeira parte e mantém o “ou”."
+ },
+ {
+  "id": "MAT-107",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma proposição logicamente equivalente a “Se o sistema está fora do ar, então o atendimento é feito manualmente” é:",
+  "alternativas": {
+   "A": "Se o atendimento é feito manualmente, então o sistema está fora do ar.",
+   "B": "O sistema está fora do ar e o atendimento é feito manualmente.",
+   "C": "Se o sistema não está fora do ar, então o atendimento não é feito manualmente.",
+   "D": "O sistema não está fora do ar ou o atendimento é feito manualmente.",
+   "E": "O sistema está fora do ar ou o atendimento não é feito manualmente."
+  },
+  "gabarito": "D",
+  "comentario": "A condicional p → q é equivalente à disjunção ~p ∨ q: ambas só são falsas quando p é verdadeira e q é falsa. Com p: “o sistema está fora do ar” e q: “o atendimento é feito manualmente”, obtém-se “O sistema não está fora do ar ou o atendimento é feito manualmente”. A) é a recíproca (q → p), que não é equivalente à original. B) a conjunção exige p e q verdadeiras, mas a condicional também é verdadeira quando p é falsa. C) é a inversa (~p → ~q), equivalente à recíproca. E) p ∨ ~q equivale a q → p, de novo a recíproca."
+ },
+ {
+  "id": "MAT-108",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "A negação da proposição “Se a meta é batida, então o gerente recebe bônus ou a equipe folga na sexta-feira” é:",
+  "alternativas": {
+   "A": "A meta é batida, o gerente não recebe bônus e a equipe não folga na sexta-feira.",
+   "B": "Se a meta não é batida, então o gerente não recebe bônus e a equipe não folga na sexta-feira.",
+   "C": "Se o gerente não recebe bônus e a equipe não folga na sexta-feira, então a meta não é batida.",
+   "D": "A meta não é batida ou o gerente recebe bônus ou a equipe folga na sexta-feira.",
+   "E": "A meta não é batida, o gerente não recebe bônus e a equipe não folga na sexta-feira."
+  },
+  "gabarito": "A",
+  "comentario": "A negação de uma condicional p → s é p ∧ ~s. Aqui, s = q ∨ r, e, por De Morgan, ~(q ∨ r) ≡ ~q ∧ ~r. Logo, ~[p → (q ∨ r)] ≡ p ∧ ~q ∧ ~r: “A meta é batida, o gerente não recebe bônus e a equipe não folga na sexta-feira”. B) nega o antecedente e mantém a forma condicional; uma condicional não se nega com outra condicional. C) é a contrapositiva da original, portanto equivalente a ela, e não sua negação. D) ~p ∨ q ∨ r também é equivalente à proposição original. E) nega o antecedente, mas a negação de uma condicional mantém o antecedente afirmado."
+ },
+ {
+  "id": "MAT-109",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a proposição “Se o cliente tem renda comprovada e tem bom histórico, então o crédito é aprovado”. Sabendo-se que essa proposição é falsa, é necessariamente verdadeira a proposição:",
+  "alternativas": {
+   "A": "O crédito é aprovado ou o cliente não tem bom histórico.",
+   "B": "Se o cliente tem renda comprovada, então o crédito é aprovado.",
+   "C": "O cliente não tem renda comprovada ou o crédito é aprovado.",
+   "D": "O cliente tem bom histórico se, e somente se, o crédito é aprovado.",
+   "E": "Se o crédito é aprovado, então o cliente não tem bom histórico."
+  },
+  "gabarito": "E",
+  "comentario": "Uma condicional só é falsa quando o antecedente é verdadeiro e o consequente é falso. Assim, p (“tem renda comprovada”) e q (“tem bom histórico”) são verdadeiras, e r (“o crédito é aprovado”) é falsa; essa é a única valoração possível. Em E, r → ~q tem antecedente falso, então a condicional é verdadeira. A) r ∨ ~q: F ∨ F = F. B) p → r: V → F = F. C) ~p ∨ r: F ∨ F = F. D) q ↔ r: V ↔ F = F, pois os valores são diferentes."
+ },
+ {
+  "id": "MAT-110",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Entre as proposições compostas a seguir, a única que é uma contradição é",
+  "alternativas": {
+   "A": "(p → q) ∨ p",
+   "B": "p ∧ (q → p)",
+   "C": "p ∧ ~(p ∨ q)",
+   "D": "~p ∨ (p ∧ q)",
+   "E": "(p ↔ q) ∧ ~q"
+  },
+  "gabarito": "C",
+  "comentario": "Contradição é a proposição falsa em todas as linhas da tabela-verdade. Em C, ~(p ∨ q) ≡ ~p ∧ ~q, então p ∧ ~(p ∨ q) ≡ p ∧ ~p ∧ ~q, que contém p ∧ ~p e é sempre falsa. A) (p → q) ∨ p ≡ ~p ∨ q ∨ p, sempre verdadeira: tautologia. B) p ∧ (q → p) é verdadeira quando p é verdadeira e falsa quando p é falsa: contingência. D) ~p ∨ (p ∧ q) ≡ ~p ∨ q, verdadeira, por exemplo, com p falsa: contingência. E) (p ↔ q) ∧ ~q é verdadeira quando p e q são ambas falsas e falsa nos demais casos: contingência."
+ },
+ {
+  "id": "MAT-111",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere verdadeiras as premissas a seguir.\nI. Se Ana investe em ações, então Bruno compra dólar.\nII. Se Bruno compra dólar, então Carlos não viaja.\nIII. Carlos viaja ou Daniel trabalha no sábado.\nIV. Daniel não trabalha no sábado.\nA partir dessas premissas, conclui-se corretamente que",
+  "alternativas": {
+   "A": "Ana investe em ações e Carlos viaja.",
+   "B": "Bruno compra dólar e Daniel não trabalha no sábado.",
+   "C": "Carlos não viaja e Ana não investe em ações.",
+   "D": "Ana não investe em ações e Bruno não compra dólar.",
+   "E": "Bruno não compra dólar e Carlos não viaja."
+  },
+  "gabarito": "D",
+  "comentario": "Comece pela premissa simples. IV: Daniel não trabalha no sábado. Em III, a disjunção é verdadeira e sua segunda parte é falsa, logo Carlos viaja. Em II, o consequente “Carlos não viaja” é falso; para a condicional ser verdadeira, o antecedente também deve ser falso: Bruno não compra dólar. Em I, pelo mesmo raciocínio (modus tollens), Ana não investe em ações. Conclusão: “Ana não investe em ações e Bruno não compra dólar”. A) “Ana investe em ações” é falsa. B) “Bruno compra dólar” é falsa. C) “Carlos não viaja” é falsa. E) também contém “Carlos não viaja”, que é falsa, o que torna a conjunção falsa."
+ },
+ {
+  "id": "MAT-112",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma proposição logicamente equivalente a “Se o cliente é correntista e tem renda comprovada, então obtém crédito pré-aprovado” é:",
+  "alternativas": {
+   "A": "Se o cliente obtém crédito pré-aprovado, então é correntista e tem renda comprovada.",
+   "B": "Se o cliente não obtém crédito pré-aprovado, então não é correntista e não tem renda comprovada.",
+   "C": "Se o cliente é correntista, então tem renda comprovada e obtém crédito pré-aprovado.",
+   "D": "O cliente é correntista, tem renda comprovada e não obtém crédito pré-aprovado.",
+   "E": "Se o cliente é correntista, então, se tem renda comprovada, obtém crédito pré-aprovado."
+  },
+  "gabarito": "E",
+  "comentario": "Vale a equivalência (p ∧ q) → r ≡ p → (q → r): as duas só são falsas quando p e q são verdadeiras e r é falsa. Também são equivalentes ~p ∨ ~q ∨ r e ~r → (~p ∨ ~q). A) é a recíproca, que é falsa, por exemplo, quando o cliente obtém crédito sem ser correntista, enquanto a original fica verdadeira. B) erra a contrapositiva: o correto seria ~r → (~p ∨ ~q), com “ou”. C) exige renda e crédito sempre que o cliente for correntista, o que a original não afirma. D) é a negação da proposição original."
+ },
+ {
+  "id": "MAT-113",
+  "materia": "Matemática",
+  "topico": "Lógica proposicional",
+  "topico_n": 4,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a proposição “Somente abro a conta se o cliente apresenta comprovante de residência”. Uma proposição logicamente equivalente a ela é:",
+  "alternativas": {
+   "A": "Se o cliente não apresenta comprovante de residência, então não abro a conta.",
+   "B": "Se o cliente apresenta comprovante de residência, então abro a conta.",
+   "C": "Se não abro a conta, então o cliente não apresenta comprovante de residência.",
+   "D": "Abro a conta ou o cliente não apresenta comprovante de residência.",
+   "E": "Abro a conta e o cliente apresenta comprovante de residência."
+  },
+  "gabarito": "A",
+  "comentario": "“p somente se q” significa que q é condição necessária para p, ou seja, p → q. Aqui, p: “abro a conta” e q: “o cliente apresenta comprovante de residência”. A contrapositiva ~q → ~p é equivalente: “Se o cliente não apresenta comprovante de residência, então não abro a conta”. B) trata “somente se” como “se”, invertendo a condicional (q → p). C) é a inversa (~p → ~q), equivalente a q → p. D) p ∨ ~q também equivale a q → p. E) a conjunção afirma que a conta é aberta, o que a proposição original não garante."
+ },
+ {
+  "id": "MAT-045",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma pesquisa com 120 clientes de uma agência, 70 declararam ter poupança, 50 declararam ter CDB e 20 declararam ter os dois investimentos. Quantos desses clientes não têm nenhum dos dois investimentos?",
+  "alternativas": {
+   "A": "0",
+   "B": "30",
+   "C": "40",
+   "D": "20",
+   "E": "50"
+  },
+  "gabarito": "D",
+  "comentario": "Pelo princípio da inclusão-exclusão, n(P ∪ C) = n(P) + n(C) − n(P ∩ C) = 70 + 50 − 20 = 100 clientes têm ao menos um dos investimentos. Os que não têm nenhum são 120 − 100 = 20. A) soma 70 + 50 sem descontar os 20 que têm os dois. B) subtrai de 120 apenas os 70 da poupança e os 20 com ambos. C) desconta a interseção duas vezes (70 + 50 − 40). E) subtrai apenas os clientes da poupança."
+ },
+ {
+  "id": "MAT-046",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma pesquisa com 200 clientes sobre canais de atendimento, 120 usam o aplicativo, 90 usam o internet banking e 70 vão à agência. Além disso, 50 usam aplicativo e internet banking, 30 usam aplicativo e agência, 25 usam internet banking e agência, e 15 usam os três canais. Quantos clientes usam exatamente um desses canais?",
+  "alternativas": {
+   "A": "10",
+   "B": "60",
+   "C": "190",
+   "D": "280",
+   "E": "115"
+  },
+  "gabarito": "E",
+  "comentario": "Monte o diagrama de Venn de dentro para fora. Os três canais: 15. Só aplicativo: 120 − 50 − 30 + 15 = 55. Só internet banking: 90 − 50 − 25 + 15 = 30. Só agência: 70 − 30 − 25 + 15 = 30. Exatamente um canal: 55 + 30 + 30 = 115. A) é o número de clientes que não usam nenhum dos canais. B) é o número de clientes que usam exatamente dois canais. C) é o número de clientes que usam pelo menos um canal. D) soma os três conjuntos sem descontar as interseções."
+ },
+ {
+  "id": "MAT-047",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Seja A = {x ∈ ℕ | 2 ≤ x < 7}. O número de subconjuntos de A, incluindo o vazio e o próprio A, é",
+  "alternativas": {
+   "A": "10",
+   "B": "25",
+   "C": "31",
+   "D": "64",
+   "E": "32"
+  },
+  "gabarito": "E",
+  "comentario": "A = {2, 3, 4, 5, 6} tem 5 elementos (o 7 não entra, pois x < 7). Um conjunto com n elementos tem 2ⁿ subconjuntos, porque cada elemento pode estar ou não estar em cada subconjunto. Logo, 2⁵ = 32 subconjuntos, já incluindo o vazio e o próprio A. A) é o número de subconjuntos com exatamente 2 elementos, C(5,2). B) calcula 5² em vez de 2⁵. C) exclui o conjunto vazio, que o enunciado manda incluir. D) inclui o 7 em A, mas a desigualdade x < 7 o exclui."
+ },
+ {
+  "id": "MAT-048",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Dados os conjuntos A = {1, 2, 3, 4, 5} e B = {4, 5, 6, 7}, o conjunto (A − B) ∪ (B − A) é",
+  "alternativas": {
+   "A": "{1, 2, 3, 6, 7}",
+   "B": "{4, 5}",
+   "C": "{1, 2, 3}",
+   "D": "{1, 2, 3, 4, 5, 6, 7}",
+   "E": "{6, 7}"
+  },
+  "gabarito": "A",
+  "comentario": "A − B reúne os elementos de A que não estão em B: {1, 2, 3}. B − A reúne os de B que não estão em A: {6, 7}. A união dos dois é {1, 2, 3, 6, 7}, ou seja, os elementos que pertencem a exatamente um dos conjuntos (diferença simétrica). B) é a interseção A ∩ B, justamente os elementos excluídos. C) é apenas A − B. D) é a união A ∪ B, que inclui os elementos comuns. E) é apenas B − A."
+ },
+ {
+  "id": "MAT-049",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sejam os intervalos reais A = [−2, 5[ e B = ]1, 8]. O conjunto A ∩ B é",
+  "alternativas": {
+   "A": "]1, 5]",
+   "B": "[1, 5[",
+   "C": "[−2, 8]",
+   "D": "]1, 5[",
+   "E": "[−2, 1]"
+  },
+  "gabarito": "D",
+  "comentario": "A interseção reúne os números que estão nos dois intervalos ao mesmo tempo. O maior dos extremos inferiores é 1, aberto em B (1 ∉ B); o menor dos extremos superiores é 5, aberto em A (5 ∉ A). Logo, A ∩ B = ]1, 5[, isto é, 1 < x < 5. A) inclui o 5, que não pertence a A. B) inclui o 1, que não pertence a B. C) corresponde à união A ∪ B, e não à interseção. E) reúne pontos de A que, em sua maioria, não estão em B."
+ },
+ {
+  "id": "MAT-050",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma pesquisa com os funcionários de uma empresa, 60% leem o jornal A, 50% leem o jornal B e 15% não leem nenhum dos dois. O percentual de funcionários que leem os dois jornais é",
+  "alternativas": {
+   "A": "10%",
+   "B": "15%",
+   "C": "35%",
+   "D": "40%",
+   "E": "25%"
+  },
+  "gabarito": "E",
+  "comentario": "Se 15% não leem nenhum, então 85% leem pelo menos um jornal: n(A ∪ B) = 85%. Pela inclusão-exclusão, n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 60% + 50% − 85% = 25%. A) ignora os 15% que não leem nenhum jornal. B) repete o percentual de quem não lê nenhum dos jornais. C) subtrai 15% de 50%, sem aplicar a inclusão-exclusão. D) subtrai 60% do total, sem relação com a interseção."
+ },
+ {
+  "id": "MAT-114",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em uma agência, 25 clientes contrataram seguro de vida, 18 contrataram seguro residencial e 7 contrataram os dois seguros. Quantos clientes contrataram pelo menos um desses seguros?",
+  "alternativas": {
+   "A": "11",
+   "B": "29",
+   "C": "36",
+   "D": "43",
+   "E": "50"
+  },
+  "gabarito": "C",
+  "comentario": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 25 + 18 − 7 = 36. Subtrai-se a interseção porque os 7 clientes com os dois seguros foram contados duas vezes. Detalhando: só vida = 25 − 7 = 18; só residencial = 18 − 7 = 11; os dois = 7; total = 18 + 11 + 7 = 36. A) 11 é o número de clientes apenas com seguro residencial. B) 29 subtrai a interseção duas vezes (43 − 14), contando só quem tem um único seguro. D) 43 soma os dois grupos sem descontar a interseção. E) 50 soma a interseção em vez de subtraí-la."
+ },
+ {
+  "id": "MAT-115",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere os intervalos reais A = [−3, 4] e B = ]0, 6]. O conjunto A − B é",
+  "alternativas": {
+   "A": "]0, 4]",
+   "B": "[−3, 0[",
+   "C": "]4, 6]",
+   "D": "[−3, 6]",
+   "E": "[−3, 0]"
+  },
+  "gabarito": "E",
+  "comentario": "A − B reúne os elementos de A que não pertencem a B. A vai de −3 a 4, com os dois extremos incluídos; B contém os números maiores que 0 e menores ou iguais a 6. Retirando de A tudo o que é maior que 0, sobram os números de −3 até 0. Como B é aberto em 0, o número 0 não pertence a B e permanece em A − B. Logo, A − B = [−3, 0]. A) ]0, 4] é A ∩ B. B) [−3, 0[ exclui o 0 indevidamente, pois 0 ∉ B. C) ]4, 6] é B − A. D) [−3, 6] é A ∪ B."
+ },
+ {
+  "id": "MAT-116",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma pesquisa com 150 clientes sobre três produtos apontou que: 80 têm cartão de crédito; 70 têm débito automático de contas; 60 têm seguro; 30 têm cartão e débito automático; 25 têm cartão e seguro; 20 têm débito automático e seguro; 10 têm os três produtos. Quantos clientes têm exatamente dois desses produtos?",
+  "alternativas": {
+   "A": "35",
+   "B": "45",
+   "C": "55",
+   "D": "65",
+   "E": "75"
+  },
+  "gabarito": "B",
+  "comentario": "As interseções informadas (30, 25 e 20) incluem os 10 clientes que têm os três produtos. Para obter quem tem exatamente dois, retira-se 10 de cada uma: só cartão e débito: 30 − 10 = 20; só cartão e seguro: 25 − 10 = 15; só débito e seguro: 20 − 10 = 10. Total: 20 + 15 + 10 = 45. A) 35 é o número de clientes que têm apenas o cartão (80 − 20 − 15 − 10). C) 55 inclui os 10 clientes com os três produtos (seriam os que têm pelo menos dois). D) 65 desconta os 10 apenas uma vez da soma 30 + 25 + 20. E) 75 soma as interseções sem descontar quem tem os três produtos."
+ },
+ {
+  "id": "MAT-117",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em um grupo de 100 clientes, 72 usam o aplicativo do banco e 65 têm cartão de crédito da instituição. O número mínimo de clientes desse grupo que usam o aplicativo e também têm o cartão é",
+  "alternativas": {
+   "A": "7",
+   "B": "28",
+   "C": "35",
+   "D": "37",
+   "E": "65"
+  },
+  "gabarito": "D",
+  "comentario": "Como n(A ∪ B) ≤ 100 e n(A ∪ B) = n(A) + n(B) − n(A ∩ B), temos 72 + 65 − n(A ∩ B) ≤ 100, logo n(A ∩ B) ≥ 137 − 100 = 37. O mínimo, 37, ocorre quando todos os 100 clientes estão em pelo menos um dos dois grupos. A) 7 é a diferença 72 − 65, que não tem significado para a interseção. B) 28 é o número de clientes que não usam o aplicativo. C) 35 é o número de clientes que não têm o cartão. E) 65 é o maior valor possível da interseção, caso todo portador de cartão usasse o aplicativo."
+ },
+ {
+  "id": "MAT-118",
+  "materia": "Matemática",
+  "topico": "Noções de conjuntos",
+  "topico_n": 5,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em um grupo de 90 clientes, 18 não têm previdência privada nem consórcio, e 12 têm os dois produtos. O número de clientes que têm apenas previdência é o dobro do número de clientes que têm apenas consórcio. Quantos clientes desse grupo têm previdência privada?",
+  "alternativas": {
+   "A": "20",
+   "B": "32",
+   "C": "40",
+   "D": "48",
+   "E": "52"
+  },
+  "gabarito": "E",
+  "comentario": "Seja x o número de clientes com apenas consórcio; então 2x têm apenas previdência. Somando todas as regiões do diagrama: 2x + x + 12 + 18 = 90 ⇒ 3x = 60 ⇒ x = 20. Apenas previdência: 2 · 20 = 40. Têm previdência (apenas previdência ou os dois produtos): 40 + 12 = 52. A) 20 é o número de clientes com apenas consórcio. B) 32 é o total de clientes com consórcio (20 + 12). C) 40 considera só quem tem apenas previdência, esquecendo os 12 que têm os dois. D) 48 omite a região dos 12 clientes ao montar a equação (3x = 72) e também não a soma no final."
+ },
+ {
+  "id": "MAT-051",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um banco cobra de empresas uma tarifa mensal composta de uma parte fixa de R$ 12,00 mais R$ 0,35 por transação realizada. Assim, o valor C(x), em reais, para x transações é dado por C(x) = 12 + 0,35x. Uma empresa que realizou 80 transações em um mês pagará",
+  "alternativas": {
+   "A": "R$ 28,00",
+   "B": "R$ 40,00",
+   "C": "R$ 47,00",
+   "D": "R$ 960,00",
+   "E": "R$ 988,00"
+  },
+  "gabarito": "B",
+  "comentario": "Basta substituir x = 80 na lei da função afim: C(80) = 12 + 0,35 × 80 = 12 + 28 = 40. A parte fixa (coeficiente linear) é cobrada uma única vez, e a parte variável (coeficiente angular) é multiplicada pela quantidade de transações. A) considera apenas a parte variável e esquece a parte fixa. C) soma 12 + 35, tratando 0,35 como 35 reais no total. D) multiplica a parte fixa pelo número de transações. E) soma 12 + 0,35 e multiplica o total por 80."
+ },
+ {
+  "id": "MAT-052",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Uma função afim f satisfaz f(2) = 7 e f(5) = 16. O valor de f(10) é",
+  "alternativas": {
+   "A": "32",
+   "B": "31",
+   "C": "35",
+   "D": "30",
+   "E": "46"
+  },
+  "gabarito": "B",
+  "comentario": "Em f(x) = ax + b, a taxa de variação é a = (16 − 7)/(5 − 2) = 9/3 = 3. Com f(2) = 7: 3 × 2 + b = 7, logo b = 1. Então f(x) = 3x + 1 e f(10) = 30 + 1 = 31. A) dobra f(5), como se f fosse proporcional a x. C) multiplica f(2) por 5, supondo proporcionalidade direta. D) usa só o coeficiente angular e esquece o termo b = 1. E) soma 3 × 10 a f(5), em vez de 3 × 5."
+ },
+ {
+  "id": "MAT-053",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O lucro mensal L, em milhares de reais, de uma pequena empresa ao vender x centenas de unidades de um produto é dado por L(x) = −2x² + 80x − 600. O lucro máximo, em milhares de reais, é",
+  "alternativas": {
+   "A": "20",
+   "B": "600",
+   "C": "200",
+   "D": "800",
+   "E": "1.400"
+  },
+  "gabarito": "C",
+  "comentario": "Como a = −2 < 0, a parábola tem concavidade para baixo e o máximo ocorre no vértice. xᵥ = −b/(2a) = −80/(−4) = 20. L(20) = −2 × 400 + 80 × 20 − 600 = −800 + 1.600 − 600 = 200. Pode-se também usar yᵥ = −Δ/(4a): Δ = 6.400 − 4.800 = 1.600, e yᵥ = −1.600/(−8) = 200. A) é a abscissa do vértice (quantidade vendida), e não o lucro. B) é o valor absoluto do termo independente. D) ignora o termo −600 ao calcular o valor máximo. E) soma 600 em vez de subtrair, errando o sinal do termo independente."
+ },
+ {
+  "id": "MAT-054",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O conjunto de valores reais de x para os quais f(x) = x² − 5x + 6 é negativa é",
+  "alternativas": {
+   "A": "{x ∈ ℝ | x < 2 ou x > 3}",
+   "B": "{x ∈ ℝ | 2 ≤ x ≤ 3}",
+   "C": "{x ∈ ℝ | −3 < x < −2}",
+   "D": "{x ∈ ℝ | x < −3 ou x > −2}",
+   "E": "{x ∈ ℝ | 2 < x < 3}"
+  },
+  "gabarito": "E",
+  "comentario": "As raízes de x² − 5x + 6 = 0 são 2 e 3 (soma 5, produto 6). Como a = 1 > 0, a parábola tem concavidade para cima: é negativa entre as raízes e positiva fora delas. Logo, f(x) < 0 para 2 < x < 3, com extremos excluídos. A) é onde a função é positiva. B) inclui as raízes, onde f(x) = 0, que não é negativo. C) troca os sinais das raízes. D) troca os sinais das raízes e o intervalo de sinal."
+ },
+ {
+  "id": "MAT-055",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O valor de um investimento, em reais, t anos após a aplicação, é dado por V(t) = 5.000 · 2^(t/3). Após 12 anos, o valor do investimento será de",
+  "alternativas": {
+   "A": "R$ 20.000,00",
+   "B": "R$ 40.000,00",
+   "C": "R$ 80.000,00",
+   "D": "R$ 60.000,00",
+   "E": "R$ 160.000,00"
+  },
+  "gabarito": "C",
+  "comentario": "Substituindo t = 12: V(12) = 5.000 · 2^(12/3) = 5.000 · 2⁴ = 5.000 · 16 = 80.000. O valor dobra a cada 3 anos; em 12 anos há 4 duplicações: 5.000 → 10.000 → 20.000 → 40.000 → 80.000. A) multiplica 5.000 por 4 (número de períodos), em vez de por 2⁴. B) considera apenas 3 duplicações. D) multiplica 5.000 por 12, tratando o crescimento como linear. E) considera 5 duplicações em 12 anos."
+ },
+ {
+  "id": "MAT-056",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O valor real de x que satisfaz a equação 4^x = 8^(x − 1) é",
+  "alternativas": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "−3",
+   "E": "−1"
+  },
+  "gabarito": "C",
+  "comentario": "Escrevem-se as duas potências na base 2: 4^x = (2²)^x = 2^(2x) e 8^(x − 1) = (2³)^(x − 1) = 2^(3x − 3). Igualando os expoentes: 2x = 3x − 3, logo x = 3. Conferência: 4³ = 64 e 8² = 64. A) escreve 2x = 3x − 1, sem distribuir o 3 sobre (x − 1). B) iguala 4x a 8(x − 1), multiplicando bases por expoentes. D) erra o sinal ao isolar x em 2x = 3x − 3. E) distribui mal e troca o sinal, obtendo 2x = 3x + 1."
+ },
+ {
+  "id": "MAT-057",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considerando log 2 = 0,301 e log 3 = 0,477, o valor de log 72 é",
+  "alternativas": {
+   "A": "2,033",
+   "B": "0,778",
+   "C": "1,857",
+   "D": "1,954",
+   "E": "1,732"
+  },
+  "gabarito": "C",
+  "comentario": "Fatorando, 72 = 8 × 9 = 2³ × 3². Pelas propriedades do logaritmo (produto vira soma e expoente vira fator): log 72 = 3 log 2 + 2 log 3 = 3 × 0,301 + 2 × 0,477 = 0,903 + 0,954 = 1,857. A) inverte os expoentes, calculando 2 log 2 + 3 log 3 (log 108). B) calcula log 2 + log 3 = log 6, sem os expoentes. D) calcula 1 + 2 log 3, que é log 90. E) calcula log 2 + 3 log 3, que é log 54."
+ },
+ {
+  "id": "MAT-058",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um capital aplicado a juros compostos de 2% ao mês dobra de valor após n meses, isto é, 1,02ⁿ = 2. Considerando log 2 = 0,3010 e log 1,02 = 0,0086, o valor de n é",
+  "alternativas": {
+   "A": "3,5",
+   "B": "30",
+   "C": "50",
+   "D": "70",
+   "E": "35"
+  },
+  "gabarito": "E",
+  "comentario": "Aplicando logaritmo aos dois membros de 1,02ⁿ = 2: n · log 1,02 = log 2. Logo, n = 0,3010 ÷ 0,0086 = 35 meses. Nos juros compostos, o prazo de duplicação é menor que nos juros simples, porque os juros incidem sobre juros. A) erra a casa decimal de log 1,02, usando 0,086. B) aproxima log 1,02 por 0,01. C) usa juros simples: 2% × 50 = 100%. D) calcula o prazo para quadruplicar (log 4 = 0,6020)."
+ },
+ {
+  "id": "MAT-059",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sejam as funções reais f(x) = 2x + 1 e g(x) = x² − 3. O valor de f(g(2)) + g(f(1)) é",
+  "alternativas": {
+   "A": "9",
+   "B": "19",
+   "C": "−1",
+   "D": "7",
+   "E": "25"
+  },
+  "gabarito": "A",
+  "comentario": "Na composição, calcula-se primeiro a função de dentro. g(2) = 4 − 3 = 1, então f(g(2)) = f(1) = 2 × 1 + 1 = 3. f(1) = 3, então g(f(1)) = g(3) = 9 − 3 = 6. Soma: 3 + 6 = 9. B) inverte as composições, calculando g(f(2)) + f(g(1)). C) multiplica as funções em vez de compô-las. D) soma os valores das funções em vez de compô-las. E) calcula as duas composições no ponto x = 2."
+ },
+ {
+  "id": "MAT-060",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O conjunto solução, em ℝ, da equação log₂ x + log₂ (x − 2) = 3 é",
+  "alternativas": {
+   "A": "{−2, 4}",
+   "B": "{−2}",
+   "C": "{4}",
+   "D": "{5}",
+   "E": "{3}"
+  },
+  "gabarito": "C",
+  "comentario": "Condição de existência: x > 0 e x − 2 > 0, ou seja, x > 2. Pela propriedade do produto: log₂ [x(x − 2)] = 3, logo x(x − 2) = 2³ = 8, isto é, x² − 2x − 8 = 0, com raízes 4 e −2. Só x = 4 satisfaz x > 2. S = {4}. A) não verifica a condição de existência: −2 torna os logaritmandos negativos. B) fica justamente com a raiz que não satisfaz o domínio. D) soma os logaritmandos (x + x − 2 = 8) em vez de multiplicá-los. E) iguala x(x − 2) a 3, sem aplicar a definição de logaritmo."
+ },
+ {
+  "id": "MAT-119",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um pacote de serviços cobra uma tarifa mensal fixa de R$ 9,00 mais R$ 1,50 por extrato impresso. Em determinado mês, um cliente pagou R$ 27,00 por esse pacote. Quantos extratos impressos ele solicitou?",
+  "alternativas": {
+   "A": "12",
+   "B": "18",
+   "C": "24",
+   "D": "27",
+   "E": "36"
+  },
+  "gabarito": "A",
+  "comentario": "O valor pago é V(x) = 9 + 1,5x, em que x é o número de extratos. Fazendo V(x) = 27: 1,5x = 27 − 9 = 18 ⇒ x = 18 ÷ 1,5 = 12 extratos. Conferência: 9 + 1,5 · 12 = 9 + 18 = 27. B) 18 é o valor, em reais, gasto com os extratos (ou 27 ÷ 1,5, ignorando a tarifa fixa), e não a quantidade. C) 24 soma a tarifa fixa ao total antes de dividir: (27 + 9) ÷ 1,5. D) 27 confunde o valor pago com a quantidade de extratos. E) 36 soma a tarifa fixa ao total (27 + 9) e não divide pelo preço de cada extrato."
+ },
+ {
+  "id": "MAT-120",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "O valor de log₂ 64 + log₃ (1/9) é",
+  "alternativas": {
+   "A": "−12",
+   "B": "−4",
+   "C": "3",
+   "D": "4",
+   "E": "8"
+  },
+  "gabarito": "D",
+  "comentario": "log₂ 64 = 6, pois 2⁶ = 64. log₃ (1/9) = −2, pois 3⁻² = 1/3² = 1/9. Soma: 6 + (−2) = 4. A) −12 multiplica os logaritmos, 6 · (−2), em vez de somá-los. B) −4 troca os sinais dos dois logaritmos. C) 3 divide 6 por 2, desprezando o sinal negativo. E) 8 considera log₃ (1/9) = 2, esquecendo que o logaritmo de um número entre 0 e 1, em base maior que 1, é negativo."
+ },
+ {
+  "id": "MAT-121",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "A quantidade mensal q de contratos de um seguro vendidos por uma corretora depende do preço mensal p, em reais, segundo a lei q = 200 − 4p. A receita mensal é R = p · q. Quando a receita é máxima, a quantidade de contratos vendidos é",
+  "alternativas": {
+   "A": "25",
+   "B": "50",
+   "C": "100",
+   "D": "200",
+   "E": "2.500"
+  },
+  "gabarito": "C",
+  "comentario": "R(p) = p(200 − 4p) = −4p² + 200p, parábola com concavidade para baixo. O preço que maximiza a receita é a abscissa do vértice: p = −b/(2a) = −200/(2 · (−4)) = 25 (ponto médio entre as raízes 0 e 50). Quantidade: q = 200 − 4 · 25 = 100 contratos, com receita máxima de 25 · 100 = R$ 2.500,00. A) 25 é o preço ótimo, e não a quantidade. B) 50 é a raiz não nula de R, preço que zera as vendas. D) 200 é a quantidade vendida com preço zero. E) 2.500 é a receita máxima, em reais."
+ },
+ {
+  "id": "MAT-122",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Seja f: ℝ → ℝ a função definida por f(x) = (2x − 3)/5. O valor de f⁻¹(3) é",
+  "alternativas": {
+   "A": "0,6",
+   "B": "5/3",
+   "C": "6",
+   "D": "9",
+   "E": "12"
+  },
+  "gabarito": "D",
+  "comentario": "f⁻¹(3) é o valor de x tal que f(x) = 3. Então (2x − 3)/5 = 3 ⇒ 2x − 3 = 15 ⇒ 2x = 18 ⇒ x = 9. Conferência: f(9) = (18 − 3)/5 = 3. De modo geral, a inversa é f⁻¹(y) = (5y + 3)/2, e f⁻¹(3) = 18/2 = 9. A) 0,6 é f(3), e não f⁻¹(3). B) 5/3 é o inverso multiplicativo de f(3), confundindo função inversa com 1/f. C) 6 troca o sinal do 3 ao isolar x: (15 − 3)/2. E) 12 troca o sinal e ainda esquece de dividir por 2: 15 − 3."
+ },
+ {
+  "id": "MAT-123",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "O valor real de x que satisfaz a equação 2^(x + 2) − 2^(x − 1) = 112 é",
+  "alternativas": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "7",
+   "E": "32"
+  },
+  "gabarito": "C",
+  "comentario": "Coloque 2^x em evidência: 2^(x + 2) = 4 · 2^x e 2^(x − 1) = 2^x/2. Assim, 2^x · (4 − 1/2) = 112 ⇒ 2^x · 7/2 = 112 ⇒ 2^x = 112 · 2/7 = 32 = 2⁵ ⇒ x = 5. Conferência: 2⁷ − 2⁴ = 128 − 16 = 112. A) 3 é apenas a diferença entre os expoentes, (x + 2) − (x − 1). B) 4 vem da fatoração 112 = 2⁴ · 7, tomando um expoente sem resolver a equação. D) 7 é o numerador do fator 7/2 obtido na evidência, e não a incógnita. E) 32 é o valor de 2^x, e não de x."
+ },
+ {
+  "id": "MAT-124",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a função f(x) = x² − 6x + k, em que k é uma constante real. A equação f(x) = 0 tem duas raízes reais distintas e ambas positivas se, e somente se,",
+  "alternativas": {
+   "A": "0 < k < 9",
+   "B": "k < 9",
+   "C": "k ≤ 9",
+   "D": "k > 9",
+   "E": "0 < k ≤ 9"
+  },
+  "gabarito": "A",
+  "comentario": "Duas raízes reais distintas exigem Δ > 0: 36 − 4k > 0 ⇒ k < 9. Para que ambas sejam positivas, a soma e o produto das raízes devem ser positivos: soma = 6 > 0 (sempre) e produto = k > 0. Juntando as condições: 0 < k < 9. B) k < 9 garante raízes distintas, mas permite k ≤ 0, com raiz nula ou negativa (k = 0 dá as raízes 0 e 6). C) k ≤ 9 inclui k = 9, que gera raiz dupla, além de valores não positivos. D) k > 9 dá Δ < 0, sem raízes reais. E) 0 < k ≤ 9 inclui k = 9, caso da raiz dupla x = 3."
+ },
+ {
+  "id": "MAT-125",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um capital A, de R$ 20.000,00, é aplicado a juros compostos de 8% ao ano, e um capital B, de R$ 30.000,00, é aplicado, na mesma data, a juros compostos de 4% ao ano. Considere log 2 = 0,3010, log 3 = 0,4771, log 1,04 = 0,0170 e log 1,08 = 0,0334. O menor número inteiro de anos após o qual o montante de A supera o montante de B é",
+  "alternativas": {
+   "A": "6",
+   "B": "10",
+   "C": "11",
+   "D": "26",
+   "E": "48"
+  },
+  "gabarito": "C",
+  "comentario": "Queremos 20.000 · 1,08^t > 30.000 · 1,04^t ⇒ (1,08/1,04)^t > 1,5. Aplicando logaritmo: t · (log 1,08 − log 1,04) > log 3 − log 2 ⇒ t · (0,0334 − 0,0170) > 0,4771 − 0,3010 ⇒ t · 0,0164 > 0,1761 ⇒ t > 10,7. O menor inteiro é 11. A) 6 ignora o crescimento do capital B (1,08^t > 1,5 ⇒ t > 5,3). B) 10 arredonda 10,7 para baixo; com 10 anos, A ainda não superou B. D) 26 usa juros simples: 20.000 + 1.600t > 30.000 + 1.200t ⇒ t > 25. E) 48 usa log 6 = 0,4771 + 0,3010 no lugar de log 1,5 (0,7781 ÷ 0,0164 ≈ 47,4)."
+ },
+ {
+  "id": "MAT-126",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um equipamento de autoatendimento perde 20% de seu valor a cada ano, em relação ao valor do ano anterior, de modo que V(t) = V₀ · 0,8^t. Considere log 2 = 0,301. Após quantos anos completos, no mínimo, o valor do equipamento ficará abaixo de 25% do valor inicial?",
+  "alternativas": {
+   "A": "4",
+   "B": "5",
+   "C": "6",
+   "D": "7",
+   "E": "8"
+  },
+  "gabarito": "D",
+  "comentario": "Queremos 0,8^t < 0,25. Com logaritmos: log 0,8 = log 8 − 1 = 3 · 0,301 − 1 = −0,097 e log 0,25 = −log 4 = −0,602. Então t · (−0,097) < −0,602 ⇒ t > 0,602/0,097 ≈ 6,2 (a desigualdade se inverte ao dividir por número negativo). O menor inteiro é 7. Conferência: 0,8⁶ ≈ 0,262 e 0,8⁷ ≈ 0,210. A) 4 supõe depreciação linear de 20% do valor inicial por ano (1 − 0,2t < 0,25). B) 5 basta para ficar abaixo de um terço (0,8⁵ ≈ 0,328), mas não de 25%. C) 6 arredonda 6,2 para baixo; com 6 anos, o valor ainda é cerca de 26,2%. E) 8 não é o mínimo, pois com 7 anos o valor já está abaixo de 25%."
+ },
+ {
+  "id": "MAT-127",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma agência vende um pacote de serviços por R$ 40,00 mensais e tem 300 clientes nesse pacote. Um estudo indica que, a cada aumento de R$ 2,00 no preço, 10 clientes cancelam o pacote. Considerando apenas aumentos de preço em múltiplos de R$ 2,00, a receita mensal máxima que a agência pode obter com o pacote é",
+  "alternativas": {
+   "A": "R$ 10.500,00",
+   "B": "R$ 11.250,00",
+   "C": "R$ 12.000,00",
+   "D": "R$ 12.500,00",
+   "E": "R$ 15.000,00"
+  },
+  "gabarito": "D",
+  "comentario": "Com n aumentos de R$ 2,00: preço = 40 + 2n e clientes = 300 − 10n. Receita: R(n) = (40 + 2n)(300 − 10n) = −20n² + 200n + 12.000. O máximo ocorre no vértice, n = −b/(2a) = −200/(−40) = 5: preço de R$ 50,00, 250 clientes e receita de 50 · 250 = R$ 12.500,00. A) R$ 10.500,00 erra o sinal do vértice (n = −5: 30 · 350). B) R$ 11.250,00 usa preço de R$ 45,00 com 250 clientes, somando só R$ 1,00 por aumento. C) R$ 12.000,00 é a receita atual, sem aumento. E) R$ 15.000,00 aplica o preço de R$ 50,00 sem descontar os clientes perdidos."
+ },
+ {
+  "id": "MAT-128",
+  "materia": "Matemática",
+  "topico": "Relações e funções; polinomiais, exponenciais e logarítmicas",
+  "topico_n": 6,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Sabendo que log₂ 3 = a e log₃ 5 = b, o valor de log₂ 15, em função de a e b, é",
+  "alternativas": {
+   "A": "a + b",
+   "B": "ab",
+   "C": "a + b + 1",
+   "D": "b(1 + a)",
+   "E": "a(1 + b)"
+  },
+  "gabarito": "E",
+  "comentario": "Como 15 = 3 · 5, log₂ 15 = log₂ 3 + log₂ 5. Pela mudança de base, log₃ 5 = log₂ 5 / log₂ 3, logo log₂ 5 = log₂ 3 · log₃ 5 = a · b. Assim, log₂ 15 = a + ab = a(1 + b). A) a + b soma log₃ 5 como se fosse log₂ 5, ignorando a mudança de base. B) ab é apenas log₂ 5, faltando a parcela log₂ 3. C) a + b + 1 comete o erro de A e ainda soma 1 indevidamente. D) b(1 + a) = b + ab troca a por b na primeira parcela; b é log₃ 5, e não log₂ 3."
+ },
+ {
+  "id": "MAT-061",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "A matriz A = (aᵢⱼ), de ordem 2 × 3, é definida por aᵢⱼ = 2i − j. A soma de todos os elementos de A é",
+  "alternativas": {
+   "A": "0",
+   "B": "15",
+   "C": "30",
+   "D": "6",
+   "E": "−15"
+  },
+  "gabarito": "D",
+  "comentario": "Para i = 1: a₁₁ = 2 − 1 = 1, a₁₂ = 2 − 2 = 0, a₁₃ = 2 − 3 = −1 (soma 0). Para i = 2: a₂₁ = 4 − 1 = 3, a₂₂ = 4 − 2 = 2, a₂₃ = 4 − 3 = 1 (soma 6). Soma total: 0 + 6 = 6. A) soma apenas os elementos da 1ª linha. B) troca os papéis de i e j, usando aᵢⱼ = 2j − i. C) usa aᵢⱼ = 2i + j, trocando a subtração por adição. E) usa aᵢⱼ = i − 2j, trocando os coeficientes."
+ },
+ {
+  "id": "MAT-062",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sejam A = [1 2; 3 4] e B = [2 0; 1 3]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). O produto A · B é",
+  "alternativas": {
+   "A": "[4 6; 10 12]",
+   "B": "[2 4; 10 14]",
+   "C": "[2 0; 3 12]",
+   "D": "[3 2; 4 7]",
+   "E": "[2 7; 6 15]"
+  },
+  "gabarito": "A",
+  "comentario": "No produto matricial, cada elemento cᵢⱼ é a soma dos produtos da linha i de A pela coluna j de B. c₁₁ = 1·2 + 2·1 = 4; c₁₂ = 1·0 + 2·3 = 6; c₂₁ = 3·2 + 4·1 = 10; c₂₂ = 3·0 + 4·3 = 12. Logo, A · B = [4 6; 10 12]. B) é o produto B · A; o produto de matrizes não é comutativo. C) multiplica elemento a elemento, o que não é o produto matricial. D) é a soma A + B. E) multiplica linha de A por linha de B."
+ },
+ {
+  "id": "MAT-063",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Seja A = [1 −2; 3 0] e seja Aᵗ a transposta de A. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). A matriz 2A − Aᵗ é",
+  "alternativas": {
+   "A": "[1 −2; 3 0]",
+   "B": "[1 −7; 8 0]",
+   "C": "[1 8; −7 0]",
+   "D": "[3 −1; 4 0]",
+   "E": "[−1 7; −8 0]"
+  },
+  "gabarito": "B",
+  "comentario": "A transposta troca linhas por colunas: Aᵗ = [1 3; −2 0]. Além disso, 2A = [2 −4; 6 0]. Subtraindo elemento a elemento: 2A − Aᵗ = [2 − 1  −4 − 3; 6 − (−2)  0 − 0] = [1 −7; 8 0]. A) usa A no lugar de Aᵗ, obtendo 2A − A = A. C) calcula 2Aᵗ − A, trocando as matrizes. D) soma Aᵗ em vez de subtrair. E) calcula Aᵗ − 2A, invertendo a ordem da subtração."
+ },
+ {
+  "id": "MAT-064",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sejam A uma matriz de ordem 3 × 2 e B uma matriz de ordem 2 × 4. Sobre os produtos A · B e B · A, é correto afirmar que",
+  "alternativas": {
+   "A": "A · B existe e é de ordem 2 × 2.",
+   "B": "B · A existe e é de ordem 2 × 2.",
+   "C": "A · B e B · A existem e têm a mesma ordem.",
+   "D": "A · B existe e é de ordem 3 × 4, mas B · A não existe.",
+   "E": "A · B não existe, pois A e B têm ordens diferentes."
+  },
+  "gabarito": "D",
+  "comentario": "O produto X · Y existe quando o número de colunas de X é igual ao número de linhas de Y, e o resultado tem as linhas de X e as colunas de Y. Em A · B: A tem 2 colunas e B tem 2 linhas, logo existe e é 3 × 4. Em B · A: B tem 4 colunas e A tem 3 linhas, logo não existe. A) toma as dimensões internas, e não as externas, para a ordem do produto. B) B tem 4 colunas e A tem 3 linhas; o produto não é definido. C) B · A não está definido. E) matrizes de ordens diferentes podem ser multiplicadas se colunas de uma = linhas da outra."
+ },
+ {
+  "id": "MAT-065",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Seja A = [3 1; 5 2]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). A matriz inversa de A é",
+  "alternativas": {
+   "A": "[2 1; 5 3]",
+   "B": "[−2 1; 5 −3]",
+   "C": "[3 −1; −5 2]",
+   "D": "[2 −1; −5 3]",
+   "E": "[2 −5; −1 3]"
+  },
+  "gabarito": "D",
+  "comentario": "Para M = [a b; c d] com det M ≠ 0, a inversa é (1/det M) · [d −b; −c a]. Aqui, det A = 3 · 2 − 1 · 5 = 1. Logo, A⁻¹ = [2 −1; −5 3]. Conferência: A · A⁻¹ = [3·2 + 1·(−5)  3·(−1) + 1·3; 5·2 + 2·(−5)  5·(−1) + 2·3] = [1 0; 0 1]. A) troca a diagonal principal, mas não inverte os sinais da secundária. B) é a oposta da inversa; A vezes ela dá −I. C) troca os sinais da secundária, mas não troca a diagonal principal de posição. E) é a transposta da inversa, que não satisfaz A · X = I."
+ },
+ {
+  "id": "MAT-129",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Seja A = (aᵢⱼ) a matriz quadrada de ordem 3 definida por aᵢⱼ = i · j + i − j. O traço de A, isto é, a soma dos elementos da diagonal principal, é",
+  "alternativas": {
+   "A": "6",
+   "B": "10",
+   "C": "14",
+   "D": "26",
+   "E": "36"
+  },
+  "gabarito": "C",
+  "comentario": "Na diagonal principal, i = j, logo aᵢᵢ = i · i + i − i = i². Assim, a₁₁ = 1, a₂₂ = 4 e a₃₃ = 9, e o traço é 1 + 4 + 9 = 14. A) 6 soma apenas os índices 1 + 2 + 3, como se aᵢᵢ = i. B) 10 é a soma da diagonal secundária: a₁₃ = 3 + 1 − 3 = 1, a₂₂ = 4 e a₃₁ = 3 + 3 − 1 = 5. D) 26 troca o sinal de j, usando aᵢᵢ = i² + 2i: 3 + 8 + 15. E) 36 é a soma de todos os nove elementos da matriz."
+ },
+ {
+  "id": "MAT-130",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Sejam as matrizes A = [1 3; −2 4] e B = [5 −1; 6 0]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). A matriz X que satisfaz a equação 2X − A = B é",
+  "alternativas": {
+   "A": "[2 −2; 4 −2]",
+   "B": "[3 1; 2 2]",
+   "C": "[6 2; 4 4]",
+   "D": "[4 −4; 8 −4]",
+   "E": "[−2 2; −4 2]"
+  },
+  "gabarito": "B",
+  "comentario": "Isolando X: 2X = A + B ⇒ X = (A + B)/2. A + B = [1 + 5, 3 + (−1); −2 + 6, 4 + 0] = [6 2; 4 4]. Dividindo cada elemento por 2: X = [3 1; 2 2]. Conferência: 2X − A = [6 − 1, 2 − 3; 4 + 2, 4 − 4] = [5 −1; 6 0] = B. A) é (B − A)/2: ao isolar X, o sinal de A foi trocado. C) é A + B, sem a divisão por 2. D) é B − A, que acumula os dois erros anteriores. E) é (A − B)/2, que troca o sinal de B."
+ },
+ {
+  "id": "MAT-131",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Duas agências, X e Y, venderam três tipos de seguro, S1, S2 e S3. As quantidades vendidas estão na matriz Q = [10 4 6; 8 5 3], de ordem 2 × 3, em que a 1ª linha corresponde à agência X, a 2ª linha à agência Y e as colunas correspondem a S1, S2 e S3, nessa ordem (o ponto e vírgula separa as linhas). A comissão, em reais, por unidade vendida está na matriz coluna C, cujos elementos são 200 (S1), 350 (S2) e 150 (S3). No produto Q · C, o elemento que corresponde à comissão total da agência Y é",
+  "alternativas": {
+   "A": "R$ 3.600,00",
+   "B": "R$ 3.800,00",
+   "C": "R$ 4.250,00",
+   "D": "R$ 4.300,00",
+   "E": "R$ 8.100,00"
+  },
+  "gabarito": "B",
+  "comentario": "Q · C é uma matriz 2 × 1: cada linha de Q é multiplicada, termo a termo, pela coluna C, e os produtos são somados. Agência Y (2ª linha): 8 · 200 + 5 · 350 + 3 · 150 = 1.600 + 1.750 + 450 = R$ 3.800,00. A) R$ 3.600,00 multiplica apenas a 1ª coluna de Q, (10 + 8) · 200. C) R$ 4.250,00 troca as comissões de S1 e S2 na conta da agência Y (8 · 350 + 5 · 200 + 3 · 150). D) R$ 4.300,00 é a comissão da agência X (2.000 + 1.400 + 900). E) R$ 8.100,00 soma as comissões das duas agências."
+ },
+ {
+  "id": "MAT-132",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Seja A = [2 1; 1 1]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). Sendo I a matriz identidade de ordem 2, a matriz A² − 3A + I é",
+  "alternativas": {
+   "A": "I",
+   "B": "−I",
+   "C": "[−1 −2; −2 −1]",
+   "D": "[5 3; 3 2]",
+   "E": "a matriz nula."
+  },
+  "gabarito": "E",
+  "comentario": "A² = A · A = [2 · 2 + 1 · 1, 2 · 1 + 1 · 1; 1 · 2 + 1 · 1, 1 · 1 + 1 · 1] = [5 3; 3 2]. 3A = [6 3; 3 3]. Então A² − 3A = [−1 0; 0 −1] = −I, e A² − 3A + I = −I + I, que é a matriz nula. A) I resulta de errar o sinal em A² − 3A, obtendo +I. B) −I é apenas A² − 3A, esquecendo de somar I. C) [−1 −2; −2 −1] calcula A² elevando cada elemento ao quadrado ([4 1; 1 1]), o que não é o produto de matrizes. D) [5 3; 3 2] é apenas A²."
+ },
+ {
+  "id": "MAT-133",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Sejam M = [1 2; 3 4] e N = [5 6; 7 8]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). Seja X a matriz de ordem 2 tal que X · M = N. O elemento da 1ª linha e 2ª coluna de X é",
+  "alternativas": {
+   "A": "−4",
+   "B": "−2",
+   "C": "−1",
+   "D": "2",
+   "E": "3"
+  },
+  "gabarito": "D",
+  "comentario": "Multiplicando à direita por M⁻¹: X = N · M⁻¹ (a ordem importa, pois o produto de matrizes não é comutativo). det M = 1 · 4 − 2 · 3 = −2 e M⁻¹ = (1/−2) · [4 −2; −3 1] = [−2 1; 3/2 −1/2]. X = N · M⁻¹ = [5(−2) + 6(3/2), 5(1) + 6(−1/2); 7(−2) + 8(3/2), 7(1) + 8(−1/2)] = [−1 2; −2 3]. Logo, x₁₂ = 2. Conferência: [−1 2; −2 3] · [1 2; 3 4] = [5 6; 7 8]. A) −4 é o elemento correspondente de M⁻¹ · N, com a ordem errada. B) −2 é x₂₁. C) −1 é x₁₁. E) 3 divide elemento a elemento (6 ÷ 2), operação que não resolve equações matriciais."
+ },
+ {
+  "id": "MAT-134",
+  "materia": "Matemática",
+  "topico": "Matrizes",
+  "topico_n": 7,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Seja A = [0 1; −1 0]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). Sendo I a matriz identidade de ordem 2, a matriz A²⁰²⁶ é igual a",
+  "alternativas": {
+   "A": "I",
+   "B": "−I",
+   "C": "A",
+   "D": "−A",
+   "E": "a matriz nula."
+  },
+  "gabarito": "B",
+  "comentario": "Calcule as primeiras potências: A² = [0 · 0 + 1 · (−1), 0 · 1 + 1 · 0; −1 · 0 + 0 · (−1), −1 · 1 + 0 · 0] = [−1 0; 0 −1] = −I. Então A⁴ = (A²)² = (−I)² = I, e as potências se repetem de 4 em 4. Como 2026 = 4 · 506 + 2, temos A²⁰²⁶ = (A⁴)⁵⁰⁶ · A² = I · (−I) = −I. A) I seria o resultado se o expoente fosse múltiplo de 4. C) A corresponde a expoentes da forma 4k + 1. D) −A corresponde a expoentes da forma 4k + 3. E) A matriz nula nunca aparece, pois A é inversível (det A = 1)."
+ },
+ {
+  "id": "MAT-066",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considere a matriz M = [x 3; 2 x]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). O valor positivo de x para o qual det M = 10 é",
+  "alternativas": {
+   "A": "2",
+   "B": "√10",
+   "C": "8",
+   "D": "4",
+   "E": "16"
+  },
+  "gabarito": "D",
+  "comentario": "O determinante de uma matriz 2 × 2 é o produto da diagonal principal menos o produto da diagonal secundária: det M = x · x − 3 · 2 = x² − 6. Fazendo x² − 6 = 10, temos x² = 16, logo x = 4 ou x = −4. O valor positivo é 4. A) soma os produtos das diagonais: x² + 6 = 10. B) ignora o produto da diagonal secundária, fazendo x² = 10. C) divide 16 por 2 em vez de extrair a raiz quadrada. E) encontra x² = 16, mas não extrai a raiz."
+ },
+ {
+  "id": "MAT-067",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "O determinante da matriz de ordem 3 cujas linhas são (1, 2, 0), (3, −1, 4) e (2, 1, 1) é",
+  "alternativas": {
+   "A": "−5",
+   "B": "10",
+   "C": "15",
+   "D": "25",
+   "E": "5"
+  },
+  "gabarito": "E",
+  "comentario": "Pela regra de Sarrus: produtos no sentido da diagonal principal: 1·(−1)·1 + 2·4·2 + 0·3·1 = −1 + 16 + 0 = 15. Produtos no sentido da diagonal secundária: 0·(−1)·2 + 1·4·1 + 2·3·1 = 0 + 4 + 6 = 10. Determinante: 15 − 10 = 5. A) subtrai os produtos na ordem inversa (secundária − principal). B) considera só a soma dos produtos no sentido da diagonal secundária. C) considera só a soma dos produtos no sentido da diagonal principal. D) soma as duas parcelas em vez de subtraí-las."
+ },
+ {
+  "id": "MAT-068",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Seja A uma matriz quadrada de ordem 3 com det A = 3. O determinante da matriz 2A é",
+  "alternativas": {
+   "A": "6",
+   "B": "24",
+   "C": "12",
+   "D": "9",
+   "E": "48"
+  },
+  "gabarito": "B",
+  "comentario": "Multiplicar uma matriz de ordem n por um número k multiplica cada uma das n linhas por k, e cada linha multiplicada por k multiplica o determinante por k. Logo, det(kA) = kⁿ · det A. Com n = 3 e k = 2: det(2A) = 2³ · 3 = 8 · 3 = 24. A) multiplica o determinante por 2, esquecendo que todas as linhas foram multiplicadas. C) usa 2², como se a matriz fosse de ordem 2. D) eleva o determinante ao quadrado, sem relação com a propriedade. E) usa 2⁴, como se a matriz fosse de ordem 4."
+ },
+ {
+  "id": "MAT-069",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Sejam A e B matrizes quadradas de ordem 2, com det A = 4 e det B = −2. O determinante da matriz A · B⁻¹ é",
+  "alternativas": {
+   "A": "−2",
+   "B": "−8",
+   "C": "2",
+   "D": "−1/2",
+   "E": "8"
+  },
+  "gabarito": "A",
+  "comentario": "Pelo teorema de Binet, det(X · Y) = det X · det Y. Além disso, det(B⁻¹) = 1/det B = 1/(−2) = −1/2. Logo, det(A · B⁻¹) = det A · det(B⁻¹) = 4 · (−1/2) = −2. B) multiplica det A por det B, esquecendo a inversa. C) acerta o módulo, mas perde o sinal de det B. D) calcula det B ÷ det A, invertendo a razão. E) multiplica os determinantes e perde o sinal."
+ },
+ {
+  "id": "MAT-135",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a matriz M = [3 −2; 5 4]. Notação: [a b; c d] indica a matriz cuja 1ª linha é (a, b) e cuja 2ª linha é (c, d). O determinante de M é",
+  "alternativas": {
+   "A": "−22",
+   "B": "−2",
+   "C": "2",
+   "D": "12",
+   "E": "22"
+  },
+  "gabarito": "E",
+  "comentario": "Para matriz de ordem 2, o determinante é o produto da diagonal principal menos o produto da diagonal secundária: det M = 3 · 4 − (−2) · 5 = 12 − (−10) = 12 + 10 = 22. A) −22 faz a subtração na ordem inversa (secundária menos principal). B) −2 inverte a ordem e ainda erra o sinal do −2: 10 − 12. C) 2 esquece o sinal negativo do −2: 12 − 10. D) 12 considera apenas o produto da diagonal principal."
+ },
+ {
+  "id": "MAT-136",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a matriz quadrada de ordem 3 cujas linhas são (x, 1, 2), (0, x, 1) e (1, 0, 1), em que x é um número real. Essa matriz NÃO é inversível quando x é igual a",
+  "alternativas": {
+   "A": "−1",
+   "B": "0",
+   "C": "1",
+   "D": "2",
+   "E": "nenhum valor real, pois ela é sempre inversível."
+  },
+  "gabarito": "C",
+  "comentario": "Pela regra de Sarrus, os produtos no sentido da diagonal principal somam x · x · 1 + 1 · 1 · 1 + 2 · 0 · 0 = x² + 1; os do sentido da diagonal secundária somam 2 · x · 1 + x · 1 · 0 + 1 · 0 · 1 = 2x. Logo, det = x² + 1 − 2x = (x − 1)². A matriz não é inversível quando det = 0, ou seja, x = 1. A) −1 resulta de escrever det = (x + 1)²; para x = −1, det = 4. B) 0 anula a diagonal principal, mas det = 1 para x = 0. D) 2 é o coeficiente de x, e não raiz; para x = 2, det = 1. E) é falsa, pois x = 1 anula o determinante."
+ },
+ {
+  "id": "MAT-137",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Seja A uma matriz quadrada de ordem 3 com det A = 6. A matriz B é obtida de A trocando-se de posição a 1ª e a 3ª linhas e, em seguida, multiplicando-se por 3 todos os elementos da 2ª linha. O determinante de B é",
+  "alternativas": {
+   "A": "−54",
+   "B": "−18",
+   "C": "−6",
+   "D": "18",
+   "E": "54"
+  },
+  "gabarito": "B",
+  "comentario": "Cada operação altera o determinante de forma conhecida: trocar duas linhas de posição troca o sinal do determinante (fator −1), e multiplicar uma única linha por 3 multiplica o determinante por 3. Logo, det B = 6 · (−1) · 3 = −18. Exemplo: com A diagonal de elementos 1, 2 e 3 (det 6), B tem determinante −18. A) −54 multiplica por 3² = 9, como se duas linhas tivessem sido multiplicadas por 3. C) −6 considera apenas a troca de linhas. D) 18 esquece que a troca de linhas inverte o sinal. E) 54 ignora a troca e ainda usa o fator 9."
+ },
+ {
+  "id": "MAT-138",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a matriz de ordem 3 cujas linhas são (1, 1, 1), (1, m, 1) e (1, 1, m²), em que m é um número real. O conjunto dos valores de m para os quais essa matriz NÃO é inversível é",
+  "alternativas": {
+   "A": "{−1, 1}",
+   "B": "{1}",
+   "C": "{0, 1}",
+   "D": "{−1, 0, 1}",
+   "E": "{−1}"
+  },
+  "gabarito": "A",
+  "comentario": "Subtraia a 1ª linha da 2ª e da 3ª (isso não altera o determinante): as linhas ficam (1, 1, 1), (0, m − 1, 0) e (0, 0, m² − 1). A matriz fica triangular, e o determinante é o produto da diagonal: det = 1 · (m − 1) · (m² − 1) = (m − 1)²(m + 1). A matriz não é inversível quando det = 0: m = 1 ou m = −1. B) {1} esquece que m² − 1 também se anula em m = −1. C) {0, 1} resolve m² = m em vez de m² = 1. D) {−1, 0, 1} inclui 0, mas para m = 0 o determinante vale 1. E) {−1} esquece a raiz m = 1."
+ },
+ {
+  "id": "MAT-139",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a matriz M, de ordem 4, cujas linhas são, nesta ordem: (1, 2, 0, 3), (0, 2, 0, 0), (4, 1, −1, 2) e (0, 5, 0, 3). O determinante de M é",
+  "alternativas": {
+   "A": "−6",
+   "B": "−3",
+   "C": "−2",
+   "D": "3",
+   "E": "6"
+  },
+  "gabarito": "A",
+  "comentario": "Use o teorema de Laplace pela 3ª coluna, cujo único elemento não nulo é a₃₃ = −1. Seu cofator é (−1)^(3+3) = +1 vezes o determinante obtido ao eliminar a 3ª linha e a 3ª coluna, de linhas (1, 2, 3), (0, 2, 0) e (0, 5, 3). Desenvolvendo esse determinante pela 2ª linha (só o 2 é não nulo, com sinal (−1)^(2+2) = +1): 2 · det[1 3; 0 3] = 2 · 3 = 6. Então det M = (−1) · 6 = −6. B) −3 esquece o fator 2. C) −2 esquece o fator 3 do determinante de ordem 2. D) 3 esquece os fatores 2 e −1. E) 6 esquece o sinal do elemento −1."
+ },
+ {
+  "id": "MAT-140",
+  "materia": "Matemática",
+  "topico": "Determinantes",
+  "topico_n": 8,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere a matriz P = [x 2; 3 x + 1], em que [a b; c d] indica a matriz de 1ª linha (a, b) e 2ª linha (c, d), e a matriz Q, de ordem 3, cujas linhas são (1, 0, 1), (0, x, 0) e (2, 1, 4). O produto dos valores reais de x para os quais det P = det Q é",
+  "alternativas": {
+   "A": "−6",
+   "B": "−2",
+   "C": "1",
+   "D": "3",
+   "E": "6"
+  },
+  "gabarito": "A",
+  "comentario": "det P = x(x + 1) − 2 · 3 = x² + x − 6. Para det Q, desenvolva pela 2ª linha, cujo único elemento não nulo é x, com sinal (−1)^(2+2) = +1: x · det[1 1; 2 4] = x · (4 − 2) = 2x. Igualando: x² + x − 6 = 2x ⇒ x² − x − 6 = 0, cujas raízes são 3 e −2. Produto: 3 · (−2) = −6 (ou c/a = −6/1). B) −2 é apenas uma das raízes. C) 1 é a soma das raízes, e não o produto. D) 3 é a outra raiz. E) 6 erra o sinal, usando −c/a para o produto."
+ },
+ {
+  "id": "MAT-070",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um caixa recebeu 30 cédulas, todas de R$ 20,00 ou de R$ 50,00, totalizando R$ 1.020,00. Quantas cédulas de R$ 50,00 ele recebeu?",
+  "alternativas": {
+   "A": "16",
+   "B": "15",
+   "C": "14",
+   "D": "20",
+   "E": "21"
+  },
+  "gabarito": "C",
+  "comentario": "Sejam x as cédulas de R$ 20,00 e y as de R$ 50,00: x + y = 30 e 20x + 50y = 1.020. Multiplicando a primeira por 20: 20x + 20y = 600. Subtraindo: 30y = 420, logo y = 14 (e x = 16). Conferência: 16 × 20 + 14 × 50 = 320 + 700 = 1.020. A) é a quantidade de cédulas de R$ 20,00. B) divide as cédulas igualmente, o que daria R$ 1.050,00. D) divide R$ 1.020,00 por 50, ignorando as cédulas de R$ 20,00. E) divide o excedente de R$ 420,00 por 20, e não por 30."
+ },
+ {
+  "id": "MAT-071",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considere o sistema linear\nx + y + z = 6\nx − y + z = 2\n2x + y − z = 1\nO valor de z na solução desse sistema é",
+  "alternativas": {
+   "A": "1",
+   "B": "2",
+   "C": "4",
+   "D": "6",
+   "E": "3"
+  },
+  "gabarito": "E",
+  "comentario": "Subtraindo a 2ª equação da 1ª: 2y = 4, logo y = 2. Então x + z = 4 (da 1ª) e 2x − z = 1 − 2 = −1 (da 3ª). Somando essas duas: 3x = 3, x = 1, e z = 4 − 1 = 3. Conferência na 3ª equação: 2 + 2 − 3 = 1. A) é o valor de x. B) é o valor de y. C) é o valor de x + z. D) é a soma x + y + z."
+ },
+ {
+  "id": "MAT-072",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Considere o sistema linear nas incógnitas x e y:\nkx + 2y = 3\n2x + y = 1\nEsse sistema é impossível quando k é igual a",
+  "alternativas": {
+   "A": "−4",
+   "B": "0",
+   "C": "2",
+   "D": "4",
+   "E": "3"
+  },
+  "gabarito": "D",
+  "comentario": "O determinante dos coeficientes é k · 1 − 2 · 2 = k − 4. Se k ≠ 4, o sistema é possível e determinado. Com k = 4, a 1ª equação vira 4x + 2y = 3, enquanto a 2ª multiplicada por 2 dá 4x + 2y = 2: mesmos coeficientes e termos diferentes. Não há solução: o sistema é impossível. A) erra o sinal no cálculo do determinante, fazendo k + 4 = 0. B) anula o coeficiente de x, mas o sistema ainda tem solução única. C) iguala k ao coeficiente de x da 2ª equação, mas o sistema continua determinado. E) compara k com o termo independente, sem relação com a classificação."
+ },
+ {
+  "id": "MAT-073",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "As tarifas de três serviços bancários, em reais, são X, Y e Z. Sabe-se que 2X + Y = 19, X + 2Z = 17 e Y + Z = 15. O valor de X + Y + Z é",
+  "alternativas": {
+   "A": "17",
+   "B": "25,5",
+   "C": "15",
+   "D": "19",
+   "E": "20"
+  },
+  "gabarito": "E",
+  "comentario": "Da 3ª equação, Y = 15 − Z. Substituindo na 1ª: 2X + 15 − Z = 19, ou seja, 2X − Z = 4. Da 2ª, X = 17 − 2Z. Então 2(17 − 2Z) − Z = 4, logo 34 − 5Z = 4 e Z = 6. Assim, X = 17 − 12 = 5 e Y = 15 − 6 = 9. Soma: 5 + 9 + 6 = 20. A) soma as equações (3X + 2Y + 3Z = 51) e divide por 3, mas os coeficientes não são iguais. B) soma as equações e divide por 2, com o mesmo erro de coeficientes. C) considera apenas Y + Z. D) considera apenas o valor de 2X + Y."
+ },
+ {
+  "id": "MAT-141",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma agência distribuiu 60 kits promocionais de três tipos, com custos unitários de R$ 10,00, R$ 20,00 e R$ 50,00, gastando, ao todo, R$ 1.200,00. Sabe-se que o número de kits de R$ 20,00 é o dobro do número de kits de R$ 50,00. Quantos kits de R$ 10,00 foram distribuídos?",
+  "alternativas": {
+   "A": "10",
+   "B": "20",
+   "C": "30",
+   "D": "40",
+   "E": "50"
+  },
+  "gabarito": "C",
+  "comentario": "Sejam x, y e z as quantidades de kits de R$ 10,00, R$ 20,00 e R$ 50,00. Temos x + y + z = 60, 10x + 20y + 50z = 1.200 e y = 2z. Substituindo y: x + 3z = 60 e 10x + 90z = 1.200. Da primeira, x = 60 − 3z; na segunda: 600 − 30z + 90z = 1.200 ⇒ 60z = 600 ⇒ z = 10. Logo, y = 20 e x = 30. Conferência: 300 + 400 + 500 = 1.200. A) 10 é o número de kits de R$ 50,00. B) 20 é o número de kits de R$ 20,00. D) 40 desconta do total só os kits de R$ 20,00. E) 50 desconta do total só os kits de R$ 50,00."
+ },
+ {
+  "id": "MAT-142",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em um mês, um cliente pagou R$ 38,50 por 3 saques extras e 5 extratos impressos; no mês seguinte, pagou R$ 30,80 por 4 saques extras e 2 extratos impressos. Mantidos os preços unitários, quanto custam, juntos, 1 saque extra e 1 extrato impresso?",
+  "alternativas": {
+   "A": "R$ 4,40",
+   "B": "R$ 5,50",
+   "C": "R$ 8,80",
+   "D": "R$ 9,90",
+   "E": "R$ 11,00"
+  },
+  "gabarito": "D",
+  "comentario": "Sejam s o preço de um saque extra e e o de um extrato. Temos 3s + 5e = 38,50 e 4s + 2e = 30,80. Somando as duas equações: 7s + 7e = 69,30 ⇒ s + e = 9,90. Resolvendo o sistema completo: da 2ª equação, e = 15,40 − 2s; na 1ª, 3s + 77 − 10s = 38,50 ⇒ 7s = 38,50 ⇒ s = 5,50 e e = 4,40. A) R$ 4,40 é só o preço do extrato. B) R$ 5,50 é só o preço do saque. C) R$ 8,80 é o preço de dois extratos. E) R$ 11,00 é o preço de dois saques."
+ },
+ {
+  "id": "MAT-143",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere o sistema linear nas incógnitas x e y:\nx + 2y = 3\n2x + ky = m\nem que k e m são constantes reais. Esse sistema é possível e indeterminado se, e somente se,",
+  "alternativas": {
+   "A": "k = 4 e m = 6.",
+   "B": "k = 4 e m ≠ 6.",
+   "C": "k ≠ 4.",
+   "D": "k = 2 e m = 3.",
+   "E": "k = −4 e m = −6."
+  },
+  "gabarito": "A",
+  "comentario": "O sistema é possível e indeterminado quando as duas equações são proporcionais, isto é, coeficientes e termo independente na mesma razão. Multiplicando a 1ª equação por 2: 2x + 4y = 6. Para que a 2ª seja idêntica a ela, k = 4 e m = 6; o sistema se reduz a uma única equação, com infinitas soluções. B) k = 4 e m ≠ 6 gera equações incompatíveis (retas paralelas distintas): sistema impossível. C) k ≠ 4 dá determinante 1 · k − 2 · 2 ≠ 0: sistema possível e determinado. D) k = 2 e m = 3 apenas copia os números da 1ª equação, sem respeitar a proporção. E) k = −4 e m = −6 troca o sinal da razão; com k ≠ 4, o sistema é determinado."
+ },
+ {
+  "id": "MAT-144",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere o sistema linear nas incógnitas x, y e z:\nx + y + z = 1\nx + 2y + 3z = 2\nx + 4y + az = b\nem que a e b são constantes reais. Esse sistema é impossível se, e somente se,",
+  "alternativas": {
+   "A": "a = 7 e b = 4.",
+   "B": "a ≠ 7.",
+   "C": "a = −7 e b ≠ 4.",
+   "D": "a = 4 e b ≠ 7.",
+   "E": "a = 7 e b ≠ 4."
+  },
+  "gabarito": "E",
+  "comentario": "Escalonando: L2 − L1 dá y + 2z = 1; L3 − L1 dá 3y + (a − 1)z = b − 1. Subtraindo desta o triplo da anterior: (a − 1 − 6)z = b − 1 − 3, isto é, (a − 7)z = b − 4. Se a ≠ 7, há solução única (SPD). Se a = 7, a equação fica 0 · z = b − 4: com b = 4, ela vale para todo z (SPI); com b ≠ 4, nunca é satisfeita (SI). A) a = 7 e b = 4 é o caso indeterminado. B) a ≠ 7 torna o sistema possível e determinado. C) e D) usam valores de a diferentes de 7; nesses casos o coeficiente a − 7 não se anula e o sistema tem solução única."
+ },
+ {
+  "id": "MAT-145",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um cliente distribuiu R$ 30.000,00 entre poupança, CDB e um fundo de investimento. O valor aplicado no CDB foi igual à soma dos valores aplicados na poupança e no fundo. Em um mês, a poupança rendeu 0,5%, o CDB, 1,0%, e o fundo, 1,2%, e o rendimento total foi de R$ 295,00. O valor aplicado na poupança foi",
+  "alternativas": {
+   "A": "R$ 5.000,00",
+   "B": "R$ 7.500,00",
+   "C": "R$ 10.000,00",
+   "D": "R$ 15.000,00",
+   "E": "R$ 20.000,00"
+  },
+  "gabarito": "A",
+  "comentario": "Sejam p, c e f os valores aplicados. p + c + f = 30.000 e c = p + f ⇒ 2c = 30.000 ⇒ c = 15.000 e p + f = 15.000. Rendimento: 0,005p + 0,01 · 15.000 + 0,012f = 295 ⇒ 0,005p + 0,012f = 145. Com f = 15.000 − p: 0,005p + 180 − 0,012p = 145 ⇒ 0,007p = 35 ⇒ p = 5.000 (e f = 10.000). Conferência: 25 + 150 + 120 = 295. B) R$ 7.500,00 supõe valores iguais na poupança e no fundo. C) R$ 10.000,00 é o valor aplicado no fundo. D) R$ 15.000,00 é o valor aplicado no CDB. E) R$ 20.000,00 soma poupança e CDB."
+ },
+ {
+  "id": "MAT-146",
+  "materia": "Matemática",
+  "topico": "Sistemas lineares",
+  "topico_n": 9,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Considere o sistema linear homogêneo nas incógnitas x, y e z:\nx + y − z = 0\n2x − y + z = 0\nx + ky + z = 0\nEsse sistema admite soluções diferentes da solução trivial (0, 0, 0) se, e somente se, k for igual a",
+  "alternativas": {
+   "A": "−3",
+   "B": "−1",
+   "C": "0",
+   "D": "1",
+   "E": "3"
+  },
+  "gabarito": "B",
+  "comentario": "Um sistema homogêneo sempre admite a solução trivial; ele tem outras soluções quando é indeterminado, ou seja, quando o determinante da matriz dos coeficientes é zero. Desenvolvendo pela 1ª linha: det = 1 · [(−1)(1) − (1)(k)] − 1 · [2 · 1 − 1 · 1] + (−1) · [2k − (−1) · 1] = (−1 − k) − 1 − (2k + 1) = −3k − 3. Fazendo −3k − 3 = 0, obtém-se k = −1. A) −3 é o termo independente da expressão do determinante, não sua raiz. C) 0 dá det = −3 ≠ 0: só há a solução trivial. D) 1 resulta de erro de sinal ao resolver −3k − 3 = 0. E) 3 é o coeficiente de k com o sinal trocado."
+ },
+ {
+  "id": "MAT-075",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Um cliente fez depósitos mensais em uma conta: R$ 100,00 no 1º mês, R$ 120,00 no 2º mês, R$ 140,00 no 3º mês, e assim sucessivamente, aumentando R$ 20,00 a cada mês. Desconsiderando rendimentos, o total depositado nos 12 primeiros meses foi de",
+  "alternativas": {
+   "A": "R$ 1.200,00",
+   "B": "R$ 2.520,00",
+   "C": "R$ 3.840,00",
+   "D": "R$ 2.640,00",
+   "E": "R$ 5.040,00"
+  },
+  "gabarito": "B",
+  "comentario": "Os depósitos formam uma PA com a₁ = 100 e r = 20. O 12º termo é a₁₂ = 100 + 11 × 20 = 320. A soma dos n primeiros termos é Sₙ = (a₁ + aₙ) · n/2 = (100 + 320) × 12/2 = 420 × 6 = 2.520. Total: R$ 2.520,00. A) considera todos os depósitos iguais a R$ 100,00. C) considera todos os depósitos iguais ao último, R$ 320,00. D) usa a₁₂ = a₁ + 12r = 340, errando o termo geral. E) esquece de dividir por 2 na fórmula da soma."
+ },
+ {
+  "id": "MAT-078",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Observe a sequência numérica: 2, 5, 11, 23, 47, ... Mantido o padrão, o próximo termo é",
+  "alternativas": {
+   "A": "95",
+   "B": "71",
+   "C": "94",
+   "D": "141",
+   "E": "97"
+  },
+  "gabarito": "A",
+  "comentario": "Cada termo é o dobro do anterior mais 1: 2 × 2 + 1 = 5; 5 × 2 + 1 = 11; 11 × 2 + 1 = 23; 23 × 2 + 1 = 47. Logo, o próximo é 47 × 2 + 1 = 95. Outra forma de ver: as diferenças 3, 6, 12, 24 dobram, então a próxima é 48 e 47 + 48 = 95. B) repete a última diferença (24), mas as diferenças dobram. C) dobra o termo anterior e esquece de somar 1. D) multiplica o termo anterior por 3. E) dobra o termo anterior e soma 3, padrão que não vale para os termos dados."
+ },
+ {
+  "id": "MAT-147",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Observe a sequência numérica: 1, 2, 6, 24, 120, ... Mantido o padrão, o próximo termo é",
+  "alternativas": {
+   "A": "144",
+   "B": "240",
+   "C": "480",
+   "D": "600",
+   "E": "720"
+  },
+  "gabarito": "E",
+  "comentario": "Cada termo é obtido multiplicando o anterior por um número que cresce de 1 em 1: 1 · 2 = 2; 2 · 3 = 6; 6 · 4 = 24; 24 · 5 = 120. O próximo é 120 · 6 = 720. Trata-se da sequência dos fatoriais: 1!, 2!, 3!, 4!, 5!, e o próximo é 6! = 720. A) 144 soma os dois últimos termos (120 + 24). B) 240 apenas dobra o último termo. C) 480 multiplica por 4, repetindo um fator já usado. D) 600 multiplica por 5, repetindo o último fator."
+ },
+ {
+  "id": "MAT-148",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma sequência é definida por a₁ = 2 e aₙ₊₁ = 3aₙ − 1, para todo n ≥ 1. O valor de a₅ é",
+  "alternativas": {
+   "A": "41",
+   "B": "122",
+   "C": "124",
+   "D": "162",
+   "E": "365"
+  },
+  "gabarito": "B",
+  "comentario": "Aplicando a regra termo a termo: a₂ = 3 · 2 − 1 = 5; a₃ = 3 · 5 − 1 = 14; a₄ = 3 · 14 − 1 = 41; a₅ = 3 · 41 − 1 = 122. Cada termo depende do anterior, por isso é preciso calcular todos até chegar ao quinto. A) 41 é a₄, um termo antes do pedido. C) 124 erra o sinal na última etapa (3 · 41 + 1). D) 162 ignora o −1 e trata a sequência como PG de razão 3 (2 · 3⁴). E) 365 é a₆, um termo além do pedido."
+ },
+ {
+  "id": "MAT-149",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um painel exibe repetidamente a palavra BANCO, letra por letra, formando a sequência B, A, N, C, O, B, A, N, C, O, ... A 2.029ª letra exibida é",
+  "alternativas": {
+   "A": "a letra B.",
+   "B": "a letra A.",
+   "C": "a letra N.",
+   "D": "a letra C.",
+   "E": "a letra O."
+  },
+  "gabarito": "D",
+  "comentario": "A sequência é periódica, com período 5 (a palavra BANCO tem 5 letras). Basta achar o resto da divisão de 2.029 por 5: 2.029 = 5 · 405 + 4. Resto 4 corresponde à 4ª letra do bloco, que é C. Conferência: a 2.025ª letra é O (fim do 405º bloco); depois vêm B (2.026ª), A (2.027ª), N (2.028ª) e C (2.029ª). A) B seria a letra de resto 1. B) A seria a letra de resto 2. C) N seria a letra de resto 3. E) O corresponde a resto 0, isto é, às posições múltiplas de 5."
+ },
+ {
+  "id": "MAT-150",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma sequência é definida por a₁ = 1, a₂ = 3 e, a partir do terceiro termo, cada termo é a soma dos dois termos imediatamente anteriores. O nono termo dessa sequência é",
+  "alternativas": {
+   "A": "47",
+   "B": "58",
+   "C": "76",
+   "D": "94",
+   "E": "123"
+  },
+  "gabarito": "C",
+  "comentario": "Construindo a sequência termo a termo: a₁ = 1, a₂ = 3, a₃ = 1 + 3 = 4, a₄ = 3 + 4 = 7, a₅ = 11, a₆ = 18, a₇ = 29, a₈ = 47 e a₉ = 29 + 47 = 76. A) 47 é o oitavo termo. B) 58 soma termos errados, a₈ com a₅ (47 + 11). D) 94 dobra o oitavo termo, como se cada termo fosse o dobro do anterior. E) 123 é o décimo termo (47 + 76)."
+ },
+ {
+  "id": "MAT-151",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Com palitos de mesmo tamanho, monta-se uma malha quadriculada de n × n quadradinhos, em que os lados comuns são compartilhados. Por exemplo, a malha 1 × 1 usa 4 palitos, e a malha 2 × 2 usa 12 palitos. Se uma malha desse tipo foi montada com exatamente 420 palitos, quantos quadradinhos ela tem?",
+  "alternativas": {
+   "A": "196",
+   "B": "210",
+   "C": "225",
+   "D": "400",
+   "E": "441"
+  },
+  "gabarito": "A",
+  "comentario": "Numa malha n × n há n + 1 linhas horizontais de palitos, cada uma com n palitos, e n + 1 linhas verticais, também com n palitos cada: total 2n(n + 1). Conferindo: n = 1 dá 4 e n = 2 dá 12. Fazendo 2n(n + 1) = 420 ⇒ n(n + 1) = 210 = 14 · 15 ⇒ n = 14. A malha tem 14² = 196 quadradinhos. B) 210 é o valor de n(n + 1), e não o número de quadradinhos. C) 225 usa n = 15. D) 400 esquece o fator 2 da fórmula (n(n + 1) = 420 ⇒ n = 20). E) 441 comete o erro de D e ainda toma n + 1 = 21 como lado."
+ },
+ {
+  "id": "MAT-152",
+  "materia": "Matemática",
+  "topico": "Sequências",
+  "topico_n": 10,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um cliente faz um saque em um caixa eletrônico a cada 9 dias. O primeiro saque ocorreu em uma quarta-feira. Mantido esse padrão, o 30º saque ocorrerá em",
+  "alternativas": {
+   "A": "uma segunda-feira.",
+   "B": "uma quarta-feira.",
+   "C": "uma quinta-feira.",
+   "D": "uma sexta-feira.",
+   "E": "um domingo."
+  },
+  "gabarito": "D",
+  "comentario": "Do 1º ao 30º saque há 29 intervalos de 9 dias: 29 · 9 = 261 dias. Como a semana tem 7 dias, interessa o resto da divisão por 7: 261 = 7 · 37 + 2. Avançar 261 dias equivale a avançar 2 dias na semana: quarta-feira + 2 = sexta-feira. A) segunda-feira corresponderia a avançar 5 dias. B) quarta-feira supõe que 261 seja múltiplo de 7. C) quinta-feira corresponde a avançar só 1 dia, erro no cálculo do resto. E) domingo usa 30 intervalos em vez de 29: 270 = 7 · 38 + 4."
+ },
+ {
+  "id": "MAT-074",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma progressão aritmética, o primeiro termo é 7 e a razão é 4. O vigésimo termo dessa progressão é",
+  "alternativas": {
+   "A": "87",
+   "B": "80",
+   "C": "79",
+   "D": "83",
+   "E": "140"
+  },
+  "gabarito": "D",
+  "comentario": "O termo geral da PA é aₙ = a₁ + (n − 1) · r. Para n = 20: a₂₀ = 7 + 19 × 4 = 7 + 76 = 83. Do 1º ao 20º termo há 19 “saltos” de razão 4. A) usa a₁ + 20r, quando o correto é a₁ + 19r. B) calcula apenas 20 × 4, esquecendo o primeiro termo. C) é o 19º termo. E) multiplica o primeiro termo por 20."
+ },
+ {
+  "id": "MAT-076",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Em uma progressão geométrica, o primeiro termo é 3 e a razão é 2. O oitavo termo dessa progressão é",
+  "alternativas": {
+   "A": "768",
+   "B": "384",
+   "C": "192",
+   "D": "24",
+   "E": "17"
+  },
+  "gabarito": "B",
+  "comentario": "O termo geral da PG é aₙ = a₁ · qⁿ⁻¹. Para n = 8: a₈ = 3 · 2⁷ = 3 · 128 = 384. A sequência é 3, 6, 12, 24, 48, 96, 192, 384. A) usa o expoente 8 em vez de 7. C) usa o expoente 6, que dá o 7º termo. D) multiplica o primeiro termo por 8. E) trata a sequência como PA de razão 2."
+ },
+ {
+  "id": "MAT-077",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "A soma dos infinitos termos da progressão geométrica (81, 27, 9, 3, ...) é",
+  "alternativas": {
+   "A": "117",
+   "B": "121,5",
+   "C": "243",
+   "D": "60,75",
+   "E": "108"
+  },
+  "gabarito": "B",
+  "comentario": "A razão é q = 27/81 = 1/3, e como |q| < 1 a soma infinita converge para S = a₁/(1 − q). Assim, S = 81/(1 − 1/3) = 81/(2/3) = 81 × 3/2 = 243/2 = 121,5. A) soma apenas os três primeiros termos. C) divide 81 por 1/3, em vez de por 1 − 1/3. D) divide 81 por 1 + 1/3, com sinal trocado no denominador. E) soma apenas os dois primeiros termos."
+ },
+ {
+  "id": "MAT-079",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Inserindo-se 5 meios aritméticos entre 3 e 27, obtém-se uma progressão aritmética. A soma desses 5 meios inseridos é",
+  "alternativas": {
+   "A": "4",
+   "B": "15",
+   "C": "90",
+   "D": "105",
+   "E": "75"
+  },
+  "gabarito": "E",
+  "comentario": "Com 5 meios, a PA terá 7 termos: a₁ = 3 e a₇ = 27. Então 27 = 3 + 6r, logo r = 4. A PA é 3, 7, 11, 15, 19, 23, 27, e os meios são 7, 11, 15, 19 e 23. Soma: (7 + 23) × 5/2 = 75. A) é a razão da progressão, e não a soma dos meios. B) é a média dos meios, e não a sua soma. C) multiplica a média por 6, contando um termo a mais. D) soma também os extremos 3 e 27."
+ },
+ {
+  "id": "MAT-080",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "origem": "IA",
+  "lote": 1,
+  "enunciado": "Três números positivos estão em progressão aritmética crescente. A soma deles é 21 e o produto é 231. O maior desses números é",
+  "alternativas": {
+   "A": "3",
+   "B": "4",
+   "C": "7",
+   "D": "11",
+   "E": "33"
+  },
+  "gabarito": "D",
+  "comentario": "Represente os termos como x − r, x, x + r. A soma é 3x = 21, logo x = 7. O produto é (7 − r) · 7 · (7 + r) = 231, então 49 − r² = 33 e r² = 16. Como a PA é crescente, r = 4. Os números são 3, 7 e 11; o maior é 11. A) é o menor dos três números. B) é a razão da progressão. C) é o termo médio, obtido da soma. E) é o produto dos extremos, 231 ÷ 7."
+ },
+ {
+  "id": "MAT-153",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "fácil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Na progressão aritmética (5, 9, 13, 17, ...), o número 101 ocupa a posição",
+  "alternativas": {
+   "A": "19ª",
+   "B": "20ª",
+   "C": "23ª",
+   "D": "24ª",
+   "E": "25ª"
+  },
+  "gabarito": "E",
+  "comentario": "A razão é r = 9 − 5 = 4. Pelo termo geral, aₙ = a₁ + (n − 1) · r: 101 = 5 + (n − 1) · 4 ⇒ (n − 1) · 4 = 96 ⇒ n − 1 = 24 ⇒ n = 25. Conferência: a₂₅ = 5 + 24 · 4 = 101. A) 19ª divide 96 por 5, confundindo o primeiro termo com a razão. B) 20ª divide 101 pelo primeiro termo. C) 23ª parte do segundo termo, (101 − 9) ÷ 4, sem ajustar a posição. D) 24ª é o número de razões somadas (n − 1), e não a posição do termo."
+ },
+ {
+  "id": "MAT-154",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Em uma progressão geométrica de termos positivos, o terceiro termo é 18 e o sexto termo é 486. A soma dos cinco primeiros termos dessa progressão é",
+  "alternativas": {
+   "A": "162",
+   "B": "242",
+   "C": "243",
+   "D": "364",
+   "E": "484"
+  },
+  "gabarito": "B",
+  "comentario": "a₆ = a₃ · q³ ⇒ 486 = 18 · q³ ⇒ q³ = 27 ⇒ q = 3. Então a₁ = a₃/q² = 18/9 = 2. A PG é (2, 6, 18, 54, 162, ...), e a soma dos cinco primeiros termos é S₅ = a₁(q⁵ − 1)/(q − 1) = 2 · (243 − 1)/2 = 242 (ou 2 + 6 + 18 + 54 + 162). A) 162 é o quinto termo, e não a soma. C) 243 é 3⁵, esquecendo o fator a₁ e o −1 da fórmula. D) 364 é a soma de seis termos de uma PG de razão 3 iniciada em 1, (3⁶ − 1)/2. E) 484 esquece de dividir por q − 1 = 2."
+ },
+ {
+  "id": "MAT-155",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "A soma de todos os múltiplos de 7 compreendidos entre 100 e 200 é",
+  "alternativas": {
+   "A": "301",
+   "B": "1.806",
+   "C": "2.107",
+   "D": "2.205",
+   "E": "4.214"
+  },
+  "gabarito": "C",
+  "comentario": "O primeiro múltiplo de 7 maior que 100 é 105 (7 · 15), e o último menor que 200 é 196 (7 · 28). Eles formam uma PA de razão 7 com n = 28 − 15 + 1 = 14 termos. Soma: S = (105 + 196) · 14/2 = 301 · 7 = 2.107. A) 301 é só a soma do primeiro com o último termo (ou 15 + 16 + ... + 28, sem multiplicar por 7). B) 1.806 exclui indevidamente 105 e 196, que estão entre 100 e 200. D) 2.205 inclui 98, que é menor que 100. E) 4.214 esquece de dividir por 2 na fórmula da soma."
+ },
+ {
+  "id": "MAT-156",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "médio",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "O valor de x que satisfaz a equação x + x/3 + x/9 + x/27 + ... = 36, em que o primeiro membro é a soma dos infinitos termos de uma progressão geométrica, é",
+  "alternativas": {
+   "A": "24",
+   "B": "27",
+   "C": "36",
+   "D": "48",
+   "E": "54"
+  },
+  "gabarito": "A",
+  "comentario": "O primeiro membro é a soma de uma PG infinita de primeiro termo x e razão q = 1/3, com |q| < 1. Soma: S = x/(1 − q) = x/(1 − 1/3) = x/(2/3) = 3x/2. Então 3x/2 = 36 ⇒ x = 24. Conferência: 24 + 8 + 8/3 + ... = 24 · 3/2 = 36. B) 27 considera apenas os dois primeiros termos: x + x/3 = 4x/3 = 36. C) 36 ignora os demais termos da soma. D) 48 usa a fórmula errada S = x/(1 + q). E) 54 multiplica 36 por 3/2 em vez de dividir."
+ },
+ {
+  "id": "MAT-157",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Três números formam, nessa ordem, uma progressão aritmética crescente cuja soma é 15. Somando-se 1 ao primeiro, 4 ao segundo e 19 ao terceiro, obtém-se, nessa ordem, uma progressão geométrica. O maior termo dessa progressão geométrica é",
+  "alternativas": {
+   "A": "8",
+   "B": "9",
+   "C": "24",
+   "D": "26",
+   "E": "27"
+  },
+  "gabarito": "E",
+  "comentario": "Escreva a PA como (5 − r, 5, 5 + r), pois a soma é 3 · 5 = 15. A PG fica (6 − r, 9, 24 + r). Numa PG, o quadrado do termo médio é o produto dos extremos: 81 = (6 − r)(24 + r) ⇒ r² + 18r − 63 = 0 ⇒ r = 3 ou r = −21. Como a PA é crescente, r = 3: PA (2, 5, 8) e PG (3, 9, 27), de razão 3. O maior termo da PG é 27. A) 8 é o maior termo da PA. B) 9 é o termo médio da PG. C) 24 soma 19 ao termo médio da PA. D) 26 é o maior termo da PA obtida com r = −21, raiz descartada porque tornaria a PA decrescente."
+ },
+ {
+  "id": "MAT-158",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Um aplicativo registrou 50 novos cadastros no primeiro dia após o lançamento e, a cada dia seguinte, 15 cadastros a mais do que no dia anterior. O total de cadastros atingiu exatamente 3.850 ao final do dia de número",
+  "alternativas": {
+   "A": "10",
+   "B": "15",
+   "C": "19",
+   "D": "20",
+   "E": "77"
+  },
+  "gabarito": "D",
+  "comentario": "Os cadastros diários formam uma PA com a₁ = 50 e r = 15. A soma dos n primeiros termos é Sₙ = n · [2a₁ + (n − 1)r]/2 = n(85 + 15n)/2. Fazendo Sₙ = 3.850: n(85 + 15n) = 7.700 ⇒ 15n² + 85n − 7.700 = 0 ⇒ 3n² + 17n − 1.540 = 0. Δ = 289 + 18.480 = 18.769 = 137², logo n = (−17 + 137)/6 = 20. Conferência: a₂₀ = 50 + 19 · 15 = 335 e S₂₀ = (50 + 335) · 20/2 = 3.850. A) 10 é n/2, fator que aparece na fórmula da soma. B) 15 confunde o número de dias com a razão. C) 19 é o número de aumentos (n − 1). E) 77 divide 3.850 por 50, ignorando os aumentos."
+ },
+ {
+  "id": "MAT-159",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma dívida será paga em 6 parcelas mensais. A primeira parcela é de R$ 500,00, e cada parcela, a partir da segunda, é 20% maior que a anterior. Considere 1,2⁵ = 2,488 e 1,2⁶ = 2,986. A soma de todas as parcelas é, aproximadamente,",
+  "alternativas": {
+   "A": "R$ 3.000,00",
+   "B": "R$ 3.600,00",
+   "C": "R$ 3.720,00",
+   "D": "R$ 4.500,00",
+   "E": "R$ 4.965,00"
+  },
+  "gabarito": "E",
+  "comentario": "As parcelas formam uma PG com a₁ = 500, q = 1,2 e n = 6. Soma: S₆ = a₁(qⁿ − 1)/(q − 1) = 500 · (2,986 − 1)/0,2 = 500 · 1,986/0,2 = 500 · 9,93 = R$ 4.965,00. A) R$ 3.000,00 ignora os aumentos (6 · 500). B) R$ 3.600,00 aplica o aumento de 20% uma única vez (6 · 600). C) R$ 3.720,00 usa 1,2⁵, isto é, soma apenas cinco parcelas. D) R$ 4.500,00 trata os aumentos como lineares, somando sempre R$ 100,00 (PA 500, 600, ..., 1.000)."
+ },
+ {
+  "id": "MAT-160",
+  "materia": "Matemática",
+  "topico": "Progressões aritméticas e geométricas",
+  "topico_n": 11,
+  "nivel": "difícil",
+  "origem": "IA",
+  "lote": 2,
+  "enunciado": "Uma progressão geométrica tem 7 termos, todos positivos. O produto de todos os seus termos é 2²¹, e o último termo é igual a 64 vezes o primeiro. A soma do primeiro com o último termo é",
+  "alternativas": {
+   "A": "65",
+   "B": "66",
+   "C": "68",
+   "D": "72",
+   "E": "129"
+  },
+  "gabarito": "A",
+  "comentario": "Numa PG com número ímpar de termos, o produto de todos eles é o termo central elevado ao número de termos: a₄⁷ = 2²¹ ⇒ a₄ = 2³ = 8. Além disso, a₇ = a₁ · q⁶ = 64 · a₁ ⇒ q⁶ = 64 ⇒ q = 2 (termos positivos). Então a₁ = a₄/q³ = 8/8 = 1 e a₇ = 64. Soma: 1 + 64 = 65. Conferência: (1, 2, 4, 8, 16, 32, 64) tem produto 2⁰⁺¹⁺²⁺³⁺⁴⁺⁵⁺⁶ = 2²¹. B) 66 supõe a₁ = q = 2 e mantém a₇ = 64. C) 68 calcula a₁ = a₄/q = 4, dividindo pela razão uma só vez. D) 72 soma o termo central, 8, ao último. E) 129 usa a₈ = 128 como último termo."
+ }
+]
