@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de estudos BB Escriturário</title>
+<meta name="claude:search" content="Painel de estudos para o concurso de Escriturário do Banco do Brasil. Tem abas de cronograma semanal, videoaulas, materiais em PDF, questões com correção, prova oficial de 2021, caderno de erros e técnicas de estudo, com meta de 80% de acerto e Pomodoro. Parece um dashboard de estudos ou planner de concurso.">
+<meta name="description" content="Painel pessoal de estudos para o concurso do Banco do Brasil, cargo Escriturário: cronograma semanal, videoaulas embutidas, PDFs, questões com correção, prova oficial de 2021, caderno de erros e técnicas de estudo.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f8,#0a0c11);--card:light-dark(#ffffff,#131720);--ink:light-dark(#0f172a,#e8ecf3);--mut:light-dark(#5b6474,#98a2b3);
+--line:light-dark(#e3e6eb,#242a37);--pri:#fcd800;--pri-ink:#1b1f2a;--blue:light-dark(#1d4ed8,#6c9bff);--navy:#0b2a6b;
+--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#e8f7ee,#0f2a1b);--bad:light-dark(#b42318,#f87171);--badbg:light-dark(#fdecea,#2e1413);--soft:light-dark(#f0f2f5,#1a1f2a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:16px;width:100%}
+textarea{min-height:70px;resize:vertical}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600}
+button.ghost{border-color:transparent;background:transparent}
+button.sm{min-height:34px;padding:5px 10px;font-size:14px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--navy);color:#e9eefc;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:800}
+.brand b{display:block;line-height:1.2}.brand small{color:#aebbe0}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#dfe6fb;text-decoration:none;min-height:44px}
+nav a:hover{background:#ffffff14}nav a.on{background:var(--pri);color:var(--pri-ink);font-weight:600}
+nav svg{width:18px;height:18px;flex:none}
+.side-foot{margin-top:auto;display:grid;gap:6px;font-size:14px}
+.side-foot button{background:#ffffff14;border-color:#ffffff22;color:#fff}
+.side-foot span{color:#aebbe0;font-size:13px}
+main{padding:28px clamp(16px,4vw,40px) 60px;max-width:1280px;width:100%}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 12px}h3{margin:0}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpi small{color:var(--mut);display:block}.kpi b{font-size:32px;line-height:1.2}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.bar{height:10px;background:var(--soft);border-radius:99px;position:relative}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar.goal::after{content:"";position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:var(--g)}
+.brow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 54px;gap:12px;align-items:center;padding:6px 0;font-size:15px}
+.brow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.day h3{font-size:15px}
+.blk{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px;display:flex;justify-content:space-between;gap:6px;border-left:4px solid var(--c,#888)}
+.blk b{display:block;font-weight:600}
+.blk button{min-height:28px;padding:0 6px;border:0;background:none;color:var(--mut)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);align-items:start}
+.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#aab;text-align:center}
+.player iframe{width:100%;height:100%;border:0}
+.vlist{display:grid;gap:8px;max-height:620px;overflow:auto;padding-right:2px}
+.vitem{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;width:100%}
+.vitem.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.thumb{width:92px;aspect-ratio:16/9;border-radius:6px;flex:none;background:var(--soft);display:grid;place-items:center;font-size:12px;color:var(--mut);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.vsplit{grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr)}
+.vstick{position:sticky;top:12px}
+.vlist{max-height:none;overflow:visible}
+.vitem{padding:8px;gap:12px}
+.vitem.vista{background:light-dark(#f3faf5,#14241a)}
+.vbtn{display:flex;gap:12px;align-items:center;flex:1;text-align:left;padding:0;min-height:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.thumb.big{width:132px;position:relative;background:linear-gradient(135deg,var(--c,#1d4ed8),light-dark(#0f172a,#000));color:#fff;font-weight:700;font-size:15px;text-align:center;padding:4px;line-height:1.15}
+.thumb.big img{position:absolute;inset:0}
+.thumb .num{position:absolute;left:4px;top:4px;z-index:1;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px}
+.thumb .ok{position:absolute;right:4px;bottom:4px;z-index:1;background:#15803d;color:#fff;font-size:11px;padding:1px 6px;border-radius:5px}
+.vchk{min-height:34px;min-width:34px;border-radius:99px;padding:0}
+.vchk.on{background:#15803d;color:#fff;border-color:#15803d}
+.ttop{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.ttop b{font-weight:600;min-width:26px;color:var(--mut)}
+.ttop .falta{color:var(--bad)}
+@media (max-width:900px){.vstick{position:static}}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.tag.minha{background:light-dark(#e6f6ec,#163322);color:light-dark(#166534,#86efac)}
+.tag.ia{background:light-dark(#efe9ff,#2a2145);color:light-dark(#5b21b6,#c4b5fd)}
+.err{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);display:grid;gap:6px}
+.err.due{border-color:var(--bad)}
+.gsplit{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gtab{width:100%;border-collapse:collapse;font-size:14px}
+.gtab th{text-align:left;font-weight:600;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line,#ddd)}
+.gtab td{padding:4px 6px;border-bottom:1px solid var(--line,#eee);vertical-align:middle}
+.gtab input,.gtab select{min-height:0;padding:4px 6px;width:100%}
+.gtab .bar{display:inline-block;width:60px;margin-right:6px;vertical-align:middle}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tguia{display:grid;gap:10px}
+.tdet summary{cursor:pointer;list-style:none}
+.tdet summary::-webkit-details-marker{display:none}
+.tsum{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:16px}
+.tsum b::before{content:"▸ ";color:var(--mut)}
+.tdet[open] .tsum b::before{content:"▾ "}
+.tdet h3{font-size:15px;margin:14px 0 4px}
+.tdet p{margin:0}
+.tlist{margin:4px 0 0;padding-left:20px;display:grid;gap:4px}
+.tech{display:grid;gap:6px}.tech p{margin:0}
+.timer{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.empty{color:var(--mut);padding:18px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px}
+.tabs button.on{border-bottom-color:var(--pri);font-weight:600}
+.qcard{display:grid;gap:12px}
+.qtext{font-size:17px;white-space:pre-wrap}
+.alts{display:grid;gap:8px}
+.alt{display:flex;gap:10px;text-align:left;align-items:flex-start;width:100%;padding:10px 12px}
+.alt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.alt.right{border-color:var(--ok);background:var(--okbg)}.alt.wrong{border-color:var(--bad);background:var(--badbg)}
+.expl{background:var(--soft);border-radius:10px;padding:12px 14px}
+.sheet{display:grid;gap:14px}
+.sheet h3{font-size:15px;margin-bottom:6px}
+.qrow{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px;align-items:center;margin-bottom:4px}
+.qrow span{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.qrow button{min-height:34px;padding:0;font-size:14px}
+.qrow button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qrow button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.qrow button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.qrow button.miss{border-color:var(--ok);border-width:2px}
+.pdf{width:100%;height:78vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.mat{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+section{display:none}section.on{display:block}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}
+.brand{padding:4px 8px}nav{display:flex;overflow-x:auto;width:100%}nav a{flex:none}.side-foot{display:none}
+.brow{grid-template-columns:minmax(0,120px) minmax(0,1fr) 48px}.split{grid-template-columns:1fr}.pdf{height:60vh}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">BB</div><div><b>Painel de estudos</b><small>Escriturário</small></div></div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <button class="sm" id="exp">Baixar backup</button>
+    <button class="sm" id="impb" type="button">Restaurar backup</button><input id="imp" type="file" accept="application/json" hidden>
+    <span>Seu histórico fica salvo só neste navegador, separado para cada pessoa. Baixe um backup de vez em quando.</span>
+  </div>
+</aside>
+<main>
+
+<section id="inicio">
+  <h1>Rumo aos 80% de acerto</h1>
+  <p class="sub" id="hoje"></p>
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Acerto por matéria</h2><div id="pormat"></div><p class="mut" style="font-size:14px;margin:10px 0 0">A linha marca a meta. Conta tudo que você resolve no Treino, na prova oficial e nos registros manuais.</p></div>
+    <div class="card"><h2>Estudo de hoje</h2><div id="hojeblocos"></div>
+      <h2 style="margin-top:20px">Pomodoro</h2>
+      <div class="row"><div class="timer" id="tm">25:00</div><span class="tag" id="tmode">Foco</span></div>
+      <div class="row" style="margin-top:12px"><button class="pri" id="tgo">Começar</button><button id="trs">Zerar</button>
+      <label class="mut" style="font-size:14px">Foco <input id="tf" type="number" min="5" max="90" style="width:70px"></label>
+      <label class="mut" style="font-size:14px">Pausa <input id="tp" type="number" min="1" max="30" style="width:70px"></label></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Videoaulas do edital</h2><div id="vidmat"></div><p class="mut" style="font-size:14px;margin:10px 0 0">Quanto de cada matéria você já assistiu, tópico por tópico. Clique numa matéria para abrir as aulas.</p></div>
+</section>
+
+<section id="cronograma">
+  <h1>Cronograma semanal</h1>
+  <p class="sub">Diga quantas horas tem por dia e quais matérias acha difíceis. O painel monta a semana pelo peso de cada matéria na prova e pela sua dificuldade. Depois você ajusta os blocos à mão.</p>
+  <div class="card" style="margin-bottom:16px">
+    <h2>Montar a semana automaticamente</h2>
+    <div class="gsplit">
+      <div><h3 style="font-size:15px;margin:0 0 6px">Horas por dia</h3><table class="gtab"><thead><tr><th>Dia</th><th>Horas</th><th>Começa às</th></tr></thead><tbody id="ghoras"></tbody></table></div>
+      <div><h3 style="font-size:15px;margin:0 0 6px">Dificuldade de cada matéria</h3><table class="gtab"><thead><tr><th>Matéria</th><th>Pontos</th><th>Para você</th></tr></thead><tbody id="gdif"></tbody></table></div>
+    </div>
+    <div class="form" style="margin-top:12px">
+      <label>Tamanho do bloco<select id="gbl"><option value="40">40 min + 10 de pausa</option><option value="50">50 min + 10 de pausa</option><option value="80">80 min + 10 de pausa</option></select></label>
+      <label>Simulado da semana<select id="gsim"></select></label>
+      <label>Treino de redação<select id="gred"></select></label>
+      <button class="pri" id="ggo">Gerar cronograma</button>
+    </div>
+    <p class="mut" id="gmsg" style="font-size:14px;margin:8px 0 0"></p>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>Como seu tempo está dividido</h2><div id="gdist"></div><div id="gpor"></div></div>
+  <div class="card" style="margin-bottom:16px">
+    <h3 style="font-size:15px;margin:0 0 8px">Ajustar à mão: adicionar um bloco</h3>
+    <div class="form">
+      <label>Dia<select id="cd"></select></label>
+      <label>Início<input id="ch" type="time" value="19:00"></label>
+      <label>Fim<input id="cf" type="time" value="20:00"></label>
+      <label>Matéria<select id="cm"></select></label>
+      <button class="pri" id="cadd">Adicionar bloco</button>
+    </div>
+    <p class="mut" style="font-size:13px;margin:8px 0 0">Para tirar um bloco, clique no ✕ dele. Para trocar a matéria, tire o bloco e adicione outro no mesmo horário.</p>
+  </div>
+  <div class="week" id="week"></div>
+</section>
+
+<section id="videoaulas">
+  <h1>Videoaulas</h1>
+  <p class="sub">Uma aula grátis para cada tópico do edital, numerada na ordem do edital. Clique na aula para assistir aqui mesmo e marque como vista quando terminar.</p>
+  <div class="row" style="margin-bottom:12px"><select id="vf" aria-label="Matéria" style="max-width:340px"></select><span class="mut" id="vres" style="font-size:14px"></span></div>
+  <div class="split vsplit">
+    <div class="vstick">
+      <div class="player" id="player">Escolha uma aula na lista</div>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><h3 id="ptit" style="font-size:17px">Nenhuma aula aberta</h3><span class="tag" id="pmat" hidden></span></div>
+        <p class="mut" id="pwhy" style="margin:6px 0 10px"></p>
+        <div class="row"><button class="sm pri" id="pvisto" hidden>Marcar como vista</button><button class="sm" id="pnext" hidden>Próxima aula</button><a id="pyt" target="_blank" rel="noopener" hidden>Abrir no YouTube</a></div>
+      </div>
+      <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Adicionar outra aula do YouTube</summary>
+        <div class="form" style="margin-top:12px">
+          <label style="grid-column:1/-1">Link do vídeo ou da playlist<input id="vu" placeholder="https://www.youtube.com/watch?v=..."></label>
+          <label>Título<input id="vt" placeholder="Ex.: Juros compostos"></label>
+          <label>Matéria<select id="vm"></select></label>
+          <button class="pri" id="vadd">Adicionar</button>
+        </div>
+        <p class="mut" id="vmsg" style="margin:8px 0 0;font-size:14px"></p>
+      </details>
+    </div>
+    <div><div id="vcob"></div><div class="vlist" id="vlist"></div><div id="vtop"></div></div>
+  </div>
+</section>
+
+<section id="materiais">
+  <h1>Materiais em PDF</h1>
+  <p class="sub">Só material grátis e oficial, ou liberado pelo próprio autor. Abra aqui dentro ou em outra aba.</p>
+  <div class="grid" id="mlist"></div>
+  <div class="card" id="mview" style="margin-top:16px" hidden>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="mtit"></h3><div class="row"><a id="mopen" target="_blank" rel="noopener">Abrir em outra aba</a><button class="sm" id="mclose">Fechar</button></div></div>
+    <iframe class="pdf" id="mframe" title="Visualizador de PDF"></iframe>
+    <p class="mut" style="font-size:14px;margin:8px 0 0">Se o PDF não aparecer aqui, o site de origem não deixa abrir dentro de outra página. Use "Abrir em outra aba".</p>
+  </div>
+</section>
+
+<section id="questoes">
+  <h1>Questões</h1>
+  <p class="sub">Resolva, veja a correção na hora, e os erros vão sozinhos para o caderno.</p>
+  <div class="tabs" id="qtabs"></div>
+
+  <div id="q-treino">
+    <div class="card" style="margin-bottom:12px">
+      <div class="row"><b>Treino do dia</b><span class="mut" id="dinfo" style="font-size:14px"></span>
+        <label class="mut" style="font-size:14px;margin-left:auto">Questões <input id="dn" type="number" min="5" max="200" step="5" style="width:80px"></label>
+        <button class="pri sm" id="dgo">Montar treino do dia</button><button class="sm" id="dsai" hidden>Voltar ao treino livre</button></div>
+      <p class="mut" style="font-size:13px;margin:6px 0 0">Junta primeiro as questões que você errou, depois as que nunca resolveu, puxando mais das matérias abaixo da meta.</p>
+    </div>
+    <div class="row" style="margin-bottom:12px"><select id="tmat" style="max-width:240px" aria-label="Matéria"></select><select id="ttop" style="max-width:280px" aria-label="Tópico"></select><select id="tori" style="max-width:190px" aria-label="Origem"><option value="">Todas as origens</option><option value="banco">Banco comentado</option><option value="ia">Feitas por IA</option><option value="minha">Minhas questões</option></select><select id="tfil" style="max-width:200px" aria-label="Filtro"><option value="">Todas</option><option value="nova">Ainda não resolvidas</option><option value="errei">Que eu errei</option></select><button class="sm" id="tshuf">Embaralhar</button></div>
+    <div class="row" style="margin-bottom:12px"><span class="mut" id="tcount" style="font-size:14px"></span><a id="text" target="_blank" rel="noopener" hidden style="margin-left:auto;font-size:14px">Mais questões deste tópico, de várias bancas</a></div>
+    <div class="card qcard" id="tq"></div>
+    <p class="mut" id="bstatus" style="font-size:13px;margin:8px 0 0"></p>
+  </div>
+
+  <div id="q-prova" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <div class="mat"><div><h2 style="margin-bottom:4px">Prova oficial BB 2021, Escriturário Agente Comercial</h2><p class="mut" style="margin:0">Cesgranrio, 70 questões, caderno Prova B, gabarito 1. Leia no PDF e marque suas respostas na folha ao lado.</p></div>
+      <div class="row"><span class="timer" id="ptm" style="font-size:28px">05:00:00</span><button class="sm" id="ptgo">Iniciar tempo</button></div></div>
+    </div>
+    <div class="split">
+      <div><iframe class="pdf" id="pframe" title="Prova BB 2021" loading="lazy"></iframe>
+        <p class="mut" style="font-size:14px">Se a prova não aparecer aqui, <a id="plink" target="_blank" rel="noopener">abra o PDF em outra aba</a>.</p></div>
+      <div class="card"><div id="presult"></div><div class="sheet" id="psheet"></div>
+        <div class="row" style="margin-top:14px"><button class="pri" id="pcor">Corrigir prova</button><button id="preset">Recomeçar</button></div></div>
+    </div>
+  </div>
+
+  <div id="q-registro" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <p class="mut" style="margin:0 0 10px;font-size:14px">Resolveu questões em outro lugar, como o plano grátis do Qconcursos? Registre aqui para entrar na sua meta.</p>
+      <div class="form">
+        <label>Data<input id="qd" type="date"></label>
+        <label>Matéria<select id="qm"></select></label>
+        <label>Questões feitas<input id="qt" type="number" min="1"></label>
+        <label>Acertos<input id="qa" type="number" min="0"></label>
+        <button class="pri" id="qadd">Registrar</button>
+      </div>
+    </div>
+    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Matéria</th><th>Origem</th><th>Feitas</th><th>Acertos</th><th>%</th><th></th></tr></thead><tbody id="qtab"></tbody></table></div>
+  </div>
+  <div id="q-minhas" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Adicionar questão</h2>
+      <p class="mut" style="margin:0 0 10px;font-size:14px">Digite uma questão sua. Ela entra no Treino, no Treino do dia e no Caderno de erros, marcada como Minha, e vai junto no backup.</p>
+      <div class="form">
+        <label>Matéria<select id="nm"></select></label>
+        <label>Tópico<select id="nt"></select></label>
+        <label style="grid-column:1/-1">Enunciado<textarea id="ne" rows="4"></textarea></label>
+        <label style="grid-column:1/-1">A)<input id="na0"></label>
+        <label style="grid-column:1/-1">B)<input id="na1"></label>
+        <label style="grid-column:1/-1">C)<input id="na2"></label>
+        <label style="grid-column:1/-1">D)<input id="na3"></label>
+        <label style="grid-column:1/-1">E)<input id="na4"></label>
+        <label>Gabarito<select id="ng"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+        <label>Fonte (opcional)<input id="nf" placeholder="Ex.: Cesgranrio, BB 2021"></label>
+        <label style="grid-column:1/-1">Comentário<textarea id="nc" rows="3" placeholder="Por que a resposta certa está certa"></textarea></label>
+        <button class="pri" id="nadd">Salvar questão</button>
+      </div>
+      <p class="mut" id="nmsg" style="margin:8px 0 0;font-size:14px"></p>
+    </div>
+    <div class="card"><h2 id="mtitle">Minhas questões</h2><div id="mlistq"></div></div>
+  </div>
+</section>
+
+<section id="erros">
+  <h1>Caderno de erros</h1>
+  <p class="sub">Cada erro volta para revisão em 1, 3, 7, 15, 30 e 60 dias. Os vencidos aparecem primeiro.</p>
+  <details class="card" style="margin-bottom:16px"><summary style="cursor:pointer;font-weight:600">Anotar um erro à mão</summary>
+    <div class="form" style="margin-top:12px">
+      <label>Matéria<select id="em"></select></label>
+      <label>Assunto<input id="ea" placeholder="Ex.: Crase"></label>
+      <label style="grid-column:1/-1">Questão ou resumo<textarea id="eq"></textarea></label>
+      <label>Por que errei<textarea id="ep" placeholder="Ex.: confundi regra com exceção"></textarea></label>
+      <label>O certo é<textarea id="ec"></textarea></label>
+      <button class="pri" id="eadd">Salvar erro</button>
+    </div>
+  </details>
+  <div class="row" style="margin-bottom:12px"><select id="ef" style="max-width:260px"></select><span class="mut" id="ecount"></span></div>
+  <div class="grid g2" id="elist"></div>
+</section>
+
+<section id="tecnicas">
+  <h1>Técnicas de estudo</h1>
+  <p class="sub">Um guia para estudar sozinho com o que a pesquisa mostra que funciona. Cada técnica traz o motivo, o passo a passo, um exemplo do BB, os erros comuns e onde ela está no painel.</p>
+  <div class="card" id="tresumo" style="margin-bottom:16px"></div>
+  <div class="tguia" id="tlist"></div>
+  <p class="mut" style="font-size:14px;margin-top:16px">Evidência alta: vários estudos, em situações reais de estudo, com resultados que se repetem. Moderada: bons resultados, mas em menos situações ou com efeito menor. Baixa: pouca pesquisa ou resultados fracos. Referência principal: Dunlosky e colegas (2013), Psychological Science in the Public Interest.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+const MATS=["Língua Portuguesa","Língua Inglesa","Matemática","Matemática Financeira","Conhecimentos Bancários","Atualidades do Mercado Financeiro","Informática","Vendas e Negociação","Redação","Revisão e questões mistas"];
+const PROVA_MATS=MATS.slice(0,8);
+const COR=["#2563eb","#7c3aed","#ea580c","#d97706","#0891b2","#16a34a","#db2777","#4f46e5","#64748b","#0f766e"];
+const DIAS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const INT=[1,3,7,15,30,60];
+const KEY="painelbb.v1";
+const L="ABCDE";
+const b=(h1,h2,m)=>({h1,h2,m});
+
+/* ===== Videoaulas escolhidas ===== */
+const DIR="Curso completo e grátis da Direção Concursos, escola conhecida de concursos, montado para o edital do BB.";
+const REN="Curso do prof. Renan Duarte, auditor federal do TCU, no canal Retorno Interno, já atualizado para o próximo concurso.";
+const CUR=[
+ {id:"c-pt",mat:"Língua Portuguesa",tit:"Português para o BB (11 aulas)",pl:"PLf8SnkouFmb3GbulLruG0KRUsiuqIfDqu",why:DIR},
+ {id:"c-en",mat:"Língua Inglesa",tit:"Inglês para o BB (13 aulas)",pl:"PLf8SnkouFmb0pcJbMIq9aBqelvBxHx7Qn",why:DIR},
+ {id:"c-ma",mat:"Matemática",tit:"Matemática para o BB",pl:"PLf8SnkouFmb2EHdcM40JYqBYjN6TkpgCj",why:DIR},
+ {id:"c-mf1",mat:"Matemática Financeira",tit:"Matemática Financeira, prof. Renan Duarte (10 aulas)",pl:"PLSkeYJRHX0Yl2ZWlnNcEwss7HnSlDFHdv",why:REN},
+ {id:"c-mf2",mat:"Matemática Financeira",tit:"Matemática Financeira para o BB",pl:"PLf8SnkouFmb0eqPhnmCNaeiQGve9OFegI",why:DIR},
+ {id:"c-cb1",mat:"Conhecimentos Bancários",tit:"Conhecimentos Bancários, prof. Renan Duarte (24 aulas)",pl:"PLSkeYJRHX0YnON8kfiAwowkISGltf4KE2",why:REN},
+ {id:"c-cb2",mat:"Conhecimentos Bancários",tit:"Conhecimentos Bancários para o BB",pl:"PLf8SnkouFmb2rBvWePQncnqwqi20UjoQ5",why:DIR},
+ {id:"c-at",mat:"Atualidades do Mercado Financeiro",tit:"Atualidades do Mercado Financeiro, prof. Renan Duarte (12 aulas)",pl:"PLSkeYJRHX0YnWnP4Bi99LEUAnLg4lWxpD",why:REN},
+ {id:"c-in",mat:"Informática",tit:"Informática para o BB (8 aulas)",pl:"PLf8SnkouFmb3A4NKeBFsNnvykS1b7dHRF",why:DIR},
+ {id:"c-vn1",mat:"Vendas e Negociação",tit:"Vendas e Negociação, prof. Renan Duarte",pl:"PLSkeYJRHX0YkVCNPmiURzoxM3P8ZiHINi",why:REN},
+ {id:"c-vn2",mat:"Vendas e Negociação",tit:"Vendas e Negociação para o BB",pl:"PLf8SnkouFmb1JsJ_BIZuO0gyvSadnQ22j",why:DIR}];
+
+/* ===== Videoaulas por tópico do edital ===== */
+/* Cada matéria: tópicos na ordem do edital (Agente Comercial) e aulas [tópicos cobertos, título, id do vídeo]. */
+const EDT={
+"Língua Portuguesa":{top:["Compreensão de textos","Ortografia oficial","Classes de palavras e seu emprego","Crase","Sintaxe da oração e do período","Pontuação","Concordância verbal e nominal","Regência verbal e nominal","Colocação dos pronomes oblíquos átonos"],
+ aulas:[[[1],"Interpretação de textos","tuLQ6klcI1I"],[[1],"Compreensão de textos na Cesgranrio: teoria e questões","gpX1iFArbqU"],[[2],"Ortografia","cer69wn02Rk"],[[2],"Acentuação gráfica","5ZiU6YWG0Qs"],[[3],"Classes e emprego das palavras","TvSxGH4QEHQ"],[[4],"Crase","dgNOuspwGyg"],[[5],"Sintaxe da oração e do período: teoria e questões","1MdkYYJrims"],[[6],"Pontuação: questões do BB","zyKM1umw88g"],[[7],"Concordância verbal e nominal","5kW4Hw9ggAA"],[[8],"Regência verbal e nominal","Ul6rogRczCs"],[[9],"Colocação pronominal: aula completa e questão do BB","t2SYG14o2L0"]]},
+"Língua Inglesa":{top:["Vocabulário fundamental e gramática básica para compreender textos"],
+ aulas:[[[1],"Vocabulário e gramática básica para entender textos","A8aqstQURKM"],[[1],"Vocabulário e falsos cognatos","MrF_gzjHojE"],[[1],"Interpretação de textos em inglês (aula ao vivo)","xAaWah873Mc"],[[1],"Questões de inglês da Cesgranrio","4ljWdxN5eMU"]]},
+"Matemática":{top:["Números inteiros, racionais e reais; problemas de contagem","Sistema legal de medidas","Razões e proporções; divisão proporcional; regras de três; porcentagens","Lógica proposicional","Noções de conjuntos","Relações e funções; polinomiais, exponenciais e logarítmicas","Matrizes","Determinantes","Sistemas lineares","Sequências","Progressões aritméticas e geométricas"],
+ aulas:[[[1],"Números inteiros, racionais e reais; problemas de contagem","Xst5z6R6o9c"],[[1],"Análise combinatória: princípios de contagem","ivLgi6pxwdc"],[[2,5],"Conjuntos e sistema legal de medidas","Oae3WRq7vE0"],[[3],"Razões, proporções, divisão proporcional e regras de três","J_ofo3LxFE0"],[[3],"Porcentagens: questões da Cesgranrio","U9TL8Xscmo4"],[[4],"Lógica proposicional","b15Ot4B1zoU"],[[4],"Lógica proposicional: questões da Cesgranrio","bDzpRksu9jY"],[[5],"Noções de conjuntos: questões da Cesgranrio","dEeKSnz5dCY"],[[6],"Funções de 1º e 2º grau e logaritmo: questões","kincWVllk7E"],[[6],"Funções exponenciais","0ihDcfpm41Q"],[[7,8,9],"Matrizes, determinantes e sistemas lineares","WXJ9_6YFRBU"],[[10,11],"Sequências, PA e PG","xIk_9ih-hA4"]]},
+"Matemática Financeira":{top:["Conceitos gerais: valor do dinheiro no tempo, juros, taxas, capitalização, fluxo de caixa e equivalência","Juros simples","Juros compostos","Amortização: Price e SAC"],
+ aulas:[[[1],"Conceitos gerais: valor do dinheiro no tempo","HhzkI8zRlm8"],[[1],"Diagrama de fluxo de caixa","pJAaX1OXung"],[[1],"Equivalência de taxas","T63UAHwXaYo"],[[2],"Juros simples","4szNhH2w5Zw"],[[3],"Juros compostos, comparados com os simples","Zszqu5zBUfU"],[[3],"Método do arrasta nos juros compostos","RS10q3P4PcE"],[[4],"Tabela Price","hu8F8Tl7sMM"],[[4],"Sistema SAC","ghuj14BquBw"],[[4],"SAC nas questões da Cesgranrio","_AVh6Q4I9ec"]]},
+"Conhecimentos Bancários":{top:["Sistema Financeiro Nacional: estrutura, normativos, supervisores e operadores","Mercado financeiro: monetário, de crédito, de capitais e cambial","Moeda e política monetária: QE, Selic, compromissadas e depósitos remunerados","Orçamento público, títulos do Tesouro e dívida pública","Produtos bancários","Mercado de capitais","Câmbio","Regimes cambiais","Taxa de câmbio nominal e real","Impactos do câmbio","Diferencial de juros, prêmio de risco e fluxos de capitais","Mercado interbancário","Mercado bancário: tesouraria, varejo e recuperação de crédito","Juros curtos e curva de juros","Garantias","Lavagem de dinheiro: Lei 9.613, Circular 3.978 e Carta Circular 4.001","Autorregulação bancária (SARB)","Sigilo bancário (LC 105)","LGPD","Lei anticorrupção e Decreto 11.129","Segurança cibernética (Res. 4.893)","Ética e Código de Ética do BB","Responsabilidade socioambiental do BB","ASG"],
+ aulas:[[[1],"Conselho Monetário Nacional","ls3JUdy1rG8"],[[1],"Copom","6HtqBWiHvVA"],[[1],"Bancos comerciais","ck-MShvNNjI"],[[2],"Mercado financeiro e seus segmentos","BI88trk3_4Q"],[[3],"Moeda e política monetária","OTiuA8t5SfY"],[[3],"Quantitative easing","7bP_sf4HwpQ"],[[3],"Depósitos remunerados","BG2YGf-Z2UA"],[[4],"Orçamento, Tesouro e dívida pública: parte 1","bm7zSfZt3po"],[[4],"Orçamento, Tesouro e dívida pública: parte 2","DBlz2jHjWP0"],[[4],"Orçamento, Tesouro e dívida pública: parte 3","3pM_Cm_0AaU"],[[5],"Cartão de crédito","dPARO0muSZU"],[[5],"Crédito rural","pewx1jNKWCM"],[[5],"Capitalização","8uKa3WT5W9Q"],[[5],"Previdência","p-PBruqMEBg"],[[5],"Consórcio","VoBI1cs3fhY"],[[5],"CDB, RDB e DPGE","1AKZz6n002E"],[[5],"LCI e LCA","GAifR4o8LBQ"],[[6],"Mercado de capitais","XwqtSaDSWec"],[[6],"Ações","Bd5FDeY8x7U"],[[6],"Debêntures","pd-5j_XRdeM"],[[6],"Fundos de investimento","9Xop0m1Gzj4"],[[7,8],"Mercado de câmbio e regimes cambiais","hkPboxq9RFM"],[[9],"Taxa de câmbio nominal e real","c322O5jyya8"],[[10],"Impactos do câmbio","A0uvuxZO0q4"],[[11],"Diferencial de juros, prêmio de risco e fluxos de capitais","6QNEVKiPKPI"],[[12],"Mercado interbancário e o CDI","5Q8F-bjNLlQ"],[[13],"Mercado bancário: tesouraria, varejo e recuperação de crédito","-hMXMTaC_ho"],[[14],"Juros curtos e curva de juros","FUCQ3_a_G6Y"],[[15],"Garantias","xWb-OvyLejE"],[[16],"Lavagem de dinheiro: Lei 9.613","sMsLP1CXvgg"],[[16],"Circular 3.978","HhH3NU5Dc8I"],[[16],"Carta Circular 4.001","E6idQKIfSSY"],[[17],"Autorregulação bancária (SARB)","Ys_rq2I2YUo"],[[18],"Sigilo bancário (LC 105)","78AymzArSts"],[[19],"LGPD","fhlIRFyuzfI"],[[20],"Lei anticorrupção","Z6uQWjTpKl4"],[[21],"Segurança cibernética (Res. 4.893)","F4PdXIBA6FU"],[[22],"Código de Ética do BB esquematizado","YeW3qNIJ2zI"],[[22],"Ética aplicada","-kbB3AZsMJM"],[[23],"Responsabilidade socioambiental do BB","06Xyy1KQRoY"],[[24],"ASG: economia sustentável e financiamentos","PuaaV4zUZPM"]]},
+"Atualidades do Mercado Financeiro":{top:["Bancos na era digital","Internet banking","Mobile banking","Open banking","Novos modelos de negócios","Fintechs, startups e big techs","Shadow banking","Funções da moeda","Blockchain, bitcoin e criptomoedas","Marketplace","Correspondentes bancários","Arranjos de pagamento","Pix","Segmentação e interações digitais","Transformação digital no sistema financeiro"],
+ aulas:[[[1],"Bancos na era digital","rZ8GpeRFzoQ"],[[2],"Internet banking","Gvxnz1NWS6k"],[[3],"Mobile banking","3FiS6fHxHXg"],[[4],"Open banking","Hd38gne24lo"],[[5],"Novos modelos de negócios","T0NGenewXPQ"],[[6],"Startups","Il-z_OXAjQs"],[[6],"Fintechs, startups e big techs","1t5VyW9zTLo"],[[7],"Shadow banking","BOZAKjYYrAc"],[[8],"Moeda e funções da moeda","zAWpQKAAqMY"],[[9],"Blockchain, bitcoin e criptomoedas","jLLJWUA8uD0"],[[10],"Marketplace","-mEHhjmKJDI"],[[11],"Correspondentes bancários","nkv5P3l1FRs"],[[12],"Arranjos de pagamento","ziJ56mVtOiw"],[[13],"Pix: estrutura e agenda","4F4xopd-8to"],[[14],"Segmentação de mercado e interações digitais","WlZNFDetpiw"],[[15],"Transformação digital no sistema financeiro","-OjJm0pg0Mk"]]},
+"Informática":{top:["Windows 10 e Linux","Microsoft Office: Word, Excel e PowerPoint","Segurança da informação","Proteção de estações: USB, hardening, antimalware e firewall","Arquivos e pastas","Redes, internet e intranet","Navegadores e busca","Correio eletrônico, grupos, fóruns e wikis","Redes sociais","Sistemas de apoio à decisão e BI","Análise de dados","Educação a distância (EAD)","Multimídia","Ferramentas de produtividade: Teams, Webex, Meet, Drive, Skype"],
+ aulas:[[[1],"Windows","qqk__t-bWMk"],[[1],"Revisão de Windows 10","mulTas62fhY"],[[1],"Linux","fplzqoPmSGM"],[[2],"Word: edição de textos","rnB2BF2x5nU"],[[2],"Excel: planilhas","jd7byKd449g"],[[2],"PowerPoint: apresentações","f3R60S9UMzg"],[[3],"Segurança da informação","ETOdHX7VVnc"],[[4],"Proteção de estações: hardening, antimalware e firewall","iew-fsqFp8A"],[[5],"Arquivos e pastas","XyL9hK0OrWM"],[[6],"Redes de computadores","jZBcli9i9Yk"],[[6],"Internet e intranet","VmfXTrwa1Og"],[[7],"Navegadores","ssLa6e3BK_4"],[[8],"E-mail, grupos de discussão e wikis","MDY2k1NhsD8"],[[9],"Redes sociais","ukhWHn3y8po"],[[10],"Business Intelligence e data warehouse","4EXeHCxbu7g"],[[11],"Fundamentos de análise de dados","GmoWeaJZ6-A"],[[13],"Multimídia: áudio e vídeo","QdmAZaqOzic"],[[14],"Microsoft Teams","lzveL83yFzA"],[[14],"Teams e Google Meet","zI7L1yM3lkg"]]},
+"Vendas e Negociação":{top:["Estratégia empresarial: forças competitivas e posicionamento","Segmentação de mercado","Valor percebido pelo cliente","Experiência do cliente","Aprendizagem e sustentabilidade organizacional","Características dos serviços","Qualidade em serviços","Técnicas de vendas: da pré-abordagem ao pós-venda","Marketing digital: leads, copywriting, gatilhos e inbound","Ética em vendas","Padrões de qualidade no atendimento","Vendas remotas","Comportamento do consumidor","Res. CMN 4.949/2021","Ouvidoria: Res. 4.860/2020","Estatuto da Pessoa com Deficiência","Código de Defesa do Consumidor"],
+ aulas:[[[1],"Estratégia empresarial: parte 1","a9JQ8uv1ZBQ"],[[1],"Estratégia empresarial e forças competitivas","t4rJNec9v5A"],[[2,3],"Segmentação de mercado e valor percebido","PTLtiyJ9YVM"],[[3],"Valor percebido pelo cliente","OxhtdlA4Di4"],[[4],"Gestão da experiência do cliente","jCa_uZnRxx8"],[[5],"Aprendizagem e sustentabilidade organizacional","kXhAm6i1DPw"],[[6],"Características dos serviços bancários","RRqF1cwHjY0"],[[7],"Gestão da qualidade dos serviços","U6BuZoCihFU"],[[8],"Técnicas de vendas: da pré-abordagem ao pós-venda","3xRdlR5Cm3I"],[[9],"Marketing digital: geração de leads","OWRDkTU_Xok"],[[9],"Marketing digital: copywriting","JPiUYUAsqEU"],[[9],"Marketing digital: gatilhos mentais","a3IUp507JJk"],[[9],"Marketing digital: inbound marketing","ih0uy5-_E58"],[[10],"Ética e conduta em vendas","hPISQFUs7NE"],[[11],"Padrões de qualidade no atendimento","Kbt8tS_w2fI"],[[12],"Canais remotos de vendas","Inur1YUd-E8"],[[13],"Comportamento do consumidor","GGHy2BHkj38"],[[14],"Res. CMN 4.949: relacionamento com clientes","dy998tG-09s"],[[15],"Ouvidoria: Res. 4.860","QdBvrFCQq2M"],[[16],"Estatuto da Pessoa com Deficiência","tkUE5js-fqs"],[[17],"Código de Defesa do Consumidor: conceitos e direitos básicos","x7C1XTwPF20"]]}};
+/* Lista numerada: Aula 1, 2, 3… na ordem dos tópicos */
+const AULAS={};Object.entries(EDT).forEach(([m,d])=>{AULAS[m]=d.aulas.map(([t,tit,vid],i)=>({id:"a:"+vid,n:i+1,mat:m,t,tit,vid}))});
+const aulaVista=a=>!!S.vistos[a.id];
+function cobertura(m){const d=EDT[m],l=AULAS[m];const top=d.top.map((nome,i)=>{const as=l.filter(a=>a.t.includes(i+1));return{n:i+1,nome,as,visto:as.length>0&&as.every(aulaVista)}});
+ const com=top.filter(t=>t.as.length).length,vist=top.filter(t=>t.visto).length;return{top,com,vist,tot:top.length,av:l.filter(aulaVista).length,na:l.length,p:pct(vist,top.length)}}
+
+/* ===== Materiais em PDF ===== */
+const PDFS=[
+ {grupo:"Provas e edital",tit:"Último edital do BB (Seleção Externa 2022/001)",fonte:"Edital oficial publicado no Diário Oficial; cópia da Direção Concursos",url:"https://cdn.direcaoconcursos.com.br/uploads/2024/06/EDITAL-DE-ABERTURA-SELECAO-EXTERNA-2022_001-EDITAL-DE-ABERTURA-SELECAO-EXTERNA-2022_001-DOU-Imprensa-Nacional.pdf"},
+ {grupo:"Provas e edital",tit:"Prova BB 2021, Escriturário Agente Comercial (Prova B)",fonte:"Prova oficial da Cesgranrio; cópia do JC Concursos",url:"https://jcconcursos.com.br/media/uploads/provas/provas/concurso-banco-do-brasil-2021-prova-agente-comercial.pdf"},
+ {grupo:"Provas e edital",tit:"Gabarito BB 2021, Agente Comercial (gabarito 1)",fonte:"Gabarito oficial da Cesgranrio; cópia do JC Concursos",url:"https://jcconcursos.com.br/media/uploads/provas/gabaritos/concurso-banco-do-brasil-2021-gabarito-agente-comercial.pdf"},
+ {grupo:"Provas e edital",tit:"Prova BB 2023 comentada, Agente Comercial",fonte:"E-book grátis do Estratégia Concursos, com a prova e os comentários dos professores",url:"https://mkt.estrategia.com/concursos/wp-content/uploads/sites/2/2024/12/11_12_2024_E-book-Banco-do-Brasil-Banco-do-Brasil-2023-Escriturario-Agente-Comercial_LP.pdf"},
+ {grupo:"Resumos grátis",tit:"Resumo de Conhecimentos Bancários (cerca de 77 páginas)",fonte:"E-book grátis do Estratégia Concursos, prof. Amanda Aires",url:"https://mkt.estrategia.com/concursos/wp-content/uploads/sites/2/2025/04/E-book-Banco-do-Brasil-resumo_-LP.pdf"},
+ {grupo:"Resumos grátis",tit:"Dicas de Informática para a Cesgranrio",fonte:"E-book grátis do Estratégia Concursos: Windows, Word, Excel, PowerPoint e segurança",url:"https://mkt.estrategia.com/concursos/wp-content/uploads/sites/2/2025/04/E-book-Banco-do-Brasil-Banco-do-Brasil-Dicas-Estrategicas-de-Informatica-para-a-Cesgranrio_LP.pdf"}];
+
+/* ===== Prova oficial 2021: gabarito 1 ===== */
+const P21_PDF=PDFS[1].url;
+const P21_GAB="DCCDCBCAEE"+"DCBDB"+"AECEA"+"CABBC"+"EADAA"+"DBAEEBACCD"+"DADEABDECDABCDD"+"BDEECBBDDECABEA";
+const P21_BLOCOS=[["Língua Portuguesa",1,10],["Língua Inglesa",11,15],["Matemática",16,20],["Atualidades do Mercado Financeiro",21,25],["Matemática Financeira",26,30],["Conhecimentos Bancários",31,40],["Informática",41,55],["Vendas e Negociação",56,70]];
+
+/* ===== Questões de treino, escritas por IA no estilo Cesgranrio ===== */
+const Q=(mat,txt,alts,c,exp)=>({mat,txt,alts,c,exp});
+const QS=[
+Q("Língua Portuguesa","O acento grave indicativo da crase está empregado de acordo com a norma-padrão em:",["O cliente foi à agência logo pela manhã.","O sistema começou à apresentar falhas.","O gerente ficou frente à frente com o cliente.","Refiro-me à este contrato de financiamento.","Entregou o cartão à uma cliente nova."],0,"Ir a + a agência = à. Não há crase antes de verbo (começou a apresentar), em expressões com palavras repetidas (frente a frente), antes do pronome 'este' nem antes do artigo indefinido 'uma'."),
+Q("Língua Portuguesa","A concordância verbal está de acordo com a norma-padrão em:",["Fazem dois anos que abri a conta.","Houveram muitas reclamações no trimestre.","Existe vários produtos para o investidor.","Vendem-se cartões de crédito nesta agência.","Aluga-se salas comerciais no centro."],3,"'Vendem-se cartões' é voz passiva sintética: o verbo concorda com o sujeito 'cartões'. 'Fazer' indicando tempo e 'haver' no sentido de existir são impessoais (faz, houve). 'Existir' concorda com o sujeito (existem)."),
+Q("Língua Portuguesa","A colocação do pronome oblíquo está de acordo com a norma-padrão em:",["Não esqueça-se do prazo de pagamento.","Me informe o saldo, por favor.","Nunca se viu tanta procura pelo crédito.","Tinha informado-me do novo prazo.","Quando avisaram-me, já era tarde."],2,"Palavras negativas (nunca, não) e conjunções como 'quando' atraem o pronome para antes do verbo. A norma-padrão não começa frase com pronome oblíquo, e com particípio o pronome fica junto do auxiliar: tinha-me informado."),
+Q("Língua Portuguesa","A regência verbal está de acordo com a norma-padrão em:",["Prefiro poupança do que ações.","O cliente assistiu ao vídeo explicativo.","Obedeça o regulamento da agência.","Ele visa o cargo de escriturário.","Esqueci do prazo de entrega."],1,"'Assistir' no sentido de ver pede a preposição 'a'. 'Preferir' pede 'a' (prefiro uma coisa a outra), 'obedecer' pede 'a', 'visar' no sentido de almejar pede 'a' e 'esquecer' sem pronome não leva preposição (esqueci o prazo)."),
+Q("Língua Portuguesa","A vírgula está empregada de acordo com a norma-padrão em:",["O gerente, analisou a proposta do cliente.","Os clientes que pagam em dia, têm desconto.","Brasília, capital do país, sedia o Banco Central.","Ele disse, que voltaria amanhã.","Ela contratou, um seguro de vida."],2,"'Capital do país' é aposto explicativo e fica entre vírgulas. Nas outras frases a vírgula separa termos que não podem ser separados: sujeito e verbo, verbo e complemento."),
+Q("Língua Portuguesa","Na frase 'A nova tarifa foi ratificada pela diretoria', a palavra 'ratificada' significa:",["corrigida","confirmada","cancelada","adiada","criticada"],1,"Ratificar é confirmar. Não confundir com retificar, que é corrigir. A Cesgranrio gosta desses parônimos."),
+Q("Língua Inglesa","Read: 'Digital banking has grown rapidly in Brazil. However, many customers still prefer to visit branches for complex transactions.' The word 'However' expresses:",["addition","contrast","cause","example","conclusion"],1,"'However' (no entanto) introduz uma ideia que contrasta com a anterior: o banco digital cresceu, mas muitos ainda vão às agências."),
+Q("Língua Inglesa","Based on the same text, customers still visit branches mainly for:",["simple payments","complex transactions","online shopping","downloading apps","opening savings accounts only"],1,"O texto diz 'to visit branches for complex transactions'. Na Cesgranrio, a resposta de interpretação costuma estar parafraseada no texto."),
+Q("Língua Inglesa","In banking, the word 'loan' means:",["empréstimo","poupança","lucro","saldo","agência"],0,"Loan = empréstimo. Outras úteis: savings (poupança), profit (lucro), balance (saldo), branch (agência)."),
+Q("Língua Inglesa","The false cognate 'actually' is best translated as:",["atualmente","na verdade","acidentalmente","anualmente","atenciosamente"],1,"'Actually' significa 'na verdade'. 'Atualmente' em inglês é 'currently' ou 'nowadays'."),
+Q("Língua Inglesa","In 'The bank should have warned its clients', the modal structure indicates:",["a plan for the future","an ability in the present","an action that was expected in the past but did not happen","a permission","a certainty about the present"],2,"'Should have + particípio' indica algo que deveria ter acontecido no passado e não aconteceu: o banco deveria ter avisado os clientes."),
+Q("Língua Inglesa","In 'Interest rates rose sharply last quarter', the word 'sharply' indicates that the rise was:",["slight","steady","significant and fast","expected","temporary"],2,"'Sharply' indica mudança forte e rápida. O contrário seria 'slightly' (levemente)."),
+Q("Matemática","Um produto teve aumento de 20% e, depois, desconto de 20% sobre o novo preço. Em relação ao preço inicial, o preço final é:",["igual","4% menor","4% maior","2% menor","20% menor"],1,"1,20 × 0,80 = 0,96. O preço final é 96% do inicial, ou seja, 4% menor. Aumentos e descontos percentuais se multiplicam, não se somam."),
+Q("Matemática","Em uma agência, a razão entre clientes pessoa física e pessoa jurídica é de 7 para 3. Se a agência tem 1.500 clientes, quantos são pessoa jurídica?",["350","450","500","1.050","643"],1,"7 + 3 = 10 partes. Cada parte vale 1.500 ÷ 10 = 150. Pessoa jurídica: 3 × 150 = 450."),
+Q("Matemática","Quantas senhas de 4 algarismos distintos podem ser formadas com os algarismos de 0 a 9?",["210","3.024","5.040","10.000","6.561"],2,"Arranjo: 10 × 9 × 8 × 7 = 5.040. A ordem importa (1234 é diferente de 4321) e não há repetição."),
+Q("Matemática","Uma urna tem 3 bolas azuis e 5 vermelhas. Retirando-se 2 bolas ao acaso, sem reposição, a probabilidade de ambas serem azuis é:",["3/28","9/64","3/8","1/4","3/14"],0,"3/8 × 2/7 = 6/56 = 3/28. Sem reposição, a segunda retirada tem uma bola a menos."),
+Q("Matemática","Um cliente fez depósitos mensais em progressão aritmética: R$ 100,00 no primeiro mês, aumentando R$ 20,00 por mês. O total depositado nos 10 primeiros meses foi:",["R$ 1.800,00","R$ 1.900,00","R$ 2.800,00","R$ 2.000,00","R$ 1.000,00"],1,"10º termo: 100 + 9 × 20 = 280. Soma: (100 + 280) × 10 ÷ 2 = 1.900."),
+Q("Matemática","Seis caixas atendem 240 clientes em 4 horas. No mesmo ritmo, quantos clientes 9 caixas atendem em 6 horas?",["360","480","540","600","720"],2,"Regra de três composta, tudo diretamente proporcional: 240 × (9/6) × (6/4) = 240 × 1,5 × 1,5 = 540."),
+Q("Matemática Financeira","Um capital de R$ 5.000,00 foi aplicado a juros simples de 2% ao mês durante 6 meses. O montante foi:",["R$ 5.600,00","R$ 5.630,81","R$ 5.300,00","R$ 6.000,00","R$ 5.060,00"],0,"J = C × i × t = 5.000 × 0,02 × 6 = 600. M = 5.600. A opção R$ 5.630,81 seria a resposta em juros compostos, uma pegadinha comum."),
+Q("Matemática Financeira","R$ 10.000,00 aplicados a juros compostos de 10% ao ano, por 2 anos, geram montante de:",["R$ 12.000,00","R$ 12.100,00","R$ 12.210,00","R$ 11.000,00","R$ 12.200,00"],1,"M = 10.000 × 1,1² = 10.000 × 1,21 = 12.100."),
+Q("Matemática Financeira","A taxa anual equivalente a 1% ao mês, no regime de juros compostos, é de aproximadamente:",["12,00%","12,68%","11,36%","13,50%","10,00%"],1,"(1,01)¹² − 1 ≈ 0,1268 = 12,68%. Em juros compostos a taxa anual equivalente é maior que 12 × 1%."),
+Q("Matemática Financeira","Um título de R$ 2.000,00 foi descontado 3 meses antes do vencimento, com desconto comercial simples de 2% ao mês. O valor recebido foi:",["R$ 1.880,00","R$ 1.886,79","R$ 1.800,00","R$ 1.940,00","R$ 1.760,00"],0,"Desconto comercial (por fora): D = N × i × t = 2.000 × 0,02 × 3 = 120. Valor recebido: 1.880. R$ 1.886,79 seria o desconto racional (por dentro)."),
+Q("Matemática Financeira","Uma taxa nominal de 24% ao ano com capitalização mensal corresponde a uma taxa efetiva mensal de:",["2%","1,8%","24%","2,4%","1,5%"],0,"Taxa nominal capitalizada mensalmente se divide proporcionalmente: 24% ÷ 12 = 2% ao mês efetivos."),
+Q("Matemática Financeira","Uma aplicação rendeu 12% em um ano em que a inflação foi de 5%. O ganho real foi de aproximadamente:",["7,00%","6,67%","17,60%","5,00%","6,00%"],1,"(1 + nominal) = (1 + real) × (1 + inflação). 1,12 ÷ 1,05 = 1,0667, ganho real de cerca de 6,67%. Subtrair direto (12 − 5 = 7) é a pegadinha."),
+Q("Conhecimentos Bancários","O órgão normativo máximo do Sistema Financeiro Nacional é o:",["Banco Central do Brasil","Comissão de Valores Mobiliários","Conselho Monetário Nacional","Comitê de Política Monetária","BNDES"],2,"O CMN é o órgão normativo máximo: define as diretrizes e fixa a meta de inflação. O Banco Central executa e fiscaliza."),
+Q("Conhecimentos Bancários","Cabe ao Comitê de Política Monetária (Copom):",["fixar a meta de inflação","definir a meta da taxa Selic","fiscalizar a bolsa de valores","regular o mercado de seguros","fiscalizar as entidades de previdência fechada"],1,"O Copom, do Banco Central, define a meta da Selic. A meta de inflação é fixada pelo CMN."),
+Q("Conhecimentos Bancários","O Fundo Garantidor de Créditos (FGC) garante depósitos e alguns investimentos, como poupança e CDB, até o limite de:",["R$ 100 mil por CPF, no total","R$ 250 mil por CPF ou CNPJ, por instituição ou conglomerado","R$ 500 mil por conta","R$ 1 milhão por instituição","qualquer valor, sem limite"],1,"O limite é de R$ 250 mil por pessoa, por instituição ou conglomerado. Há ainda um teto global de R$ 1 milhão a cada 4 anos para uma mesma pessoa."),
+Q("Conhecimentos Bancários","O Pix, meio de pagamento instantâneo brasileiro, foi criado e é gerido pelo:",["Conselho Monetário Nacional","Banco do Brasil","Banco Central do Brasil","Febraban","Comissão de Valores Mobiliários"],2,"O Pix foi criado pelo Banco Central, que define suas regras e opera a infraestrutura."),
+Q("Conhecimentos Bancários","A Comissão de Valores Mobiliários (CVM) é responsável por regular e fiscalizar:",["o mercado de seguros","a previdência complementar aberta","o mercado de valores mobiliários, como ações e debêntures","a política monetária","o mercado de câmbio"],2,"A CVM cuida do mercado de valores mobiliários. Seguros e previdência aberta ficam com a Susep; câmbio e política monetária, com o Banco Central."),
+Q("Conhecimentos Bancários","O órgão que atua como unidade de inteligência financeira no combate à lavagem de dinheiro, recebendo comunicações de operações suspeitas dos bancos, é o:",["COAF","CVM","Susep","Previc","Copom"],0,"O COAF recebe e analisa as comunicações de operações suspeitas feitas pelos bancos e por outras instituições."),
+Q("Atualidades do Mercado Financeiro","O Open Finance permite:",["que bancos acessem dados de qualquer cliente sem autorização","o compartilhamento de dados e serviços entre instituições, com o consentimento do cliente","a criação de uma moeda digital privada","o fim das tarifas bancárias","que o Banco Central administre contas de pessoas físicas"],1,"O ponto central do Open Finance é o consentimento: o cliente decide se e com quem compartilha seus dados."),
+Q("Atualidades do Mercado Financeiro","A Sociedade de Crédito Direto (SCD), modelo usado por muitas fintechs, caracteriza-se por:",["captar depósitos à vista do público","emprestar apenas com recursos próprios, por meio de plataforma eletrônica","emitir papel-moeda","operar exclusivamente com câmbio","ser uma cooperativa de crédito"],1,"A SCD faz empréstimos com capital próprio, por plataforma eletrônica, e não pode captar recursos do público."),
+Q("Atualidades do Mercado Financeiro","Drex é o nome:",["de um novo cartão de crédito do BB","da plataforma do real digital desenvolvida pelo Banco Central","de uma criptomoeda privada","de um índice de inflação","de um imposto sobre transações digitais"],1,"Drex é o projeto do Banco Central para a versão digital do real, voltada a serviços financeiros com tecnologia de registro distribuído."),
+Q("Atualidades do Mercado Financeiro","No Brasil, o órgão designado para regular e supervisionar as prestadoras de serviços de ativos virtuais, como corretoras de criptoativos, é o:",["Banco Central do Brasil","Receita Federal","Susep","Previc","Ministério da Fazenda, diretamente"],0,"A lei dos criptoativos (Lei 14.478/2022) previu um órgão regulador, e um decreto de 2023 designou o Banco Central."),
+Q("Atualidades do Mercado Financeiro","A sigla ESG, muito usada no mercado financeiro, refere-se a critérios:",["econômicos, sociais e governamentais","ambientais, sociais e de governança","de estabilidade, segurança e garantia","de empréstimo, saque e garantia","de exportação, serviços e gestão"],1,"ESG vem do inglês Environmental, Social and Governance: ambiental, social e governança."),
+Q("Atualidades do Mercado Financeiro","Correspondentes bancários são:",["bancos estrangeiros autorizados a operar no Brasil","empresas contratadas por instituições financeiras para prestar alguns serviços, como receber pagamentos e encaminhar propostas","agências do Banco Central","cooperativas de crédito rural","fintechs que captam depósitos"],1,"Lotéricas, Correios e lojas podem ser correspondentes: prestam serviços em nome do banco contratante, que responde por eles."),
+Q("Informática","No Excel, as células A1, A2 e A3 contêm 2, 4 e 6. A fórmula =SOMA(A1:A3)/A1 retorna:",["6","12","3","2","8"],0,"SOMA(A1:A3) = 12; 12 ÷ A1 (2) = 6."),
+Q("Informática","No Excel, ao copiar a fórmula =B2*$C$1 de D2 para D3, a fórmula em D3 será:",["=B2*$C$1","=B3*$C$1","=B3*$C$2","=B2*$C$2","=C3*$D$1"],1,"Sem cifrão a referência muda (B2 vira B3). Com $ na coluna e na linha ($C$1), a referência é absoluta e não muda."),
+Q("Informática","Mensagem falsa que imita uma instituição conhecida para induzir o usuário a informar senhas ou dados do cartão é chamada de:",["worm","phishing","firewall","backup","spyware de sistema"],1,"Phishing é a 'pescaria' de dados por mensagens ou sites falsos. O worm se espalha sozinho pela rede, e o firewall é uma proteção."),
+Q("Informática","No Windows, o atalho de teclado Ctrl + Z serve para:",["refazer","desfazer a última ação","colar","selecionar tudo","fechar a janela"],1,"Ctrl + Z desfaz. Ctrl + Y refaz, Ctrl + V cola e Ctrl + A seleciona tudo."),
+Q("Informática","O backup que copia apenas os arquivos alterados desde o último backup de qualquer tipo é o:",["completo","diferencial","incremental","espelho","normal"],2,"Incremental: desde o último backup de qualquer tipo. Diferencial: desde o último backup completo."),
+Q("Informática","Usar o Gmail ou o Google Docs pelo navegador, sem instalar o programa, é exemplo de computação em nuvem no modelo:",["IaaS","PaaS","SaaS","LAN","VPN"],2,"SaaS (software como serviço): o usuário usa o programa pronto pela internet. IaaS oferece infraestrutura e PaaS, plataforma para desenvolver."),
+Q("Vendas e Negociação","O composto de marketing conhecido como 4 Ps é formado por:",["produto, preço, praça e promoção","pessoas, processos, prazo e produto","planejamento, preço, pós-venda e propaganda","produto, pessoas, praça e prazo","preço, prospecção, persuasão e promoção"],0,"Os 4 Ps de McCarthy: produto, preço, praça (distribuição) e promoção (comunicação)."),
+Q("Vendas e Negociação","Na negociação, a sigla MAANA (ou BATNA, em inglês) refere-se:",["ao preço máximo que o comprador aceita pagar","à melhor alternativa caso o acordo não seja fechado","à margem de lucro do vendedor","ao prazo final da negociação","à concessão inicial de cada parte"],1,"MAANA é a Melhor Alternativa À Negociação de um Acordo. Quem tem uma boa alternativa negocia com mais força."),
+Q("Vendas e Negociação","Pelo Código de Defesa do Consumidor, quem contrata um produto ou serviço fora do estabelecimento comercial, como pela internet ou por telefone, pode desistir no prazo de:",["3 dias","7 dias","15 dias","30 dias","90 dias"],1,"É o direito de arrependimento, de 7 dias, previsto no artigo 49 do CDC."),
+Q("Vendas e Negociação","Condicionar a concessão de um empréstimo à compra de um seguro pelo cliente é:",["prática recomendada de venda cruzada","venda casada, prática abusiva vedada pelo CDC","estratégia de pós-venda","segmentação de mercado","negociação integrativa"],1,"Venda casada é proibida pelo CDC (artigo 39, inciso I). Oferecer outros produtos sem condicionar é venda cruzada, que é permitida."),
+Q("Vendas e Negociação","A negociação em que as partes buscam ampliar os ganhos para ambas, no modelo ganha-ganha, é chamada de:",["distributiva","integrativa","competitiva","posicional","de soma zero"],1,"Integrativa: busca criar valor para os dois lados. Distributiva, ou de soma zero, é quando um ganha o que o outro perde."),
+Q("Vendas e Negociação","Dividir o mercado em grupos de clientes com necessidades e características parecidas, para oferecer produtos adequados a cada grupo, é:",["posicionamento","segmentação de mercado","prospecção","pós-venda","fidelização"],1,"Segmentação é dividir o mercado em grupos parecidos. Posicionamento é como a marca quer ser vista por esses grupos.")
+].map((q,i)=>({...q,id:"ia"+(i+1)}));
+
+const PADRAO={meta:80,pomo:{f:25,p:5},videos:[],vistos:{},q:[],erros:[],resp:{},minhas:[],dia:null,p21:{r:{},cor:false},cron:[
+ [b("19:00","19:50","Informática"),b("20:00","20:50","Matemática"),b("21:00","21:50","Língua Portuguesa")],
+ [b("19:00","19:50","Matemática Financeira"),b("20:00","20:50","Vendas e Negociação"),b("21:00","21:50","Atualidades do Mercado Financeiro")],
+ [b("19:00","19:50","Conhecimentos Bancários"),b("20:00","20:50","Língua Inglesa"),b("21:00","21:50","Língua Portuguesa")],
+ [b("19:00","19:50","Informática"),b("20:00","20:50","Matemática Financeira"),b("21:00","21:50","Conhecimentos Bancários")],
+ [b("19:00","19:50","Vendas e Negociação"),b("20:00","20:50","Matemática"),b("21:00","21:50","Atualidades do Mercado Financeiro")],
+ [b("09:00","10:30","Revisão e questões mistas"),b("10:45","11:45","Língua Inglesa")],
+ [b("09:00","10:30","Redação")]]};
+
+const novo=()=>JSON.parse(JSON.stringify(PADRAO));
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+S={...novo(),...(S||{})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cor=m=>COR[Math.max(0,MATS.indexOf(m))%COR.length];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hojeISO=()=>iso(new Date());
+const addDias=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return iso(new Date(y,m-1,d+n))};
+const br=s=>{const [y,m,d]=s.split("-");return d+"/"+m+"/"+y};
+const diaIdx=()=>(new Date().getDay()+6)%7;
+const pct=(a,t)=>t?Math.round(a/t*100):0;
+function confirmar(m){try{return window.confirm(m)}catch(e){return true}}
+function alerta(m){try{window.alert(m)}catch(e){}}
+
+/* registros de desempenho */
+function registra(mat,tot,ac,src){const d=hojeISO();let r=S.q.find(x=>x.data===d&&x.mat===mat&&x.src===src);
+ if(!r){r={id:uid(),data:d,mat,tot:0,ac:0,src};S.q.push(r)}r.tot+=tot;r.ac+=ac}
+function anotaErro(o){if(o.ref&&S.erros.some(e=>e.ref===o.ref))return;S.erros.push({id:uid(),nivel:0,rev:addDias(hojeISO(),INT[0]),motivo:"",...o})}
+
+/* navegação */
+const ABAS=[["inicio","Início","M3 12l9-8 9 8M5 10v10h14V10"],["cronograma","Cronograma","M4 6h16v14H4zM8 3v6M16 3v6M4 11h16"],["videoaulas","Videoaulas","M3 6h18v12H3zM10 9l5 3-5 3z"],["materiais","Materiais em PDF","M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"],["questoes","Questões","M9 11l3 3 8-8M20 12v7H4V5h11"],["erros","Caderno de erros","M6 4h11l3 3v13H6zM10 10l4 4M14 10l-4 4"],["tecnicas","Técnicas de estudo","M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3zM9 21h6"]];
+$("nav").innerHTML=ABAS.map(([id,n,p])=>`<a href="#${id}" data-a="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${n}</a>`).join("");
+function ir(){const id=(location.hash||"#inicio").slice(1);const ok=ABAS.some(a=>a[0]===id)?id:"inicio";
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===ok));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.a===ok));render();scrollTo(0,0)}
+addEventListener("hashchange",ir);
+
+const opts=(todas,lista)=>(todas?'<option value="">Todas as matérias</option>':"")+(lista||MATS).map(m=>`<option>${esc(m)}</option>`).join("");
+["cm","vm","qm","em"].forEach(i=>$(i).innerHTML=opts(false));
+$("ef").innerHTML=opts(true);
+$("tmat").innerHTML=opts(true,PROVA_MATS);
+$("cd").innerHTML=DIAS.map((d,i)=>`<option value="${i}">${d}</option>`).join("");
+$("cd").value=diaIdx();$("qd").value=hojeISO();
+
+/* ===== Início ===== */
+function rInicio(){
+ $("hoje").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})+". Meta: "+S.meta+"% de acerto.";
+ const tot=S.q.reduce((s,x)=>s+x.tot,0),ac=S.q.reduce((s,x)=>s+x.ac,0),g=pct(ac,tot);
+ const lim=addDias(hojeISO(),-7);const t7=S.q.filter(x=>x.data>=lim);const n7=t7.reduce((s,x)=>s+x.tot,0),p7=pct(t7.reduce((s,x)=>s+x.ac,0),n7);
+ const venc=S.erros.filter(e=>e.rev<=hojeISO()).length;const la=Object.values(AULAS).flat();const nv=la.filter(aulaVista).length;
+ $("kpis").innerHTML=[["Acerto geral",tot?g+"%":"sem dados",tot?(g>=S.meta?"ok":"bad"):""],["Últimos 7 dias",n7?p7+"%":"sem dados",n7?(p7>=S.meta?"ok":"bad"):""],["Questões resolvidas",tot,""],["Revisões para hoje",venc,venc?"bad":"ok"],["Videoaulas vistas",nv+" de "+la.length,""]]
+  .map(([l,v,c])=>`<div class="card kpi"><small>${l}</small><b class="${c}">${esc(v)}</b></div>`).join("");
+ $("pormat").innerHTML=PROVA_MATS.map(m=>{const r=S.q.filter(x=>x.mat===m);const t=r.reduce((s,x)=>s+x.tot,0),p=pct(r.reduce((s,x)=>s+x.ac,0),t);
+  return `<div class="brow"><span>${esc(m)}</span><div class="bar goal" style="--g:${S.meta}%"><i style="width:${p}%;background:${p>=S.meta?"var(--ok)":"var(--blue)"}"></i></div><span class="${t?(p>=S.meta?"ok":""):"mut"}">${t?p+"%":"–"}</span></div>`}).join("");
+ $("vidmat").innerHTML=PROVA_MATS.map(m=>{const c=cobertura(m);return `<button class="brow ghost" data-vm="${esc(m)}" style="width:100%;border:0;background:none;padding:4px 0;min-height:0;cursor:pointer;color:inherit;font:inherit;text-align:left"><span>${esc(m)}</span><div class="bar"><i style="width:${c.p}%;background:${c.p>=100?"var(--ok)":cor(m)}"></i></div><span class="${c.p>=100?"ok":"mut"}">${c.vist}/${c.tot}</span></button>`}).join("");
+ const hb=(S.cron[diaIdx()]||[]).slice().sort((a,c)=>a.h1.localeCompare(c.h1));
+ $("hojeblocos").innerHTML=hb.length?hb.map(x=>`<div class="blk" style="--c:${cor(x.m)};margin-bottom:6px"><div><b>${esc(x.m)}</b>${x.n?`<small class="mut" style="display:block">${esc(x.n)}</small>`:""}${esc(x.h1)} às ${esc(x.h2)}</div></div>`).join(""):'<div class="empty">Nada marcado para hoje.</div>';
+}
+
+$("vidmat").addEventListener("click",e=>{const t=e.target.closest("[data-vm]");if(!t)return;$("vf").value=t.dataset.vm;location.hash="#videoaulas";rVid()});
+/* ===== Cronograma ===== */
+/* Edital BB Seleção Externa 2022/001 (prova de 2023, Cesgranrio), item 7.2: questões e valor de cada questão. */
+const EDITAL={"Língua Portuguesa":[10,1.5,"B"],"Língua Inglesa":[5,1,"B"],"Matemática":[5,1.5,"B"],"Atualidades do Mercado Financeiro":[5,1,"B"],"Matemática Financeira":[5,1.5,"E"],"Conhecimentos Bancários":[10,1.5,"E"],"Informática":[15,1.5,"E"],"Vendas e Negociação":[15,1.5,"E"]};
+const pontos=m=>EDITAL[m][0]*EDITAL[m][1];
+const DIFM={facil:0.7,medio:1,dificil:1.5},DIFN={facil:"Fácil",medio:"Médio",dificil:"Difícil"};
+const EXATAS=["Matemática","Matemática Financeira"];
+const PLANO0={h:[3,3,3,3,3,5,2],ini:["19:00","19:00","19:00","19:00","19:00","08:00","09:00"],dif:{"Matemática":"dificil","Matemática Financeira":"dificil"},bloco:50,sim:5,red:6};
+if(!S.plano)S.plano=JSON.parse(JSON.stringify(PLANO0));
+const P=()=>{const p=S.plano;p.dif=p.dif||{};return p};
+const toMin=h=>{const [a,c]=String(h||"0:0").split(":").map(Number);return (a||0)*60+(c||0)};
+const hhmm=m=>{m=Math.min(m,23*60+59);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const nH=x=>String(Math.round(x*10)/10).replace(".",",");
+function prioridades(){const p=P();const L=PROVA_MATS.map(m=>({m,pts:pontos(m),d:p.dif[m]||"medio"}));L.forEach(x=>x.p=x.pts*DIFM[x.d]);const t=L.reduce((s,x)=>s+x.p,0);L.forEach(x=>x.pc=x.p/t*100);return L}
+function gera(){const p=P(),slot=(+p.bloco||50)+10;
+ const dias=DIAS.map((d,i)=>{let M=Math.round(Math.min(14,Math.max(0,+p.h[i]||0))*60);const pre=[];let n=0,tre=0;
+  if(M<30)return {pre,n,tre,M:0};
+  if(i===+p.sim&&M>=240){pre.push(["sim",180]);pre.push(["cor",60]);M-=240}else{pre.push(["cad",15]);M-=15}
+  n=Math.floor(M/slot);let left=M-n*slot;if(left<20&&n>=2){n--;left+=slot}
+  if(left>=15)tre=left;return {pre,n,tre}});
+ let T=dias.reduce((s,x)=>s+x.n,0);let redDia=-1;
+ if(T>=6){redDia=dias[+p.red]&&dias[+p.red].n>0?+p.red:dias.map((x,i)=>x.n>0?i:-1).filter(i=>i>=0).pop();dias[redDia].n--;T--}
+ const pr=prioridades(),soma=pr.reduce((s,x)=>s+x.p,0),min=T>=PROVA_MATS.length?1:0;
+ const al={};let R=T-min*pr.length;const fr=pr.map(x=>{const q=R*x.p/soma;al[x.m]=min+Math.floor(q);return [q-Math.floor(q),x.m]});
+ let falta=T-Object.values(al).reduce((s,x)=>s+x,0);fr.sort((a,c)=>c[0]-a[0]);for(let k=0;falta>0;k++,falta--)al[fr[k%fr.length][1]]++;
+ const rem={...al},ppc=Object.fromEntries(pr.map(x=>[x.m,x.pc]));
+ const cron=dias.map((d,i)=>{let t=toMin(p.ini[i]||"19:00");const out=[];const add=(min,m,n)=>{out.push({h1:hhmm(t),h2:hhmm(t+min),m,n});t+=min};
+  d.pre.forEach(([k,min])=>{if(k==="sim")add(min-10,"Revisão e questões mistas","Simulado com tempo de prova"),t+=10;else if(k==="cor")add(min-10,"Revisão e questões mistas","Correção do simulado e erros no caderno"),t+=10;else add(min,"Revisão e questões mistas","Caderno de erros: revisões de hoje")});
+  let prev=null;const hoje=new Set();
+  for(let s=0;s<d.n;s++){let c=PROVA_MATS.filter(m=>rem[m]>0);const f=(arr,fn)=>{const r=arr.filter(fn);return r.length?r:arr};
+   c=f(c,m=>m!==prev);if(EXATAS.includes(prev))c=f(c,m=>!EXATAS.includes(m));c=f(c,m=>!hoje.has(m));
+   c.sort((a,z)=>(rem[z]/al[z]-rem[a]/al[a])||(ppc[z]-ppc[a]));const m=c[0];if(!m)break;rem[m]--;hoje.add(m);prev=m;
+   add(+p.bloco||50,m,"Teoria curta e questões do tópico");t+=10}
+  if(i===redDia){add(+p.bloco||50,"Redação","Treino de redação, nota mínima 70");t+=10}
+  if(d.tre)add(d.tre,"Revisão e questões mistas","Treino do dia: questões misturadas");
+  return out});
+ return {cron,al,T,redDia}}
+function rGerador(){const p=P();
+ $("ghoras").innerHTML=DIAS.map((d,i)=>`<tr><td>${d}</td><td><input type="number" min="0" max="14" step="0.5" data-gh="${i}" value="${+p.h[i]||0}" aria-label="Horas na ${d}"></td><td><input type="time" data-gi="${i}" value="${esc(p.ini[i]||"19:00")}" aria-label="Começa às, ${d}"></td></tr>`).join("");
+ $("gdif").innerHTML=PROVA_MATS.map(m=>`<tr><td>${esc(m)}</td><td>${nH(pontos(m))}</td><td><select data-gd="${esc(m)}" aria-label="Dificuldade em ${esc(m)}">${Object.keys(DIFN).map(k=>`<option value="${k}"${(p.dif[m]||"medio")===k?" selected":""}>${DIFN[k]}</option>`).join("")}</select></td></tr>`).join("");
+ $("gbl").value=String(p.bloco||50);$("gsim").value=String(p.sim);$("gred").value=String(p.red);rDist()}
+function rDist(){const pr=prioridades(),hs={};let tot=0;
+ S.cron.forEach(d=>(d||[]).forEach(x=>{const h=Math.max(0,toMin(x.h2)-toMin(x.h1))/60;const k=PROVA_MATS.includes(x.m)?x.m:x.m==="Redação"?"Redação":"Questões misturadas, caderno e simulado";hs[k]=(hs[k]||0)+h;tot+=h}));
+ const linhas=pr.slice().sort((a,c)=>c.p-a.p).map(x=>{const h=hs[x.m]||0,pc=tot?h/tot*100:0;return `<tr><td><i class="dot" style="background:${cor(x.m)}"></i>${esc(x.m)}</td><td>${EDITAL[x.m][0]} × ${nH(EDITAL[x.m][1])} = ${nH(x.pts)}</td><td>${DIFN[x.d]}</td><td>${Math.round(x.pc)}%</td><td><b>${nH(h)} h</b></td><td><div class="bar" style="min-width:60px"><i style="width:${Math.min(100,pc*3)}%;background:${cor(x.m)}"></i></div>${Math.round(pc)}%</td></tr>`}).join("");
+ const extra=["Questões misturadas, caderno e simulado","Redação"].map(k=>`<tr class="mut"><td>${k}</td><td>${k==="Redação"?"Eliminatória, mínimo 70":"Todas"}</td><td></td><td></td><td><b>${nH(hs[k]||0)} h</b></td><td>${tot?Math.round((hs[k]||0)/tot*100):0}%</td></tr>`).join("");
+ $("gdist").innerHTML=`<div style="overflow-x:auto"><table class="gtab"><thead><tr><th>Matéria</th><th>Questões × peso = pontos</th><th>Para você</th><th>Prioridade</th><th>Na semana</th><th>% do tempo</th></tr></thead><tbody>${linhas}${extra}</tbody></table></div><p style="margin:8px 0 0"><b>Total: ${nH(tot)} horas por semana.</b> As horas contam os blocos que estão na sua semana agora, inclusive os que você mudou à mão.</p>`;
+ const top=pr.slice().sort((a,c)=>c.pts-a.pts).filter(x=>x.pts===22.5).map(x=>x.m),dif=pr.filter(x=>x.d==="dificil").map(x=>x.m),fac=pr.filter(x=>x.d==="facil").map(x=>x.m);
+ const lst=a=>a.length>1?a.slice(0,-1).join(", ")+" e "+a[a.length-1]:a[0]||"";
+ $("gpor").innerHTML=`<details style="margin-top:12px" open><summary style="cursor:pointer;font-weight:600">Por que a semana ficou assim</summary><ul class="tlist" style="margin-top:6px">
+  <li><b>Pontos na prova:</b> cada matéria vale questões vezes peso. ${esc(lst(top))} valem 22,5 pontos cada, quase metade da prova, por isso recebem mais blocos.</li>
+  <li><b>Sua dificuldade:</b> a prioridade é pontos vezes 0,7 para fácil, 1 para médio e 1,5 para difícil.${dif.length?" Você marcou "+esc(lst(dif))+" como difícil, então "+(dif.length>1?"elas recebem":"ela recebe")+" 1,5 vez o tempo que o peso sozinho daria.":""}${fac.length?" "+esc(lst(fac))+" "+(fac.length>1?"ficaram":"ficou")+" com menos tempo porque você marcou fácil.":""}</li>
+  <li><b>Nenhuma matéria fica de fora:</b> nota zero em qualquer disciplina elimina, e é preciso pelo menos 50% nos Conhecimentos Básicos e 50% nos Específicos. Por isso toda matéria tem ao menos um bloco quando a semana tem 8 blocos ou mais.</li>
+  <li><b>Matérias intercaladas:</b> o painel evita a mesma matéria duas vezes no dia e nunca põe Matemática e Matemática Financeira em blocos seguidos.</li>
+  <li><b>Questões todo dia:</b> cada dia começa com 15 minutos do caderno de erros e termina com o Treino do dia. O Treino do dia, na aba Questões, puxa primeiro as questões que você errou e depois mais questões das matérias com prioridade maior, então ele também segue a sua dificuldade. Cada bloco de matéria é teoria curta seguida de questões do mesmo tópico.</li>
+  <li><b>Simulado e redação:</b> um simulado por semana no dia que você escolheu, com a correção logo depois, e um bloco de redação, que é eliminatória com nota mínima de 70.</li></ul>
+  <p class="mut" style="font-size:13px;margin:8px 0 0">Números do edital do BB de Escriturário, Seleção Externa 2022/001, cuja prova foi em 2023 pela Cesgranrio, item 7.2. O PDF está na aba <a href="#materiais">Materiais</a>. O próximo edital ainda não saiu e pode mudar pesos, número de questões e matérias. Quando sair, ajuste aqui.</p></details>`}
+function rCron(){const hj=diaIdx();
+ $("week").innerHTML=DIAS.map((d,i)=>{const bl=(S.cron[i]||[]).map((x,j)=>({...x,j})).sort((a,c)=>a.h1.localeCompare(c.h1));
+  return `<div class="day ${i===hj?"today":""}"><h3>${d}</h3>${bl.map(x=>`<div class="blk" style="--c:${cor(x.m)}"><div><b>${esc(x.m)}</b>${x.n?`<small class="mut" style="display:block">${esc(x.n)}</small>`:""}${esc(x.h1)} às ${esc(x.h2)}</div><button aria-label="Remover" data-d="${i}" data-j="${x.j}">✕</button></div>`).join("")||'<span class="mut" style="font-size:14px">Livre</span>'}</div>`}).join("");rDist()}
+$("week").addEventListener("click",e=>{const t=e.target.closest("button[data-d]");if(!t)return;S.cron[+t.dataset.d].splice(+t.dataset.j,1);save();rCron()});
+$("cadd").addEventListener("click",()=>{const d=+$("cd").value;if(!$("ch").value||!$("cf").value)return;S.cron[d]=S.cron[d]||[];S.cron[d].push(b($("ch").value,$("cf").value,$("cm").value));save();rCron()});
+["gsim","gred"].forEach(id=>$(id).innerHTML=DIAS.map((d,i)=>`<option value="${i}">${d}</option>`).join(""));
+$("cronograma").addEventListener("change",e=>{const t=e.target,p=P();
+ if(t.dataset.gh!==undefined)p.h[+t.dataset.gh]=Math.min(14,Math.max(0,+t.value||0));
+ else if(t.dataset.gi!==undefined)p.ini[+t.dataset.gi]=t.value||"19:00";
+ else if(t.dataset.gd!==undefined)p.dif[t.dataset.gd]=t.value;
+ else if(t.id==="gbl")p.bloco=+t.value;else if(t.id==="gsim")p.sim=+t.value;else if(t.id==="gred")p.red=+t.value;else return;
+ save();rDist();$("gmsg").textContent="Mudou as preferências. Clique em Gerar cronograma para refazer a semana."});
+$("ggo").addEventListener("click",()=>{const tem=S.cron.some(d=>(d||[]).length);if(tem&&!confirm("Isso troca os blocos da semana pelos novos. Quer continuar?"))return;
+ const r=gera();S.cron=r.cron;save();rCron();rInicio();
+ $("gmsg").textContent=r.T?`Pronto: ${r.T+(r.redDia>=0?1:0)} blocos de matéria na semana, mais caderno de erros e questões todo dia.`:"Com essas horas não coube nenhum bloco de matéria. Aumente as horas de algum dia."});
+rGerador();
+
+/* ===== Videoaulas ===== */
+let atual=null;
+const EXTRA=["Cursos completos (playlists)","Minhas aulas"];
+$("vf").innerHTML=[...PROVA_MATS,...EXTRA].map(m=>`<option>${esc(m)}</option>`).join("");
+const todasAulas=()=>[...Object.values(AULAS).flat(),...CUR.map(v=>({...v,cur:true})),...S.videos.map(v=>({...v,tit:v.titulo,minha:true}))];
+const vistoDe=v=>v.minha?!!v.visto:!!S.vistos[v.id];
+function ytParse(u){u=String(u).trim();
+ try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,"");const list=x.searchParams.get("list");let v=null;
+  if(h==="youtu.be")v=x.pathname.slice(1,12);
+  else if(h==="youtube.com"||h==="youtube-nocookie.com"){v=x.searchParams.get("v");if(!v){const m=x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/);if(m)v=m[2]}}
+  else return null;
+  v=v&&/^[\w-]{11}/.test(v)?v.slice(0,11):null;const pl=list&&/^[\w-]+$/.test(list)?list:null;
+  return v||pl?{vid:v,pl:v?null:pl}:null}
+ catch(e){return /^[\w-]{11}$/.test(u)?{vid:u,pl:null}:null}}
+const embed=v=>v.pl?`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(v.pl)}&rel=0`:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.vid)}?rel=0`;
+const ytLink=v=>v.pl?`https://www.youtube.com/playlist?list=${encodeURIComponent(v.pl)}`:`https://www.youtube.com/watch?v=${encodeURIComponent(v.vid)}`;
+const nomeTop=v=>v.t?v.t.map(i=>"Tópico "+i+": "+EDT[v.mat].top[i-1]).join(" · "):"";
+function proxima(v){if(!v||!v.t)return null;return AULAS[v.mat][v.n]||null}
+function tocar(id,auto){const v=todasAulas().find(x=>x.id===id);if(!v)return;atual=id;
+ $("player").innerHTML=`<iframe src="${embed(v)}${auto?"&autoplay=1":""}" title="${esc(v.tit)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+ $("ptit").textContent=(v.n?"Aula "+v.n+". ":"")+v.tit;$("pmat").textContent=v.mat;$("pmat").hidden=false;
+ $("pwhy").textContent=v.t?nomeTop(v):(v.why||"Aula adicionada por você.");
+ const vi=vistoDe(v);$("pvisto").hidden=false;$("pvisto").textContent=vi?"Desmarcar vista":"Marcar como vista";$("pvisto").className="sm "+(vi?"":"pri");
+ const nx=proxima(v);$("pnext").hidden=!nx;if(nx)$("pnext").textContent="Próxima: Aula "+nx.n;
+ $("pyt").hidden=false;$("pyt").href=ytLink(v);rVid()}
+function alterna(id){const v=todasAulas().find(x=>x.id===id);if(!v)return;
+ if(v.minha){const u=S.videos.find(x=>x.id===id);if(u)u.visto=!u.visto}else{if(S.vistos[id])delete S.vistos[id];else S.vistos[id]=true}save()}
+function cartao(v){const vi=vistoDe(v);const c=cor(v.mat);
+ const ph=v.n?`Aula ${v.n}`:(v.pl?"Curso":"Aula");
+ return `<div class="vitem ${v.id===atual?"on":""} ${vi?"vista":""}"><button class="vbtn" data-v="${esc(v.id)}"><span class="thumb big" style="--c:${c}">${v.n?`<span class="num">Aula ${v.n}</span>`:""}${esc(ph)}${v.vid?`<img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.vid)}/mqdefault.jpg">`:""}${vi?'<span class="ok">✓ vista</span>':""}</span><span style="flex:1;min-width:0"><b style="display:block;font-weight:600;font-size:15px">${v.n?"Aula "+v.n+". ":""}${esc(v.tit)}</b><span class="mut" style="font-size:13px">${v.t?esc(v.t.map(i=>"Tópico "+i).join(", ")):(v.pl?"Curso completo":esc(v.mat))}</span></span></button><button class="sm ghost vchk ${vi?"on":""}" data-chk="${esc(v.id)}" aria-label="${vi?"Desmarcar vista":"Marcar como vista"}" title="${vi?"Desmarcar vista":"Marcar como vista"}">✓</button>${v.minha?`<button class="sm ghost" data-del="${esc(v.id)}" aria-label="Remover">✕</button>`:""}</div>`}
+function rVid(){const f=$("vf").value||PROVA_MATS[0];
+ if(EDT[f]){const c=cobertura(f);const l=AULAS[f];
+  $("vres").textContent=`${l.length} aulas · ${c.com} de ${c.tot} tópicos com vídeo`;
+  $("vcob").innerHTML=`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>${esc(f)}</b><span class="${c.p>=100?"ok":""}">${c.p}% do edital assistido</span></div><div class="bar" style="margin-top:8px"><i style="width:${c.p}%;background:${c.p>=100?"var(--ok)":"var(--blue)"}"></i></div><p class="mut" style="font-size:13px;margin:6px 0 0">${c.av} de ${c.na} aulas vistas. Um tópico conta como assistido quando todas as aulas dele estão marcadas.</p></div>`;
+  $("vlist").innerHTML=l.map(cartao).join("");
+  $("vtop").innerHTML=`<details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Tópicos do edital e suas aulas</summary>${c.top.map(t=>`<div class="ttop"><b>${t.n}</b><span style="flex:1">${esc(t.nome)}</span><span class="${t.as.length?(t.visto?"ok":"mut"):"falta"}">${t.as.length?(t.visto?"✓ ":"")+"Aula "+t.as.map(a=>a.n).join(", "):"Sem vídeo bom ainda"}</span><a href="${linkTop(f,t.n)}" target="_blank" rel="noopener" style="font-size:13px">Questões</a></div>`).join("")}</details>`}
+ else{const l=f===EXTRA[0]?CUR.map(v=>({...v,cur:true})):S.videos.map(v=>({...v,tit:v.titulo,minha:true}));
+  $("vres").textContent=f===EXTRA[0]?"Cursos inteiros em sequência, para quem prefere seguir um professor só.":"Aulas que você adicionou.";
+  $("vcob").innerHTML="";$("vtop").innerHTML="";
+  $("vlist").innerHTML=l.length?l.map(cartao).join(""):'<div class="empty">Nenhuma aula aqui ainda. Use "Adicionar outra aula do YouTube".</div>'}}
+$("vlist").addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.remove()},true);
+$("vlist").addEventListener("click",e=>{const d=e.target.closest("[data-del]");
+ if(d){if(confirmar("Remover esta aula da lista?")){S.videos=S.videos.filter(v=>v.id!==d.dataset.del);if(atual===d.dataset.del){atual=null;$("player").textContent="Escolha uma aula na lista"}save();rVid()}return}
+ const k=e.target.closest("[data-chk]");if(k){alterna(k.dataset.chk);if(atual===k.dataset.chk)tocar(atual);else rVid();rInicio();return}
+ const t=e.target.closest("[data-v]");if(t){tocar(t.dataset.v);if(window.innerWidth<900)$("player").scrollIntoView({behavior:"smooth"})}});
+$("vadd").addEventListener("click",()=>{const p=ytParse($("vu").value);if(!p){$("vmsg").textContent="Não reconheci esse link. Use um link de vídeo ou playlist do YouTube.";return}
+ const v={id:uid(),...p,titulo:$("vt").value.trim()||"Aula de "+$("vm").value,mat:$("vm").value,visto:false};S.videos.push(v);save();$("vu").value="";$("vt").value="";$("vmsg").textContent="Aula adicionada em Minhas aulas. Se não tocar aqui, o canal bloqueou a incorporação; use Abrir no YouTube.";$("vf").value=EXTRA[1];tocar(v.id)});
+$("vf").addEventListener("change",rVid);
+$("pvisto").addEventListener("click",()=>{if(!atual)return;alterna(atual);tocar(atual);rInicio()});
+$("pnext").addEventListener("click",()=>{const v=todasAulas().find(x=>x.id===atual);const nx=proxima(v);if(nx)tocar(nx.id,true)});
+
+/* ===== Materiais ===== */
+function rMat(){const gs=[...new Set(PDFS.map(p=>p.grupo))];
+ $("mlist").innerHTML=gs.map(g=>`<div class="card"><h2>${esc(g)}</h2>${PDFS.map((p,i)=>({...p,i})).filter(p=>p.grupo===g).map(p=>`<div class="mat" style="padding:10px 0;border-top:1px solid var(--line)"><div><b>${esc(p.tit)}</b><div class="mut" style="font-size:14px">${esc(p.fonte)}</div></div><div class="row"><button class="sm" data-pdf="${p.i}">Ver aqui</button><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir</a></div></div>`).join("")}</div>`).join("")}
+$("mlist").addEventListener("click",e=>{const t=e.target.closest("[data-pdf]");if(!t)return;const p=PDFS[+t.dataset.pdf];$("mview").hidden=false;$("mtit").textContent=p.tit;$("mopen").href=p.url;$("mframe").src=p.url;$("mview").scrollIntoView({behavior:"smooth"})});
+$("mclose").addEventListener("click",()=>{$("mview").hidden=true;$("mframe").removeAttribute("src")});
+
+/* ===== Questões: abas ===== */
+const QT=[["treino","Treino"],["minhas","Minhas questões"],["prova","Prova oficial 2021"],["registro","Registro"]];let qaba="treino";
+function rQTabs(){$("qtabs").innerHTML=QT.map(([k,n])=>`<button class="${k===qaba?"on":""}" data-qt="${k}">${n}</button>`).join("");QT.forEach(([k])=>{$("q-"+k).hidden=k!==qaba});
+ if(qaba==="prova"&&!$("pframe").getAttribute("src"))$("pframe").src=P21_PDF}
+$("qtabs").addEventListener("click",e=>{const t=e.target.closest("[data-qt]");if(t){qaba=t.dataset.qt;rQ()}});
+$("plink").href=P21_PDF;
+
+/* ===== Questões: banco comentado, minhas questões e treino ===== */
+const semAc=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const slug=s=>semAc(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function achaMat(m){const x=semAc(m);if(!x)return null;return PROVA_MATS.find(n=>semAc(n)===x)||PROVA_MATS.find(n=>semAc(n).startsWith(x)||x.startsWith(semAc(n)))||PROVA_MATS.find(n=>semAc(n).split(" ").some(w=>w.length>4&&x.includes(w)))||null}
+function achaTop(mat,t){if(!mat||t==null||t==="")return null;const tops=EDT[mat].top;
+ if(typeof t==="number"||/^\d+$/.test(String(t))){const n=+t;return n>=1&&n<=tops.length?n:null}
+ const x=semAc(t);let i=tops.findIndex(n=>semAc(n)===x);if(i<0)i=tops.findIndex(n=>semAc(n).includes(x)||x.includes(semAc(n)));return i<0?null:i+1}
+function letra(c,n){if(typeof c==="number")return c>=0&&c<n?c:(c>=1&&c<=n?c-1:-1);const s=String(c||"").trim().toUpperCase().replace(/[^A-E]/g,"").slice(0,1);return s?L.indexOf(s):-1}
+function normQ(o,i,arq){if(!o||typeof o!=="object")return null;
+ const mat=achaMat(o.materia||o.mat||o.disciplina);if(!mat)return null;
+ let alts=o.alternativas||o.alts||o.opcoes||o.options;
+ if(alts&&!Array.isArray(alts)&&typeof alts==="object")alts=L.split("").map(k=>alts[k]??alts[k.toLowerCase()]).filter(v=>v!=null);
+ if(!Array.isArray(alts))return null;
+ alts=alts.map(a=>typeof a==="string"?a.replace(/^\s*\(?[A-Ea-e][).:-]\s*/,""):(a&&(a.texto||a.text||a.t))||"").slice(0,5);
+ if(alts.length<2||alts.some(a=>!a))return null;
+ const base=o.texto_base||o.texto_apoio||o.suporte||"";const enun=o.enunciado||o.txt||o.pergunta||o.comando||"";
+ const txt=(base?base+"\n\n":"")+enun;if(!enun)return null;
+ const c=letra(o.gabarito??o.resposta??o.correta??o.c,alts.length);if(c<0)return null;
+ const top=achaTop(mat,o.topico_n??o.topico_num??o.topico??o.assunto);
+ return{id:"b:"+(o.id||arq+"#"+i),mat,top,txt,alts,c,exp:o.comentario||o.explicacao||o.exp||o.resolucao||"",fonte:o.fonte||o.origem||o.banca||"",nivel:o.nivel||o.dificuldade||"",src:"banco"}}
+let BANCO=[],bancoMsg="Procurando o banco de questões comentadas…";
+async function pegaJSON(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function carregaBanco(){const ok=[],vistos=new Set();let arqs=[];
+ try{const ix=await pegaJSON("questoes/index.json");arqs=(Array.isArray(ix)?ix:(ix.arquivos||ix.files||[])).map(a=>typeof a==="string"?a:a.arquivo||a.file).filter(Boolean)}catch(e){arqs=PROVA_MATS.map(m=>slug(m)+".json")}
+ for(const a of arqs){if(!/^[\w./-]+\.json$/.test(a)||a.includes(".."))continue;
+  try{const d=await pegaJSON("questoes/"+a.replace(/^questoes\//,""));const l=Array.isArray(d)?d:(d.questoes||d.questions||[]);
+   l.forEach((o,i)=>{const q=normQ(o,i,a);if(q&&!vistos.has(q.id)){vistos.add(q.id);ok.push(q)}})}catch(e){}}
+ BANCO=ok;bancoMsg=ok.length?`Banco comentado: ${ok.length} questões carregadas.`:"O banco de questões comentadas ainda não está na pasta questoes. Por enquanto o treino usa as questões feitas por IA e as suas.";
+ if(typeof rQ==="function")rQ()}
+const minhasQ=()=>(S.minhas||[]).map(q=>({...q,src:"minha"}));
+const POOL=()=>[...BANCO,...QS.map(q=>({...q,src:"ia",top:q.top||null})),...minhasQ()];
+const ORIG={banco:["Banco comentado",""],ia:["Feita por IA, no estilo Cesgranrio","ia"],minha:["Minha","minha"]};
+const linkTop=(mat,top)=>"https://www.google.com/search?q="+encodeURIComponent("site:estudegratis.com.br questões "+(top?EDT[mat].top[top-1]:mat));
+
+/* Treino do dia */
+function montaDia(n){const h=hojeISO();const P=POOL();const taxa=m=>{const r=S.q.filter(x=>x.mat===m);const t=r.reduce((s,x)=>s+x.tot,0);return t?pct(r.reduce((s,x)=>s+x.ac,0),t):0};
+ const pri=Object.fromEntries(prioridades().map(x=>[x.m,x.pc]));
+ const peso=q=>(S.resp[q.id]&&!S.resp[q.id].ok?0:S.resp[q.id]?2:1)*10+(taxa(q.mat)>=S.meta?3:0)-(pri[q.mat]||0)/4+Math.random()*3;
+ const ids=P.map(q=>[peso(q),q.id]).sort((a,c)=>a[0]-c[0]).slice(0,n).map(x=>x[1]);
+ S.dia={data:h,ids,n};save()}
+const diaAtivo=()=>S.dia&&S.dia.data===hojeISO()&&S.dia.on;
+
+let ordem=null,pos=0,respondida=null;
+function lista(){const P=POOL();const by=new Map(P.map(q=>[q.id,q]));
+ if(diaAtivo())return S.dia.ids.map(id=>by.get(id)).filter(Boolean);
+ const m=$("tmat").value,t=+$("ttop").value||0,o=$("tori").value,f=$("tfil").value;
+ if(!ordem||ordem.length!==P.length)ordem=P.map(q=>q.id);
+ return ordem.map(id=>by.get(id)).filter(q=>q&&(!m||q.mat===m)&&(!t||q.top===t)&&(!o||q.src===o)&&(!f||q.id===respondida||(f==="nova"&&!S.resp[q.id])||(f==="errei"&&S.resp[q.id]&&!S.resp[q.id].ok)))}
+function rTopSel(sel,mat,todos){const v=$(sel).value;$(sel).innerHTML=(todos?'<option value="">Todos os tópicos</option>':'<option value="">Sem tópico</option>')+(mat&&EDT[mat]?EDT[mat].top.map((t,i)=>`<option value="${i+1}">${i+1}. ${esc(t)}</option>`).join(""):"");$(sel).value=[...$(sel).options].some(o=>o.value===v)?v:""}
+function rTreino(){const dia=diaAtivo();["tmat","ttop","tori","tfil","tshuf"].forEach(i=>{$(i).disabled=dia});$("dsai").hidden=!dia;
+ if(!$("dn").value)$("dn").value=(S.dia&&S.dia.n)||30;
+ const l=lista();if(pos>=l.length)pos=0;const q=l[pos];const P=POOL();
+ const feitas=P.filter(x=>S.resp[x.id]).length,certas=P.filter(x=>S.resp[x.id]&&S.resp[x.id].ok).length;
+ if(dia){const fd=l.filter(x=>S.resp[x.id]&&S.resp[x.id].d===hojeISO()).length;$("dinfo").textContent=`Hoje: ${fd} de ${l.length} feitas`;$("tcount").textContent="Você está no Treino do dia."}
+ else{$("dinfo").textContent=S.dia&&S.dia.data===hojeISO()?"Montado hoje. Clique de novo para continuar.":"";$("tcount").textContent=`${l.length} questões neste filtro · ${feitas} de ${P.length} resolvidas no total, ${pct(certas,feitas)}% de acerto`}
+ const m=q?q.mat:$("tmat").value,t=q?q.top:(+$("ttop").value||0);
+ $("text").hidden=!m;if(m)$("text").href=linkTop(m,t);$("text").textContent=t?"Mais questões deste tópico, de várias bancas":"Mais questões desta matéria, de várias bancas";
+ $("bstatus").textContent=bancoMsg;
+ if(!q){$("tq").innerHTML='<div class="empty">Nenhuma questão com esse filtro.</div>';return}
+ const r=respondida===q.id?S.resp[q.id]:null;const [on,oc]=ORIG[q.src];
+ $("tq").innerHTML=`<div class="row"><span class="tag">${esc(q.mat)}</span>${q.top?`<span class="tag">Tópico ${q.top}: ${esc(EDT[q.mat].top[q.top-1])}</span>`:""}<span class="tag ${oc}">${esc(on)}</span>${q.fonte?`<span class="mut" style="font-size:13px">${esc(q.fonte)}</span>`:""}<span class="mut" style="margin-left:auto;font-size:14px">Questão ${pos+1} de ${l.length}</span></div>
+ <div class="qtext" style="white-space:pre-wrap">${esc(q.txt)}</div>
+ <div class="alts">${q.alts.map((a,i)=>`<button class="alt ${r?(i===q.c?"right":(i===r.m?"wrong":"")):""}" data-alt="${i}" ${r?"disabled":""}><b>${L[i]}</b><span>${esc(a)}</span></button>`).join("")}</div>
+ ${r?`<div class="expl"><b class="${r.ok?"ok":"bad"}">${r.ok?"Certo!":"Errou. A resposta é "+L[q.c]+"."}</b> ${q.exp?esc(q.exp):'<span class="mut">Esta questão não tem comentário.</span>'}${r.ok?"":'<div class="mut" style="font-size:14px;margin-top:6px">Esta questão foi para o Caderno de erros.</div>'}</div>`:""}
+ <div class="row"><button class="sm" data-nav="-1">Anterior</button><button class="pri" data-nav="1">Próxima</button></div>`}
+$("tq").addEventListener("click",e=>{const l=lista();const q=l[pos];const a=e.target.closest("[data-alt]");const n=e.target.closest("[data-nav]");
+ if(a&&q&&respondida!==q.id){const m=+a.dataset.alt,ok=m===q.c;S.resp[q.id]={m,ok,d:hojeISO()};registra(q.mat,1,ok?1:0,"Treino");
+  if(!ok)anotaErro({ref:q.id+"-"+hojeISO(),mat:q.mat,assunto:(q.top?EDT[q.mat].top[q.top-1]:"Questão de treino")+(q.src==="minha"?" (Minha)":""),texto:q.txt+"\n\n"+q.alts.map((x,i)=>L[i]+") "+x).join("\n"),certa:L[q.c]+") "+q.alts[q.c]+(q.exp?". "+q.exp:""),motivo:"Marquei "+L[m]+"."});
+  respondida=q.id;save();rTreino();rInicio();return}
+ if(n&&l.length){pos=(pos+ +n.dataset.nav+l.length)%l.length;respondida=null;rTreino()}});
+$("tmat").addEventListener("change",()=>{rTopSel("ttop",$("tmat").value,true);pos=0;respondida=null;rTreino()});
+["ttop","tori","tfil"].forEach(i=>$(i).addEventListener("change",()=>{pos=0;respondida=null;rTreino()}));
+$("tshuf").addEventListener("click",()=>{ordem=POOL().map(q=>[Math.random(),q.id]).sort((a,c)=>a[0]-c[0]).map(x=>x[1]);pos=0;respondida=null;rTreino()});
+$("dgo").addEventListener("click",()=>{const n=Math.max(5,Math.min(200,+$("dn").value||30));if(!(S.dia&&S.dia.data===hojeISO()&&S.dia.n===n))montaDia(n);S.dia.on=true;save();pos=0;respondida=null;rTreino()});
+$("dsai").addEventListener("click",()=>{if(S.dia)S.dia.on=false;save();pos=0;respondida=null;rTreino()});
+rTopSel("ttop","",true);
+
+/* Minhas questões */
+$("nm").innerHTML=PROVA_MATS.map(m=>`<option>${esc(m)}</option>`).join("");rTopSel("nt",$("nm").value,false);
+$("nm").addEventListener("change",()=>rTopSel("nt",$("nm").value,false));
+function rMinhas(){const l=S.minhas||[];$("mtitle").textContent="Minhas questões ("+l.length+")";
+ $("mlistq").innerHTML=l.length?l.slice().reverse().map(q=>`<div class="err"><div class="row"><span class="tag">${esc(q.mat)}</span>${q.top?`<span class="tag">Tópico ${q.top}</span>`:""}<span class="tag minha">Minha</span>${S.resp[q.id]?`<span class="${S.resp[q.id].ok?"ok":"bad"}" style="font-size:13px">${S.resp[q.id].ok?"acertou":"errou"} na última vez</span>`:""}<button class="sm ghost" data-mx="${esc(q.id)}" style="margin-left:auto">Apagar</button></div><div style="white-space:pre-wrap">${esc(q.txt)}</div><div class="mut" style="font-size:14px">Gabarito: ${L[q.c]}${q.fonte?" · "+esc(q.fonte):""}</div></div>`).join(""):'<div class="empty">Você ainda não adicionou questões.</div>'}
+$("nadd").addEventListener("click",()=>{const txt=$("ne").value.trim();const alts=[0,1,2,3,4].map(i=>$("na"+i).value.trim());
+ const n=alts.reduce((k,a,i)=>a?i+1:k,0);const c=L.indexOf($("ng").value);
+ if(!txt){$("nmsg").textContent="Escreva o enunciado.";return}
+ if(n<2||alts.slice(0,n).some(a=>!a)){$("nmsg").textContent="Preencha as alternativas em ordem, a partir da A, com pelo menos duas.";return}
+ if(c>=n){$("nmsg").textContent="O gabarito aponta para uma alternativa vazia.";return}
+ S.minhas=S.minhas||[];S.minhas.push({id:"m:"+uid(),mat:$("nm").value,top:+$("nt").value||null,txt,alts:alts.slice(0,n),c,exp:$("nc").value.trim(),fonte:$("nf").value.trim(),criada:hojeISO()});save();
+ ["ne","na0","na1","na2","na3","na4","nc","nf"].forEach(i=>{$(i).value=""});$("nmsg").textContent="Questão salva. Ela já aparece no Treino.";rMinhas()});
+$("mlistq").addEventListener("click",e=>{const t=e.target.closest("[data-mx]");if(!t)return;if(!confirmar("Apagar esta questão?"))return;S.minhas=(S.minhas||[]).filter(q=>q.id!==t.dataset.mx);save();rMinhas()});
+
+/* Prova oficial 2021 */
+function rProva(){const p=S.p21;
+ $("psheet").innerHTML=P21_BLOCOS.map(([m,a,z])=>{let h=`<div><h3>${esc(m)} <span class="mut" style="font-weight:400;font-size:13px">${a} a ${z}</span></h3>`;
+  for(let n=a;n<=z;n++){const marc=p.r[n],gab=P21_GAB[n-1];
+   h+=`<div class="qrow"><span>${n}</span>${[...L].map(x=>{let c="";if(p.cor){if(x===gab&&x===marc)c="right";else if(x===marc)c="wrong";else if(x===gab)c="miss"}else if(x===marc)c="sel";return `<button class="${c}" data-n="${n}" data-l="${x}" ${p.cor?"disabled":""} aria-label="Questão ${n}, letra ${x}">${x}</button>`}).join("")}</div>`}
+  return h+"</div>"}).join("");
+ if(p.cor){let ac=0;for(let n=1;n<=70;n++)if(p.r[n]===P21_GAB[n-1])ac++;const pc=pct(ac,70);
+  $("presult").innerHTML=`<div class="expl" style="margin-bottom:14px"><b class="${pc>=S.meta?"ok":"bad"}" style="font-size:22px">${ac} de 70 (${pc}%)</b><div>${P21_BLOCOS.map(([m,a,z])=>{let k=0;for(let n=a;n<=z;n++)if(p.r[n]===P21_GAB[n-1])k++;return `${esc(m)}: ${k} de ${z-a+1}`}).join("<br>")}</div><div class="mut" style="font-size:14px;margin-top:6px">Verde: acerto. Vermelho: sua resposta errada. Contorno verde: a resposta certa. Os erros foram para o Caderno de erros.</div></div>`}
+ else{$("presult").innerHTML=`<p class="mut" style="margin:0 0 10px">${Object.keys(p.r).length} de 70 marcadas.</p>`}}
+$("psheet").addEventListener("click",e=>{const t=e.target.closest("[data-n]");if(!t||S.p21.cor)return;const n=t.dataset.n;if(S.p21.r[n]===t.dataset.l)delete S.p21.r[n];else S.p21.r[n]=t.dataset.l;save();rProva()});
+$("pcor").addEventListener("click",()=>{if(S.p21.cor)return;const n=Object.keys(S.p21.r).length;if(n<70&&!confirmar(`Você marcou ${n} de 70. Corrigir assim mesmo? As em branco contam como erro.`))return;
+ S.p21.cor=true;const tent=uid();
+ P21_BLOCOS.forEach(([m,a,z])=>{let k=0;for(let q=a;q<=z;q++){const g=P21_GAB[q-1],r=S.p21.r[q];if(r===g)k++;else anotaErro({ref:"p21-"+q+"-"+tent,mat:m,assunto:"Prova BB 2021, questão "+q,texto:"Abra a prova BB 2021 (aba Materiais em PDF) na questão "+q+".",certa:"Letra "+g+".",motivo:r?"Marquei "+r+".":"Deixei em branco."})}registra(m,z-a+1,k,"Prova 2021")});
+ save();pararTempo();rProva();rInicio()});
+$("preset").addEventListener("click",()=>{if(!confirmar("Apagar suas respostas e refazer a prova? O resultado da correção anterior continua no histórico."))return;S.p21={r:{},cor:false};presta=5*3600;ptShow();save();rProva()});
+let pt=null,pfim=0,presta=5*3600;
+function ptShow(){const h=Math.floor(presta/3600),m=Math.floor(presta%3600/60),s=presta%60;$("ptm").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
+function pararTempo(){clearInterval(pt);pt=null;$("ptgo").textContent="Iniciar tempo"}
+$("ptgo").addEventListener("click",()=>{if(pt){clearInterval(pt);pt=null;$("ptgo").textContent="Continuar";return}pfim=Date.now()+presta*1000;$("ptgo").textContent="Pausar";pt=setInterval(()=>{presta=Math.max(0,Math.round((pfim-Date.now())/1000));ptShow();if(!presta){pararTempo();alerta("Tempo de prova encerrado.")}},500)});
+ptShow();
+
+/* Registro manual */
+function rReg(){const l=S.q.slice().sort((a,c)=>c.data.localeCompare(a.data));
+ $("qtab").innerHTML=l.length?l.map(x=>{const p=pct(x.ac,x.tot);return `<tr><td>${br(x.data)}</td><td>${esc(x.mat)}</td><td>${esc(x.src||"Manual")}</td><td>${x.tot}</td><td>${x.ac}</td><td class="${p>=S.meta?"ok":"bad"}">${p}%</td><td><button class="sm ghost" data-q="${esc(x.id)}" aria-label="Remover">✕</button></td></tr>`}).join(""):'<tr><td colspan="7" class="mut">Nenhum registro ainda.</td></tr>'}
+$("qadd").addEventListener("click",()=>{const t=parseInt($("qt").value,10),a=parseInt($("qa").value,10);if(!(t>0)||!(a>=0)||a>t||!$("qd").value){alerta("Confira os números: os acertos não podem passar das questões feitas.");return}
+ S.q.push({id:uid(),data:$("qd").value,mat:$("qm").value,tot:t,ac:a,src:"Manual"});save();$("qt").value="";$("qa").value="";rReg()});
+$("qtab").addEventListener("click",e=>{const t=e.target.closest("[data-q]");if(t&&confirmar("Remover este registro?")){S.q=S.q.filter(x=>x.id!==t.dataset.q);save();rReg()}});
+function rQ(){rQTabs();if(qaba==="treino")rTreino();if(qaba==="minhas")rMinhas();if(qaba==="prova")rProva();if(qaba==="registro")rReg()}
+
+/* ===== Caderno de erros ===== */
+function rErr(){const f=$("ef").value,h=hojeISO();const l=S.erros.filter(e=>!f||e.mat===f).sort((a,c)=>a.rev.localeCompare(c.rev));
+ $("ecount").textContent=l.length+" erros, "+l.filter(e=>e.rev<=h).length+" para revisar hoje";
+ $("elist").innerHTML=l.length?l.map(e=>{const due=e.rev<=h;return `<div class="err ${due?"due":""}"><div class="row"><span class="tag">${esc(e.mat)}</span>${e.assunto?`<b>${esc(e.assunto)}</b>`:""}<span class="${due?"bad":"mut"}" style="margin-left:auto;font-size:14px">${due?"Revisar hoje":"Revisão em "+br(e.rev)}</span></div>
+ ${e.texto?`<details><summary style="cursor:pointer">Ver questão</summary><div style="white-space:pre-wrap;margin-top:6px">${esc(e.texto)}</div></details>`:""}${e.motivo?`<div><span class="mut">Por que errei:</span> ${esc(e.motivo)}</div>`:""}${e.certa?`<details><summary style="cursor:pointer">Ver resposta certa</summary><div style="margin-top:6px">${esc(e.certa)}</div></details>`:""}
+ <div class="row"><button class="sm" data-ok="${esc(e.id)}">Acertei na revisão</button><button class="sm" data-no="${esc(e.id)}">Errei de novo</button><button class="sm ghost" data-x="${esc(e.id)}">Apagar</button><span class="mut" style="font-size:13px">Nível ${e.nivel+1} de ${INT.length}</span></div></div>`}).join(""):'<div class="empty">Nenhum erro anotado. Os erros do Treino e da prova oficial aparecem aqui sozinhos.</div>'}
+$("eadd").addEventListener("click",()=>{const texto=$("eq").value.trim(),assunto=$("ea").value.trim();if(!texto&&!assunto){alerta("Escreva pelo menos o assunto ou a questão.");return}
+ anotaErro({mat:$("em").value,assunto,texto,motivo:$("ep").value.trim(),certa:$("ec").value.trim()});save();["ea","eq","ep","ec"].forEach(i=>{$(i).value=""});rErr()});
+$("elist").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const id=t.dataset.ok||t.dataset.no||t.dataset.x;const er=S.erros.find(x=>x.id===id);if(!er)return;
+ if(t.dataset.ok){er.nivel=Math.min(er.nivel+1,INT.length-1);er.rev=addDias(hojeISO(),INT[er.nivel])}
+ else if(t.dataset.no){er.nivel=0;er.rev=addDias(hojeISO(),INT[0])}
+ else{if(!confirmar("Apagar este erro do caderno?"))return;S.erros=S.erros.filter(x=>x.id!==id)}
+ save();rErr()});
+$("ef").addEventListener("change",rErr);
+
+/* ===== Técnicas: guia de estudo ===== */
+const EV={alta:["Evidência alta","ok"],mod:["Evidência moderada",""],baixa:["Evidência baixa","bad"]};
+const GUIA=[
+{t:"Testar a memória com questões (recuperação ativa)",ev:"alta",
+ por:"Tentar lembrar a resposta, em vez de reler, fortalece a memória e mostra o que você ainda não sabe. Em Roediger e Karpicke (2006, Psychological Science), estudantes que leram um texto e depois fizeram testes lembraram bem mais uma semana depois do que os que só releram, mesmo achando que tinham aprendido menos. Dunlosky e colegas (2013) deram a nota máxima de utilidade para essa técnica.",
+ passos:["Estude a teoria de um tópico por pouco tempo, uma aula ou um resumo.","Feche o material e resolva questões do mesmo tópico sem consultar.","Só depois de responder, leia o comentário, mesmo quando acertar.","Quando errar, escreva em uma frase por que errou.","Volte ao tópico em outro dia e teste de novo."],
+ ex:"Depois da aula de juros compostos, resolva 15 questões do tópico 3 de Matemática Financeira sem olhar fórmulas. Se errar uma de taxa equivalente, anote: confundi taxa proporcional com equivalente.",
+ erros:["Ler o comentário antes de tentar responder.","Fazer só questões fáceis, que você já sabe acertar.","Achar que reler o resumo é o mesmo que se testar."],
+ painel:[["Questões > Treino","#questoes"]]},
+{t:"Revisão espaçada",ev:"alta",
+ por:"Espalhar as revisões no tempo funciona melhor do que estudar tudo de uma vez. A meta-análise de Cepeda e colegas (2006, Psychological Bulletin) reuniu centenas de comparações nesse sentido. Cepeda e colegas (2008, Psychological Science) mostraram que, quanto mais longe está a prova, maior deve ser o intervalo entre as revisões.",
+ passos:["Depois de estudar um tópico, marque a primeira revisão para o dia seguinte.","A cada revisão em que você acerta, aumente o intervalo: 1, 3, 7, 15, 30 e 60 dias.","Quando errar na revisão, volte para o intervalo de 1 dia.","Revise sempre se testando, nunca só relendo."],
+ ex:"Errou uma questão sobre o Copom definir a meta da Selic, e não da inflação. Ela vai para o caderno, volta amanhã, depois em 3 dias, depois em 7. Se você errar de novo, ela recomeça.",
+ erros:["Deixar acumular as revisões do caderno e depois desistir dele.","Revisar sempre no mesmo dia da semana, sem aumentar o intervalo.","Rever só o que você já domina."],
+ painel:[["Caderno de erros (usa os intervalos 1, 3, 7, 15, 30 e 60 dias)","#erros"]]},
+{t:"Misturar matérias e tipos de questão (intercalação)",ev:"mod",
+ por:"Misturar tipos de problema obriga você a reconhecer qual método usar, que é exatamente o que a prova pede. Rohrer e Taylor (2007, Instructional Science) encontraram desempenho bem melhor em problemas de matemática praticados de forma misturada. Funciona melhor em cálculo e em assuntos parecidos que costumam ser confundidos. Dunlosky (2013) classificou a evidência como moderada.",
+ passos:["Primeiro aprenda cada assunto sozinho, até conseguir resolver as questões básicas.","Depois resolva listas misturadas, sem saber de que assunto é cada questão.","Antes de calcular, diga qual assunto é e qual fórmula vai usar.","Misture principalmente assuntos que você confunde."],
+ ex:"Em vez de 20 questões só de juros simples, faça 20 misturando juros simples, compostos, equivalência de taxas, Price e SAC. Em Português, misture crase, regência e concordância, que se confundem na Cesgranrio.",
+ erros:["Misturar antes de entender o básico de cada assunto.","Achar que está indo mal porque misturar parece mais difícil. Essa dificuldade é a que ajuda."],
+ painel:[["Treino do dia (já mistura matérias)","#questoes"]]},
+{t:"Perguntar por quê e explicar com suas palavras (estilo Feynman)",ev:"mod",
+ por:"Perguntar por que um fato é verdadeiro e explicar um raciocínio passo a passo liga o conteúdo novo ao que você já sabe. Dunlosky (2013) classificou o interrogatório elaborativo e a autoexplicação como de utilidade moderada, e a autoexplicação vem de estudos de Chi e colegas (1994). A técnica de Feynman é o nome popular para isso, mas ela não foi estudada com esse nome.",
+ passos:["Pegue um conceito e pergunte: por que isso é assim?","Explique em voz alta ou por escrito, como se fosse para alguém leigo.","Onde você travar ou usar palavras difíceis sem conseguir explicar, volte ao material.","Simplifique a explicação até caber em poucas frases."],
+ ex:"Por que o Banco Central vende títulos em operações compromissadas quando quer subir os juros? Porque retira dinheiro dos bancos, e com menos dinheiro sobrando o custo do dinheiro entre eles sobe.",
+ erros:["Explicar só repetindo a definição decorada.","Usar a técnica e não se testar depois."],
+ painel:[["Caderno de erros, campo Por que errei","#erros"]]},
+{t:"Juntar palavras e imagens, e mapas mentais",ev:"mod",
+ por:"A ideia de dupla codificação vem de Paivio: guardar uma informação em palavras e em imagem pode ajudar a lembrar. Na prática de estudo a evidência é moderada para esquemas, tabelas e diagramas, e menor para imagens mentais soltas, que Dunlosky (2013) classificou como de baixa utilidade. Mapas conceituais tiveram ganho modesto na meta-análise de Nesbit e Adesope (2006).",
+ passos:["Transforme listas e estruturas em esquema: quem manda em quem, o que vem antes do quê.","Faça o esquema de memória primeiro e só depois confira no material.","Use o esquema para se testar, cobrindo partes dele."],
+ ex:"Desenhe o Sistema Financeiro Nacional: CMN no topo, Banco Central e CVM abaixo, e os bancos e corretoras embaixo, com uma seta mostrando quem fiscaliza quem. Depois desenhe de novo sem olhar.",
+ erros:["Gastar mais tempo enfeitando o mapa do que estudando.","Só olhar o mapa, sem tentar refazê-lo de memória."],
+ painel:[["Videoaulas, para montar o esquema depois de cada aula","#videoaulas"]]},
+{t:"Cartões de pergunta e resposta (flashcards)",ev:"alta",
+ por:"Flashcards são uma forma de se testar, e funcionam melhor com intervalos. Kornell (2009, Applied Cognitive Psychology) mostrou que estudar um baralho grande espalhado no tempo rende mais do que repetir pequenos grupos de cartões em sequência.",
+ passos:["Escreva na frente uma pergunta curta e no verso a resposta.","Responda em voz alta antes de virar o cartão.","Separe em pilhas: errei, hesitei, acertei. Revise mais a pilha dos erros.","Use para fatos que precisam ser decorados: leis, prazos, números e siglas."],
+ ex:"Frente: Qual o prazo do direito de arrependimento no CDC? Verso: 7 dias, artigo 49. Frente: Qual norma trata da segurança cibernética? Verso: Resolução CMN 4.893.",
+ erros:["Cartões longos demais, com parágrafos inteiros.","Virar o cartão antes de tentar lembrar.","Usar cartões para cálculo, que pede questões."],
+ painel:[["Minhas questões (crie questões curtas que funcionam como cartões)","#questoes"]]},
+{t:"Pomodoro e pausas",ev:"baixa",
+ por:"O Pomodoro foi criado por Francesco Cirillo e tem pouca pesquisa direta. Pausas curtas e planejadas ajudam a manter a atenção e reduzir o cansaço, e por isso ele é útil como rotina. A evidência de que melhora a nota, por si só, é baixa.",
+ passos:["Escolha uma tarefa só para o bloco.","Estude 25 a 50 minutos sem celular por perto.","Faça uma pausa de 5 a 10 minutos longe da tela.","A cada 3 ou 4 blocos, faça uma pausa maior."],
+ ex:"Bloco de 50 minutos de Conhecimentos Bancários: 20 minutos de videoaula sobre câmbio, 25 de questões e 5 anotando erros. Depois 10 minutos de pausa andando pela casa.",
+ erros:["Usar a pausa no celular, que cansa a atenção do mesmo jeito.","Deixar o cronômetro mandar mais do que a tarefa."],
+ painel:[["Pomodoro no Início","#inicio"]]},
+{t:"Sono e exercício",ev:"mod",
+ por:"Dormir depois de estudar ajuda a consolidar a memória, segundo a revisão de Diekelmann e Born (2010, Nature Reviews Neuroscience). O livro Why We Sleep, de Matthew Walker, popularizou o tema, mas recebeu críticas por exageros, então vale ficar com a ideia central. Exercício aeróbico regular está ligado a melhor atenção e memória, segundo a revisão de Hillman e colegas (2008, Nature Reviews Neuroscience). A evidência é forte em laboratório e moderada no efeito sobre a nota.",
+ passos:["Mantenha horário regular de sono, com cerca de 7 a 9 horas.","Não troque sono por estudo na véspera de simulado ou da prova.","Faça atividade física na maioria dos dias, mesmo uma caminhada de 30 minutos.","Deixe a revisão mais difícil para antes de dormir, e não telas e notícias."],
+ ex:"Em vez de estudar até 1h da manhã na sexta, encerre às 22h e faça o simulado de sábado descansado.",
+ erros:["Cortar sono para cumprir meta de horas.","Tratar exercício como tempo perdido."],
+ painel:[["Cronograma, para reservar horário de sono e treino","#cronograma"]]},
+{t:"Simulados com tempo de prova",ev:"alta",
+ por:"O simulado é recuperação ativa em condição parecida com a da prova, e também treina ritmo e escolha de questões. A base é o efeito de testagem, com evidência alta. O ganho específico de treinar com tempo é menos estudado, mas reproduzir as condições da prova é uma prática bem aceita.",
+ passos:["Faça a prova inteira de uma vez, no horário real, com cronômetro.","Use só caneta, papel e a folha de respostas.","Corrija no mesmo dia e mande cada erro para o caderno.","Compare o acerto por matéria com a meta de 80%."],
+ ex:"Sábado de manhã: prova oficial do BB 2021, 70 questões em 5 horas, com redação treinada à parte. Corrija na aba Prova oficial e veja quais matérias ficaram abaixo da meta.",
+ erros:["Pausar o simulado para consultar material.","Fazer simulado e não corrigir os erros.","Fazer só simulados e quase nenhuma teoria no início."],
+ painel:[["Questões > Prova oficial 2021","#questoes"]]}];
+const GUIA_EXTRA=[
+{t:"Como revisar o caderno de erros",itens:["Abra o caderno todo dia e faça primeiro as revisões marcadas para hoje.","Leia só a questão e tente resolver antes de abrir a resposta certa.","Se acertar de verdade, clique Acertei na revisão. Se chutou ou hesitou, conte como erro.","Escreva o motivo do erro em uma frase: não sabia, confundi, li errado ou errei a conta.","Se o mesmo motivo se repete, volte à videoaula daquele tópico.","Apague só o que você acertou várias vezes, no nível mais alto."]},
+{t:"Como ler uma questão da Cesgranrio",itens:["Leia primeiro o comando, a última frase do enunciado, e marque palavras como INCORRETO, EXCETO e de acordo com a norma-padrão.","Em interpretação, a resposta certa costuma repetir o texto com outras palavras. Desconfie de alternativas que trazem informação que não está no texto.","Desconfie de palavras absolutas como sempre, nunca, apenas e exclusivamente.","Elimine as alternativas erradas antes de escolher, e risque as que já descartou.","Em cálculo, estime o resultado antes de fazer a conta para eliminar valores impossíveis.","Nas provas do BB de 2021 e 2023, da Cesgranrio, a resposta errada não tirava ponto, então valia não deixar em branco. Confira essa regra no próximo edital, porque a banca ainda não foi escolhida."]},
+{t:"Rotina semanal que junta tudo",itens:["Monte a semana no Cronograma, com o botão Gerar cronograma: ele dá mais tempo às matérias que valem mais e às que você acha difíceis.","Cada bloco: 10 minutos de caderno de erros, 15 a 20 de teoria ou videoaula de um tópico, e 20 a 25 de questões daquele tópico.","Ao fim de cada noite, faça o Treino do dia misturando matérias, nem que sejam 10 questões.","Sábado de manhã: simulado com tempo de prova, e à tarde a correção.","Domingo: revisão leve do caderno, redação e descanso.","Toda semana, confira no Início as matérias abaixo de 80% e dê a elas mais blocos na semana seguinte.","Durma bem e faça exercício na maioria dos dias. Isso faz parte do plano."]},
+{t:"O que tem pouca evidência",itens:["Reler e grifar: dão sensação de domínio, mas rendem pouco. Dunlosky (2013) classificou os dois como de baixa utilidade.","Resumir: ajuda pouco para a maioria das pessoas, e só quando bem treinado. Use resumos como base para se testar.","Estilos de aprendizagem, como ser visual ou auditivo: a revisão de Pashler e colegas (2008) não encontrou apoio para adaptar o estudo a eles.","Leitura dinâmica: ler muito rápido reduz a compreensão."]}];
+function rTec(){
+ $("tresumo").innerHTML=`<h2>Resumo em um minuto</h2><ul class="tlist">
+  <li><b>Teste mais do que relê:</b> questões e cartões, sempre tentando lembrar antes de olhar.</li>
+  <li><b>Espalhe as revisões:</b> o caderno de erros volta em 1, 3, 7, 15, 30 e 60 dias.</li>
+  <li><b>Misture:</b> depois do básico, treine com matérias e assuntos misturados.</li>
+  <li><b>Explique o porquê:</b> se não consegue explicar simples, volte ao material.</li>
+  <li><b>Simulado semanal e sono em dia:</b> treina o ritmo da prova e fixa o que você estudou.</li></ul>`;
+ $("tlist").innerHTML=GUIA.map(g=>{const [en,ec]=EV[g.ev];return `<details class="card tdet"><summary><span class="tsum"><b>${esc(g.t)}</b><span class="tag ${ec}">${en}</span></span></summary>
+  <h3>Por que funciona</h3><p>${esc(g.por)}</p>
+  <h3>Passo a passo</h3><ol class="tlist">${g.passos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+  <h3>Exemplo no BB</h3><p>${esc(g.ex)}</p>
+  <h3>Erros comuns</h3><ul class="tlist">${g.erros.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <h3>No painel</h3><p>${g.painel.map(([n,h])=>`<a href="${h}">${esc(n)}</a>`).join(" · ")}</p></details>`}).join("")
+  +GUIA_EXTRA.map(g=>`<details class="card tdet"><summary><span class="tsum"><b>${esc(g.t)}</b></span></summary><ul class="tlist">${g.itens.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}
+rTec();
+
+/* ===== Pomodoro ===== */
+$("tf").value=S.pomo.f;$("tp").value=S.pomo.p;
+let foco=true,resta=S.pomo.f*60,tick=null,fim=0;
+function mostra(){$("tm").textContent=String(Math.floor(resta/60)).padStart(2,"0")+":"+String(resta%60).padStart(2,"0");$("tmode").textContent=foco?"Foco":"Pausa"}
+function bip(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();o.stop(c.currentTime+.4)}catch(e){}}
+$("tgo").addEventListener("click",()=>{if(tick){clearInterval(tick);tick=null;$("tgo").textContent="Continuar";return}
+ fim=Date.now()+resta*1000;$("tgo").textContent="Pausar";
+ tick=setInterval(()=>{resta=Math.max(0,Math.round((fim-Date.now())/1000));if(resta===0){bip();foco=!foco;resta=(foco?S.pomo.f:S.pomo.p)*60;fim=Date.now()+resta*1000}mostra()},500)});
+$("trs").addEventListener("click",()=>{clearInterval(tick);tick=null;foco=true;resta=S.pomo.f*60;$("tgo").textContent="Começar";mostra()});
+["tf","tp"].forEach(i=>$(i).addEventListener("change",()=>{S.pomo={f:Math.max(5,+$("tf").value||25),p:Math.max(1,+$("tp").value||5)};save();if(!tick){resta=(foco?S.pomo.f:S.pomo.p)*60;mostra()}}));
+mostra();
+
+/* ===== Backup ===== */
+$("exp").addEventListener("click",()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="backup-painel-bb-"+hojeISO()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("impb").addEventListener("click",()=>$("imp").click());
+$("imp").addEventListener("change",async()=>{const f=$("imp").files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.cron))throw new Error("formato");if(confirmar("Substituir os dados atuais pelo backup?")){S={...novo(),...d};save();render();alerta("Backup restaurado.")}}
+ catch(e){alerta("Esse arquivo não é um backup do painel.")}
+ $("imp").value=""});
+
+function render(){rInicio();rCron();rVid();rMat();rQ();rErr()}
+ir();
+carregaBanco();
+}
+</script>
+</body>
+</html>
